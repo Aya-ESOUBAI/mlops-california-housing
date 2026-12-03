@@ -1,0 +1,143 @@
+{
+  "candidate": {
+    "model_name": "random_forest",
+    "repetition": 1,
+    "run_id": "fd8cd8e5f12f4c18895f6d175ef6f2c4",
+    "mae": 0.35026454727166406,
+    "rmse": 0.5316028103556768,
+    "r2": 0.7888225766067569,
+    "subgroups": {
+      "recent_mae": 0.3551146434713959,
+      "old_mae": 0.344358269664541
+    },
+    "training_duration_seconds": 2.4810140450008475,
+    "git_commit": "unknown",
+    "git_dirty": true
+  },
+  "test_metrics": {
+    "mae": 0.3520986257806769,
+    "rmse": 0.5290590353480924,
+    "r2": 0.786416030342207,
+    "subgroups": {
+      "recent_mae": 0.36229532179501917,
+      "old_mae": 0.3407612352599553
+    },
+    "test_size": 3096
+  },
+  "comparisons": [
+    {
+      "model_name": "linear_regression",
+      "repetition": 1,
+      "run_id": "f122f87ea8cf4488b14023a55cb3c34a",
+      "mae": 0.530725720766717,
+      "rmse": 0.718200635391276,
+      "r2": 0.6145531327181892,
+      "subgroups": {
+        "recent_mae": 0.48235636016593536,
+        "old_mae": 0.58962823725764
+      },
+      "training_duration_seconds": 0.017197525001392933,
+      "git_commit": "unknown",
+      "git_dirty": true
+    },
+    {
+      "model_name": "linear_regression",
+      "repetition": 2,
+      "run_id": "0bfb8815e78a49169e157e4adf79a08e",
+      "mae": 0.530725720766717,
+      "rmse": 0.718200635391276,
+      "r2": 0.6145531327181892,
+      "subgroups": {
+        "recent_mae": 0.48235636016593536,
+        "old_mae": 0.58962823725764
+      },
+      "training_duration_seconds": 0.008679843000209075,
+      "git_commit": "unknown",
+      "git_dirty": true
+    },
+    {
+      "model_name": "random_forest",
+      "repetition": 1,
+      "run_id": "fd8cd8e5f12f4c18895f6d175ef6f2c4",
+      "mae": 0.35026454727166406,
+      "rmse": 0.5316028103556768,
+      "r2": 0.7888225766067569,
+      "subgroups": {
+        "recent_mae": 0.3551146434713959,
+        "old_mae": 0.344358269664541
+      },
+      "training_duration_seconds": 2.4810140450008475,
+      "git_commit": "unknown",
+      "git_dirty": true
+    },
+    {
+      "model_name": "random_forest",
+      "repetition": 2,
+      "run_id": "649aad8d9ad94f8ca5176924675ab4a8",
+      "mae": 0.3502645472716642,
+      "rmse": 0.5316028103556768,
+      "r2": 0.7888225766067569,
+      "subgroups": {
+        "recent_mae": 0.3551146434713958,
+        "old_mae": 0.3443582696645411
+      },
+      "training_duration_seconds": 2.994505812999705,
+      "git_commit": "unknown",
+      "git_dirty": true
+    },
+    {
+      "model_name": "gradient_boosting",
+      "repetition": 1,
+      "run_id": "e82d95993c9c4eaebfd7485a13aeaa77",
+      "mae": 0.3839872150953752,
+      "rmse": 0.5495113019862378,
+      "r2": 0.7743547433437474,
+      "subgroups": {
+        "recent_mae": 0.3818846176397333,
+        "old_mae": 0.3865476847763145
+      },
+      "training_duration_seconds": 5.726343975999043,
+      "git_commit": "unknown",
+      "git_dirty": true
+    },
+    {
+      "model_name": "gradient_boosting",
+      "repetition": 2,
+      "run_id": "ee7bdfdbac624be7af0f24e145f661c6",
+      "mae": 0.3839872150953752,
+      "rmse": 0.5495113019862378,
+      "r2": 0.7743547433437474,
+      "subgroups": {
+        "recent_mae": 0.3818846176397333,
+        "old_mae": 0.3865476847763145
+      },
+      "training_duration_seconds": 5.647423941998568,
+      "git_commit": "unknown",
+      "git_dirty": true
+    }
+  ],
+  "reproducibility": {
+    "linear_regression": {
+      "mae_difference": 0.0,
+      "r2_difference": 0.0,
+      "passed": true
+    },
+    "random_forest": {
+      "mae_difference": 1.1102230246251565e-16,
+      "r2_difference": 0.0,
+      "passed": true
+    },
+    "gradient_boosting": {
+      "mae_difference": 0.0,
+      "r2_difference": 0.0,
+      "passed": true
+    }
+  },
+  "data_sha256": "94ef369b909f5c725340b512b7c9a05c1550a554b6592d29303990e3ba521a1f",
+  "git": {
+    "git_commit": "unknown",
+    "git_dirty": true,
+    "git_status": "dirty"
+  },
+  "timestamp": "2026-12-03T00:07:10.822062+00:00"
+}

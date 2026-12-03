@@ -1,0 +1,5 @@
+Data ingestion result (real execution)
+
+California Housing rows: 20640
+SHA-256: 94ef369b909f5c725340b512b7c9a05c1550a554b6592d29303990e3ba521a1f
+Raw file: data/raw/california_housing.csv

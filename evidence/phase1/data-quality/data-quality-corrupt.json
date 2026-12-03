@@ -1,0 +1,60 @@
+{
+  "status": "FAIL",
+  "observations": 20640,
+  "checks": {
+    "columns": {
+      "missing": [],
+      "extra": [],
+      "status": "PASS"
+    },
+    "numeric_types": {
+      "status": "PASS"
+    },
+    "observation_count": {
+      "count": 20640,
+      "status": "PASS"
+    },
+    "missing_values": {
+      "columns": [],
+      "status": "PASS"
+    },
+    "infinite_values": {
+      "status": "FAIL"
+    },
+    "business_bounds": {
+      "out_of_bounds": {
+        "MedInc": 100
+      },
+      "status": "FAIL"
+    },
+    "duplicates": {
+      "count": 0,
+      "status": "PASS"
+    },
+    "target_distribution": {
+      "min": 0.14999,
+      "max": 5.00001,
+      "mean": 2.068558169089147,
+      "status": "PASS"
+    },
+    "extreme_values": {
+      "counts": {
+        "AveRooms": 9,
+        "AveOccup": 10,
+        "Population": 2
+      },
+      "status": "WARNING"
+    }
+  },
+  "errors": [
+    "Infinite values found in MedInc",
+    "100 out-of-bound values in MedInc"
+  ],
+  "warnings": [
+    "9 extreme values above the review threshold in AveRooms",
+    "10 extreme values above the review threshold in AveOccup",
+    "2 extreme values above the review threshold in Population"
+  ],
+  "data_sha256": "2263dbca0f94844eed54f5710c2113dbc2d8cd517817dc120e8ba804a92fbe33",
+  "timestamp": "2026-12-02T22:41:22.202125+00:00"
+}
