@@ -1,0 +1,29 @@
+== bounded single retry, exact required image ==
+2026-12-03T22:29:13+00:00
+Filesystem      Size  Used Avail Use% Mounted on
+C:\             238G  228G  9.9G  96% /mnt/c
+/dev/sdd       1007G   15G  942G   2% /var/lib/docker
+MONITOR 2026-12-03T22:29:13+00:00
+Filesystem      Size  Used Avail Use% Mounted on
+C:\             238G  228G  9.9G  96% /mnt/c
+/dev/sdd       1007G   15G  942G   2% /var/lib/docker
+MONITOR 2026-12-03T22:29:32+00:00
+Filesystem      Size  Used Avail Use% Mounted on
+C:\             238G  228G  9.8G  96% /mnt/c
+/dev/sdd       1007G   15G  942G   2% /var/lib/docker
+MONITOR 2026-12-03T22:29:52+00:00
+Filesystem      Size  Used Avail Use% Mounted on
+C:\             238G  228G  9.8G  96% /mnt/c
+/dev/sdd       1007G   15G  942G   2% /var/lib/docker
+MONITOR 2026-12-03T22:30:11+00:00
+Filesystem      Size  Used Avail Use% Mounted on
+C:\             238G  228G  9.8G  96% /mnt/c
+/dev/sdd       1007G   15G  941G   2% /var/lib/docker
+ghcr.io/mlflow/mlflow:v2.17.2
+PULL_EXIT=0
+== image confirmation ==
+ghcr.io/mlflow/mlflow:v2.17.2 30ae1090a340 1.14GB
+== disk after retry ==
+Filesystem      Size  Used Avail Use% Mounted on
+C:\             238G  229G  9.3G  97% /mnt/c
+/dev/sdd       1007G   16G  941G   2% /var/lib/docker

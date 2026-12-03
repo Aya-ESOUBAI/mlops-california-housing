@@ -1,0 +1,14 @@
+{
+  "mlflow_http_health": 200,
+  "tracking_uri": "sqlite:////app/mlflow.db",
+  "aliases": {
+    "candidate": 4,
+    "staging": 4,
+    "production": 4
+  },
+  "production_version": 4,
+  "production_decision": "ACCEPT",
+  "production_run_id": "dbb9157f6389450ea72f3199d362dbb1",
+  "model_artifact_path": "/app/mlruns/1/dbb9157f6389450ea72f3199d362dbb1/artifacts/model",
+  "model_artifact_present": true
+}

@@ -1,0 +1,8 @@
+.venv/bin/python scripts/promote_model.py --alias staging
+{
+  "name": "california-housing",
+  "version": 4,
+  "alias": "staging",
+  "run_id": "dbb9157f6389450ea72f3199d362dbb1",
+  "smoke_passed": false
+}

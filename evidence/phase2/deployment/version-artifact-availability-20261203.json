@@ -1,0 +1,30 @@
+[
+  {
+    "version": 4,
+    "decision": "ACCEPT",
+    "status": "READY",
+    "artifact_loadable": true,
+    "artifact_path": "/app/mlruns/1/dbb9157f6389450ea72f3199d362dbb1/artifacts/model"
+  },
+  {
+    "version": 3,
+    "decision": "ACCEPT",
+    "status": "READY",
+    "artifact_loadable": true,
+    "artifact_path": "/app/mlruns/1/4019d6f538a34daea67eea1f053be497/artifacts/model"
+  },
+  {
+    "version": 2,
+    "decision": "ACCEPT",
+    "status": "READY",
+    "artifact_loadable": false,
+    "error": "OSError: No such file or directory: '/home/aya/projects/mlops-california-housing/mlruns/1/d62d29e176dc48ada513919173ecf435/artifacts/model'"
+  },
+  {
+    "version": 1,
+    "decision": "ACCEPT",
+    "status": "READY",
+    "artifact_loadable": false,
+    "error": "OSError: No such file or directory: '/home/aya/projects/mlops-california-housing/mlruns/1/d92bf8fa5f984f34955e7febc65b3320/artifacts/model'"
+  }
+]

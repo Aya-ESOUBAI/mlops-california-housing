@@ -1,0 +1,55 @@
+.venv/bin/python scripts/smoke_api.py
+{
+  "health": {
+    "status": 200,
+    "body": {
+      "status": "ready",
+      "model_loaded": true,
+      "model_name": "california-housing",
+      "model_version": "2",
+      "alias": "production",
+      "timestamp": "2026-12-03T01:34:43.502806+00:00"
+    }
+  },
+  "predict": {
+    "status": 200,
+    "body": {
+      "prediction": 4.492242228863934,
+      "unit": "hundreds_of_thousands_of_USD",
+      "model_version": "2",
+      "prediction_id": "c9859aff-0b74-4c13-b312-350a6246826c",
+      "disclaimer": "This is an estimated median value for a California housing block group, not an individual property price."
+    }
+  },
+  "model_info": {
+    "status": 200,
+    "body": {
+      "name": "california-housing",
+      "active_version": "2",
+      "active_alias": "production",
+      "run_id": "d62d29e176dc48ada513919173ecf435",
+      "registered_date": null,
+      "training_date": null,
+      "metrics": {
+        "mae": 0.35026454727166406,
+        "rmse": 0.5316028103556768,
+        "r2": 0.7888225766067569,
+        "recent_houseage_mae": 0.3551146434713958,
+        "old_houseage_mae": 0.34435826966454103,
+        "training_duration_seconds": 6.483011571999668
+      },
+      "quality_gate_decision": "ACCEPT",
+      "traceability": {
+        "source": "runs:/d62d29e176dc48ada513919173ecf435/model",
+        "data_sha256": "94ef369b909f5c725340b512b7c9a05c1550a554b6592d29303990e3ba521a1f",
+        "git_commit": "3529ed4ff62eef41d631a6156076e7d1ea4a3468",
+        "model_name": "random_forest",
+        "gate_scenario": "nominal"
+      }
+    }
+  },
+  "metrics": {
+    "status": 200,
+    "body": "# HELP housing_model_loaded Whether the registered model is loaded.\n# TYPE housing_model_loaded gauge\nhousing_model_loaded 1\n# HELP housing_prediction_requests_total Number of prediction requests received.\n# TYPE housing_prediction_requests_total counter\nhousing_prediction_requests_total 1\n# HELP housing_prediction_errors_total Number of prediction errors.\n# TYPE housing_prediction_errors_total counter\nhousing_prediction_errors_total 0\n"
+  }
+}

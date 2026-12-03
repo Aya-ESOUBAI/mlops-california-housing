@@ -86,10 +86,40 @@ make test
 
 Les rapports de couverture sont écrits dans `htmlcov/` et le terminal.
 
+## Phase 2 — API et Model Registry
+
+```bash
+make pipeline
+make promote-staging
+MLFLOW_MODEL_ALIAS=staging make serve
+.venv/bin/python scripts/smoke_api.py --expected-alias staging
+make promote-production
+```
+
+L'API expose `/health`, `/predict`, `/model-info` et `/metrics` sur le port 8000.
+`make pipeline` enregistre le run accepté par la quality gate. Le registre MLflow utilise SQLite, des chemins d'artefacts résolus depuis la racine du dépôt et les alias `candidate`, `staging` et `production`.
+Le contrat est documenté dans `docs/contrat_api.md`; le schéma réel est dans `docs/openapi.json`.
+Les tests d'API utilisent un registre temporaire et n'exigent pas que `mlflow.db` soit préinitialisée.
+Le rollback exige une version antérieure existante, `ACCEPT`, staged et chargeable; la production n'est changée qu'après le smoke test staging. Consultez `docs/strategie_deploiement.md`.
+Dans le registre local vérifié pendant cette phase, le rollback réel vers la version 3 s'exécute avec `make rollback-production ROLLBACK_VERSION=3`; sur un autre registre, remplacez `3` par une version antérieure réellement disponible.
+
+## CI GitHub Actions
+
+`.github/workflows/ci.yml` crée un `.venv` propre et exécute le lint, le pipeline, les scénarios quality gate, les tests avec couverture, l'export OpenAPI et le build Docker. Après votre commit, poussez `feat/etu1-phase2` pour déclencher le scénario vert. Pour vérifier le scénario rouge, dans GitHub: **Actions → Phase 2 CI → Run workflow → branch `feat/etu1-phase2` → `gate_scenario: degraded`**. Ce dispatch vérifie un résultat `REJECT`, puis échoue volontairement afin de démontrer une CI rouge.
+
+Commandes GitHub CLI équivalentes:
+
+```bash
+git push origin feat/etu1-phase2
+gh run list --workflow ci.yml --branch feat/etu1-phase2 --limit 5
+gh workflow run ci.yml --ref feat/etu1-phase2 -f gate_scenario=degraded
+gh run list --workflow ci.yml --branch feat/etu1-phase2 --limit 5
+```
+
 ## Résultats actuels
 
 La meilleure validation observée est actuellement le Random Forest. Les valeurs exactes sont disponibles dans `reports/model_comparison.json` et `evidence/phase1/`.
 
 ## Commandes Git
 
-Le développement doit rester sur `feat/etu1-phase1`. Aucun push, merge, tag ou Pull Request n'est effectué automatiquement.
+Le travail de Phase 2 reste sur `feat/etu1-phase2`. Aucun commit, push, merge ou tag n'est effectué automatiquement.

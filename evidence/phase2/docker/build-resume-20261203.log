@@ -1,0 +1,1152 @@
+== Docker API builds (only model versions 4 and 3) ==
+HEAD:
+3529ed4ff62eef41d631a6156076e7d1ea4a3468
+Initial disk:
+Filesystem      Size  Used Avail Use% Mounted on
+C:\             238G  219G   20G  92% /mnt/c
+/dev/sdd       1007G  8.3G  948G   1% /var/lib/docker
+== Build API MODEL_VERSION=4 ==
+MONITOR 2026-12-03T15:29:31+00:00
+Filesystem      Size  Used Avail Use% Mounted on
+C:\             238G  219G   20G  92% /mnt/c
+/dev/sdd       1007G  8.3G  948G   1% /var/lib/docker
+--progress is a global compose flag, better use `docker compose --progress xx build ...
+time="2026-12-03T15:29:31Z" level=warning msg="Docker Compose is configured to build using Bake, but buildx isn't installed"
+#0 building with "default" instance using docker driver
+
+#1 [api internal] load build definition from Dockerfile
+#1 transferring dockerfile: 1.37kB done
+#1 DONE 0.1s
+
+#2 [api internal] load metadata for docker.io/library/python:3.12-slim
+MONITOR 2026-12-03T15:29:36+00:00
+Filesystem      Size  Used Avail Use% Mounted on
+C:\             238G  219G   20G  92% /mnt/c
+/dev/sdd       1007G  8.3G  948G   1% /var/lib/docker
+#2 DONE 4.7s
+
+#3 [api internal] load .dockerignore
+#3 transferring context: 165B 0.0s done
+#3 DONE 0.1s
+
+#4 [api internal] load build context
+#4 ...
+
+#5 [api  1/12] FROM docker.io/library/python:3.12-slim@sha256:5b5fe805d367f8f5a359ded6ab2652b7f9a206453ee6ee789c0045ba6ec15016
+#5 resolve docker.io/library/python:3.12-slim@sha256:5b5fe805d367f8f5a359ded6ab2652b7f9a206453ee6ee789c0045ba6ec15016 0.1s done
+#5 DONE 0.3s
+
+#4 [api internal] load build context
+MONITOR 2026-12-03T15:29:41+00:00
+Filesystem      Size  Used Avail Use% Mounted on
+C:\             238G  219G   20G  92% /mnt/c
+/dev/sdd       1007G  8.6G  948G   1% /var/lib/docker
+#4 transferring context: 255.43MB 4.9s
+#4 transferring context: 373.76MB 7.4s done
+#4 DONE 7.5s
+
+#5 [api  1/12] FROM docker.io/library/python:3.12-slim@sha256:5b5fe805d367f8f5a359ded6ab2652b7f9a206453ee6ee789c0045ba6ec15016
+#5 sha256:286d8c291daa64125703b22c3d009462bcae0b630eaa16ad5b934502c4917233 248B / 248B 0.2s done
+#5 sha256:e3e428093f5e80791498526d73a46eabf0e69575dc10897cf47aa99120e41712 12.12MB / 12.12MB 3.4s done
+#5 sha256:30cf67d7101c07c55eef20970bc403fbde5f8600c2c4c38b4881a2da4fffb0b6 1.29MB / 1.29MB 2.3s done
+#5 sha256:40748add9f4f6f944f334cbfc286590d6e93f60fb06f6ee7ffa1b894080ad861 22.02MB / 29.84MB 7.2s
+#5 sha256:40748add9f4f6f944f334cbfc286590d6e93f60fb06f6ee7ffa1b894080ad861 24.12MB / 29.84MB 7.5s
+#5 sha256:40748add9f4f6f944f334cbfc286590d6e93f60fb06f6ee7ffa1b894080ad861 26.21MB / 29.84MB 8.0s
+#5 sha256:40748add9f4f6f944f334cbfc286590d6e93f60fb06f6ee7ffa1b894080ad861 28.31MB / 29.84MB 8.3s
+#5 sha256:40748add9f4f6f944f334cbfc286590d6e93f60fb06f6ee7ffa1b894080ad861 29.84MB / 29.84MB 8.6s
+#5 sha256:40748add9f4f6f944f334cbfc286590d6e93f60fb06f6ee7ffa1b894080ad861 29.84MB / 29.84MB 8.6s done
+#5 extracting sha256:40748add9f4f6f944f334cbfc286590d6e93f60fb06f6ee7ffa1b894080ad861
+MONITOR 2026-12-03T15:29:46+00:00
+Filesystem      Size  Used Avail Use% Mounted on
+C:\             238G  219G   20G  92% /mnt/c
+/dev/sdd       1007G  8.7G  947G   1% /var/lib/docker
+#5 extracting sha256:40748add9f4f6f944f334cbfc286590d6e93f60fb06f6ee7ffa1b894080ad861 3.2s done
+#5 extracting sha256:30cf67d7101c07c55eef20970bc403fbde5f8600c2c4c38b4881a2da4fffb0b6
+#5 extracting sha256:30cf67d7101c07c55eef20970bc403fbde5f8600c2c4c38b4881a2da4fffb0b6 0.5s done
+#5 extracting sha256:e3e428093f5e80791498526d73a46eabf0e69575dc10897cf47aa99120e41712
+MONITOR 2026-12-03T15:29:51+00:00
+Filesystem      Size  Used Avail Use% Mounted on
+C:\             238G  219G   20G  92% /mnt/c
+/dev/sdd       1007G  8.9G  947G   1% /var/lib/docker
+#5 extracting sha256:e3e428093f5e80791498526d73a46eabf0e69575dc10897cf47aa99120e41712 2.4s done
+#5 DONE 15.2s
+
+#5 [api  1/12] FROM docker.io/library/python:3.12-slim@sha256:5b5fe805d367f8f5a359ded6ab2652b7f9a206453ee6ee789c0045ba6ec15016
+#5 extracting sha256:286d8c291daa64125703b22c3d009462bcae0b630eaa16ad5b934502c4917233 0.1s done
+#5 DONE 15.3s
+
+#6 [api  2/12] WORKDIR /app
+#6 DONE 0.4s
+
+#7 [api  3/12] RUN addgroup --system appgroup && adduser --system --ingroup appgroup appuser
+#7 DONE 1.2s
+
+#8 [api  4/12] COPY requirements.txt .
+#8 DONE 0.1s
+
+#9 [api  5/12] RUN pip install --no-cache-dir -r requirements.txt
+MONITOR 2026-12-03T15:29:56+00:00
+Filesystem      Size  Used Avail Use% Mounted on
+C:\             238G  219G   20G  92% /mnt/c
+/dev/sdd       1007G  8.9G  947G   1% /var/lib/docker
+#9 3.961 Collecting alembic==1.13.3 (from -r requirements.txt (line 1))
+#9 4.216   Downloading alembic-1.13.3-py3-none-any.whl.metadata (7.4 kB)
+#9 4.293 Collecting annotated-types==0.8.0 (from -r requirements.txt (line 2))
+#9 4.320   Downloading annotated_types-0.8.0-py3-none-any.whl.metadata (15 kB)
+#9 4.467 Collecting anyio==4.16.0 (from -r requirements.txt (line 3))
+#9 4.499   Downloading anyio-4.16.0-py3-none-any.whl.metadata (4.7 kB)
+#9 4.558 Collecting blinker==1.9.0 (from -r requirements.txt (line 4))
+#9 4.608   Downloading blinker-1.9.0-py3-none-any.whl.metadata (1.6 kB)
+#9 4.732 Collecting cachetools==5.5.2 (from -r requirements.txt (line 5))
+#9 4.759   Downloading cachetools-5.5.2-py3-none-any.whl.metadata (5.4 kB)
+#9 4.841 Collecting certifi==2026.11.20 (from -r requirements.txt (line 6))
+#9 4.877   Downloading certifi-2026.11.20-py3-none-any.whl.metadata (2.5 kB)
+#9 5.421 Collecting cffi==2.1.1 (from -r requirements.txt (line 7))
+#9 5.456   Downloading cffi-2.1.1-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (2.5 kB)
+#9 6.089 Collecting charset-normalizer==3.5.3 (from -r requirements.txt (line 8))
+#9 6.158   Downloading charset_normalizer-3.5.3-cp312-cp312-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl.metadata (43 kB)
+MONITOR 2026-12-03T15:30:00+00:00
+Filesystem      Size  Used Avail Use% Mounted on
+C:\             238G  219G   20G  92% /mnt/c
+/dev/sdd       1007G  8.9G  947G   1% /var/lib/docker
+#9 6.456 Collecting click==8.5.1 (from -r requirements.txt (line 9))
+#9 6.530   Downloading click-8.5.1-py3-none-any.whl.metadata (2.6 kB)
+#9 6.638 Collecting cloudpickle==3.1.3 (from -r requirements.txt (line 10))
+#9 6.686   Downloading cloudpickle-3.1.3-py3-none-any.whl.metadata (7.1 kB)
+#9 7.100 Collecting contourpy==1.4.0 (from -r requirements.txt (line 11))
+#9 7.149   Downloading contourpy-1.4.0-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl.metadata (3.8 kB)
+MONITOR 2026-12-03T15:30:05+00:00
+Filesystem      Size  Used Avail Use% Mounted on
+C:\             238G  219G   20G  92% /mnt/c
+/dev/sdd       1007G  8.9G  947G   1% /var/lib/docker
+#9 11.62 Collecting coverage==7.18.0 (from -r requirements.txt (line 12))
+#9 11.67   Downloading coverage-7.18.0-cp312-cp312-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl.metadata (8.3 kB)
+#9 15.15 Collecting cryptography==51.0.0 (from -r requirements.txt (line 13))
+#9 15.26   Downloading cryptography-51.0.0-cp311-abi3-manylinux_2_34_x86_64.whl.metadata (4.5 kB)
+#9 15.39 Collecting cycler==0.12.1 (from -r requirements.txt (line 14))
+#9 15.44   Downloading cycler-0.12.1-py3-none-any.whl.metadata (3.8 kB)
+#9 16.06 Collecting databricks-sdk==0.171.0 (from -r requirements.txt (line 15))
+#9 16.16   Downloading databricks_sdk-0.171.0-py3-none-any.whl.metadata (44 kB)
+#9 16.44 Collecting docker==7.2.0 (from -r requirements.txt (line 16))
+MONITOR 2026-12-03T15:30:10+00:00
+Filesystem      Size  Used Avail Use% Mounted on
+C:\             238G  219G   20G  92% /mnt/c
+/dev/sdd       1007G  8.9G  947G   1% /var/lib/docker
+#9 16.49   Downloading docker-7.2.0-py3-none-any.whl.metadata (3.8 kB)
+#9 17.29 Collecting fastapi==0.115.5 (from -r requirements.txt (line 17))
+#9 17.33   Downloading fastapi-0.115.5-py3-none-any.whl.metadata (27 kB)
+#9 17.96 Collecting Flask==3.1.3 (from -r requirements.txt (line 18))
+#9 18.00   Downloading flask-3.1.3-py3-none-any.whl.metadata (3.2 kB)
+#9 20.02 Collecting fonttools==4.69.1 (from -r requirements.txt (line 19))
+#9 20.09   Downloading fonttools-4.69.1-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (147 kB)
+MONITOR 2026-12-03T15:30:15+00:00
+Filesystem      Size  Used Avail Use% Mounted on
+C:\             238G  219G   20G  92% /mnt/c
+/dev/sdd       1007G  8.9G  947G   1% /var/lib/docker
+#9 21.82 Collecting gitdb==4.0.12 (from -r requirements.txt (line 20))
+#9 21.86   Downloading gitdb-4.0.12-py3-none-any.whl.metadata (1.2 kB)
+#9 22.21 Collecting GitPython==3.2.1 (from -r requirements.txt (line 21))
+#9 22.29   Downloading gitpython-3.2.1-py3-none-any.whl.metadata (13 kB)
+#9 22.97 Collecting google-auth==2.63.2 (from -r requirements.txt (line 22))
+#9 23.06   Downloading google_auth-2.63.2-py3-none-any.whl.metadata (6.0 kB)
+#9 23.40 Collecting graphene==3.4.3 (from -r requirements.txt (line 23))
+#9 23.44   Downloading graphene-3.4.3-py2.py3-none-any.whl.metadata (6.9 kB)
+#9 23.83 Collecting graphql-core==3.2.14 (from -r requirements.txt (line 24))
+#9 23.89   Downloading graphql_core-3.2.14-py3-none-any.whl.metadata (11 kB)
+#9 24.07 Collecting graphql-relay==3.2.0 (from -r requirements.txt (line 25))
+#9 24.13   Downloading graphql_relay-3.2.0-py3-none-any.whl.metadata (12 kB)
+MONITOR 2026-12-03T15:30:20+00:00
+Filesystem      Size  Used Avail Use% Mounted on
+C:\             238G  219G   20G  92% /mnt/c
+/dev/sdd       1007G  8.9G  947G   1% /var/lib/docker
+#9 27.13 Collecting greenlet==3.5.6 (from -r requirements.txt (line 26))
+#9 27.16   Downloading greenlet-3.5.6-cp312-cp312-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl.metadata (3.8 kB)
+#9 27.36 Collecting gunicorn==23.0.0 (from -r requirements.txt (line 27))
+#9 27.41   Downloading gunicorn-23.0.0-py3-none-any.whl.metadata (4.4 kB)
+#9 27.73 Collecting h11==0.16.0 (from -r requirements.txt (line 28))
+#9 27.77   Downloading h11-0.16.0-py3-none-any.whl.metadata (8.3 kB)
+#9 28.28 Collecting httpx==0.27.2 (from -r requirements.txt (line 29))
+#9 28.38   Downloading httpx-0.27.2-py3-none-any.whl.metadata (7.1 kB)
+#9 28.62 Collecting idna==3.20 (from -r requirements.txt (line 30))
+#9 28.69   Downloading idna-3.20-py3-none-any.whl.metadata (7.2 kB)
+#9 29.12 Collecting importlib_metadata==8.9.0 (from -r requirements.txt (line 31))
+#9 29.15   Downloading importlib_metadata-8.9.0-py3-none-any.whl.metadata (4.5 kB)
+#9 29.26 Collecting iniconfig==2.3.1 (from -r requirements.txt (line 32))
+#9 29.30   Downloading iniconfig-2.3.1-py3-none-any.whl.metadata (2.8 kB)
+#9 29.40 Collecting itsdangerous==2.2.0 (from -r requirements.txt (line 33))
+#9 29.50   Downloading itsdangerous-2.2.0-py3-none-any.whl.metadata (1.9 kB)
+#9 29.62 Collecting Jinja2==3.1.6 (from -r requirements.txt (line 34))
+#9 29.69   Downloading jinja2-3.1.6-py3-none-any.whl.metadata (2.9 kB)
+#9 29.91 Collecting joblib==1.6.0 (from -r requirements.txt (line 35))
+#9 29.96   Downloading joblib-1.6.0-py3-none-any.whl.metadata (6.5 kB)
+#9 30.97 Collecting kiwisolver==1.5.1 (from -r requirements.txt (line 36))
+#9 31.04   Downloading kiwisolver-1.5.1-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (5.2 kB)
+#9 31.25 Collecting Mako==1.4.3 (from -r requirements.txt (line 37))
+#9 31.29   Downloading mako-1.4.3-py3-none-any.whl.metadata (2.9 kB)
+#9 31.50 Collecting Markdown==3.11.4 (from -r requirements.txt (line 38))
+MONITOR 2026-12-03T15:30:25+00:00
+Filesystem      Size  Used Avail Use% Mounted on
+C:\             238G  219G   20G  92% /mnt/c
+/dev/sdd       1007G  8.9G  947G   1% /var/lib/docker
+#9 31.57   Downloading markdown-3.11.4-py3-none-any.whl.metadata (5.1 kB)
+#9 32.61 Collecting MarkupSafe==3.0.4 (from -r requirements.txt (line 39))
+#9 32.66   Downloading markupsafe-3.0.4-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (2.7 kB)
+#9 34.89 Collecting matplotlib==3.11.2 (from -r requirements.txt (line 40))
+#9 34.95   Downloading matplotlib-3.11.2-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (80 kB)
+#9 35.07 Collecting mlflow==2.17.2 (from -r requirements.txt (line 41))
+#9 35.15   Downloading mlflow-2.17.2-py3-none-any.whl.metadata (29 kB)
+MONITOR 2026-12-03T15:30:29+00:00
+Filesystem      Size  Used Avail Use% Mounted on
+C:\             238G  219G   20G  92% /mnt/c
+/dev/sdd       1007G  8.9G  947G   1% /var/lib/docker
+#9 35.72 Collecting mlflow-skinny==2.17.2 (from -r requirements.txt (line 42))
+#9 35.79   Downloading mlflow_skinny-2.17.2-py3-none-any.whl.metadata (30 kB)
+#9 39.37 Collecting numpy==2.1.3 (from -r requirements.txt (line 43))
+#9 39.41   Downloading numpy-2.1.3-cp312-cp312-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (62 kB)
+#9 40.35 Collecting opentelemetry-api==1.45.3 (from -r requirements.txt (line 44))
+MONITOR 2026-12-03T15:30:34+00:00
+Filesystem      Size  Used Avail Use% Mounted on
+C:\             238G  219G   20G  92% /mnt/c
+/dev/sdd       1007G  8.9G  947G   1% /var/lib/docker
+#9 40.41   Downloading opentelemetry_api-1.45.3-py3-none-any.whl.metadata (1.4 kB)
+#9 40.68 Collecting opentelemetry-sdk==1.45.3 (from -r requirements.txt (line 45))
+#9 40.85   Downloading opentelemetry_sdk-1.45.3-py3-none-any.whl.metadata (1.6 kB)
+#9 41.12 Collecting opentelemetry-semantic-conventions==0.66b3 (from -r requirements.txt (line 46))
+#9 41.17   Downloading opentelemetry_semantic_conventions-0.66b3-py3-none-any.whl.metadata (2.4 kB)
+#9 41.35 Collecting packaging==24.2 (from -r requirements.txt (line 47))
+#9 41.38   Downloading packaging-24.2-py3-none-any.whl.metadata (3.2 kB)
+#9 43.24 Collecting pandas==2.2.3 (from -r requirements.txt (line 48))
+#9 43.28   Downloading pandas-2.2.3-cp312-cp312-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (89 kB)
+MONITOR 2026-12-03T15:30:39+00:00
+Filesystem      Size  Used Avail Use% Mounted on
+C:\             238G  219G   20G  92% /mnt/c
+/dev/sdd       1007G  8.9G  947G   1% /var/lib/docker
+#9 47.44 Collecting pillow==13.0.0 (from -r requirements.txt (line 49))
+#9 47.52   Downloading pillow-13.0.0-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl.metadata (9.1 kB)
+#9 47.61 Collecting pluggy==1.7.0 (from -r requirements.txt (line 50))
+#9 47.67   Downloading pluggy-1.7.0-py3-none-any.whl.metadata (5.0 kB)
+#9 49.69 Collecting protobuf==5.29.6 (from -r requirements.txt (line 51))
+#9 49.74   Downloading protobuf-5.29.6-cp38-abi3-manylinux2014_x86_64.whl.metadata (592 bytes)
+MONITOR 2026-12-03T15:30:44+00:00
+Filesystem      Size  Used Avail Use% Mounted on
+C:\             238G  219G   20G  92% /mnt/c
+/dev/sdd       1007G  8.9G  947G   1% /var/lib/docker
+#9 50.74 Collecting pyarrow==17.0.0 (from -r requirements.txt (line 52))
+#9 50.86   Downloading pyarrow-17.0.0-cp312-cp312-manylinux_2_28_x86_64.whl.metadata (3.3 kB)
+#9 51.17 Collecting pyasn1==0.6.5 (from -r requirements.txt (line 53))
+#9 51.26   Downloading pyasn1-0.6.5-py3-none-any.whl.metadata (8.4 kB)
+#9 51.55 Collecting pyasn1_modules==0.4.2 (from -r requirements.txt (line 54))
+#9 51.61   Downloading pyasn1_modules-0.4.2-py3-none-any.whl.metadata (3.5 kB)
+#9 51.77 Collecting pycparser==3.12 (from -r requirements.txt (line 55))
+#9 51.82   Downloading pycparser-3.12-py3-none-any.whl.metadata (9.7 kB)
+#9 54.42 Collecting pydantic==2.10.2 (from -r requirements.txt (line 56))
+#9 54.48   Downloading pydantic-2.10.2-py3-none-any.whl.metadata (170 kB)
+MONITOR 2026-12-03T15:30:49+00:00
+Filesystem      Size  Used Avail Use% Mounted on
+C:\             238G  219G   20G  92% /mnt/c
+/dev/sdd       1007G  8.9G  947G   1% /var/lib/docker
+MONITOR 2026-12-03T15:30:55+00:00
+Filesystem      Size  Used Avail Use% Mounted on
+C:\             238G  219G   20G  92% /mnt/c
+/dev/sdd       1007G  8.9G  947G   1% /var/lib/docker
+#9 62.72 Collecting pydantic_core==2.27.1 (from -r requirements.txt (line 57))
+#9 62.76   Downloading pydantic_core-2.27.1-cp312-cp312-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (6.6 kB)
+#9 62.99 Collecting pyparsing==3.3.3 (from -r requirements.txt (line 58))
+#9 63.04   Downloading pyparsing-3.3.3-py3-none-any.whl.metadata (5.9 kB)
+#9 63.24 Collecting pytest==8.3.4 (from -r requirements.txt (line 59))
+#9 63.29   Downloading pytest-8.3.4-py3-none-any.whl.metadata (7.5 kB)
+#9 63.37 Collecting pytest-cov==6.0.0 (from -r requirements.txt (line 60))
+#9 63.41   Downloading pytest_cov-6.0.0-py3-none-any.whl.metadata (27 kB)
+#9 63.54 Collecting python-dateutil==2.9.0.post0 (from -r requirements.txt (line 61))
+#9 63.58   Downloading python_dateutil-2.9.0.post0-py2.py3-none-any.whl.metadata (8.4 kB)
+#9 63.92 Collecting pytz==2026.6 (from -r requirements.txt (line 62))
+#9 63.96   Downloading pytz-2026.6-py2.py3-none-any.whl.metadata (22 kB)
+#9 65.04 Collecting PyYAML==6.0.2 (from -r requirements.txt (line 63))
+#9 65.11   Downloading PyYAML-6.0.2-cp312-cp312-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (2.1 kB)
+#9 65.44 Collecting requests==2.34.2 (from -r requirements.txt (line 64))
+#9 65.49   Downloading requests-2.34.2-py3-none-any.whl.metadata (4.8 kB)
+MONITOR 2026-12-03T15:31:00+00:00
+Filesystem      Size  Used Avail Use% Mounted on
+C:\             238G  219G   20G  92% /mnt/c
+/dev/sdd       1007G  8.9G  947G   1% /var/lib/docker
+#9 68.52 Collecting ruff==0.8.2 (from -r requirements.txt (line 65))
+#9 68.57   Downloading ruff-0.8.2-py3-none-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (25 kB)
+#9 69.20 Collecting scikit-learn==1.5.2 (from -r requirements.txt (line 66))
+#9 69.24   Downloading scikit_learn-1.5.2-cp312-cp312-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (13 kB)
+MONITOR 2026-12-03T15:31:04+00:00
+Filesystem      Size  Used Avail Use% Mounted on
+C:\             238G  219G   20G  92% /mnt/c
+/dev/sdd       1007G  8.9G  947G   1% /var/lib/docker
+#9 70.83 Collecting scipy==1.18.1 (from -r requirements.txt (line 67))
+#9 70.88   Downloading scipy-1.18.1-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl.metadata (62 kB)
+#9 71.22 Collecting six==1.17.0 (from -r requirements.txt (line 68))
+#9 71.27   Downloading six-1.17.0-py2.py3-none-any.whl.metadata (1.7 kB)
+#9 71.32 Collecting smmap==5.0.3 (from -r requirements.txt (line 69))
+#9 71.36   Downloading smmap-5.0.3-py3-none-any.whl.metadata (4.6 kB)
+#9 73.44 Collecting SQLAlchemy==1.4.54 (from -r requirements.txt (line 70))
+#9 73.49   Downloading SQLAlchemy-1.4.54-cp312-cp312-manylinux_2_5_x86_64.manylinux1_x86_64.manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (10 kB)
+#9 73.66 Collecting sqlparse==0.6.1 (from -r requirements.txt (line 71))
+#9 73.71   Downloading sqlparse-0.6.1-py3-none-any.whl.metadata (6.9 kB)
+#9 73.92 Collecting starlette==0.41.3 (from -r requirements.txt (line 72))
+#9 73.96   Downloading starlette-0.41.3-py3-none-any.whl.metadata (6.0 kB)
+#9 74.05 Collecting threadpoolctl==3.8.0 (from -r requirements.txt (line 73))
+#9 74.11   Downloading threadpoolctl-3.8.0-py3-none-any.whl.metadata (29 kB)
+#9 74.30 Collecting typing_extensions==4.16.0 (from -r requirements.txt (line 74))
+#9 74.34   Downloading typing_extensions-4.16.0-py3-none-any.whl.metadata (3.3 kB)
+#9 74.46 Collecting tzdata==2026.6 (from -r requirements.txt (line 75))
+#9 74.51   Downloading tzdata-2026.6-py2.py3-none-any.whl.metadata (1.4 kB)
+MONITOR 2026-12-03T15:31:09+00:00
+Filesystem      Size  Used Avail Use% Mounted on
+C:\             238G  219G   20G  92% /mnt/c
+/dev/sdd       1007G  8.9G  947G   1% /var/lib/docker
+#9 74.70 Collecting urllib3==2.8.0 (from -r requirements.txt (line 76))
+#9 74.76   Downloading urllib3-2.8.0-py3-none-any.whl.metadata (7.4 kB)
+#9 75.03 Collecting uvicorn==0.32.1 (from -r requirements.txt (line 77))
+#9 75.09   Downloading uvicorn-0.32.1-py3-none-any.whl.metadata (6.6 kB)
+#9 75.21 Collecting Werkzeug==3.1.9 (from -r requirements.txt (line 78))
+#9 75.24   Downloading werkzeug-3.1.9-py3-none-any.whl.metadata (4.1 kB)
+#9 75.34 Collecting zipp==4.1.2 (from -r requirements.txt (line 79))
+#9 75.38   Downloading zipp-4.1.2-py3-none-any.whl.metadata (3.6 kB)
+#9 76.64 Collecting httpcore==1.* (from httpx==0.27.2->-r requirements.txt (line 29))
+#9 76.70   Downloading httpcore-1.0.9-py3-none-any.whl.metadata (21 kB)
+#9 76.81 Collecting sniffio (from httpx==0.27.2->-r requirements.txt (line 29))
+#9 76.92   Downloading sniffio-1.3.1-py3-none-any.whl.metadata (3.9 kB)
+#9 79.34 Downloading alembic-1.13.3-py3-none-any.whl (233 kB)
+MONITOR 2026-12-03T15:31:14+00:00
+Filesystem      Size  Used Avail Use% Mounted on
+C:\             238G  219G   20G  92% /mnt/c
+/dev/sdd       1007G  8.9G  947G   1% /var/lib/docker
+#9 80.14 Downloading annotated_types-0.8.0-py3-none-any.whl (13 kB)
+#9 80.33 Downloading anyio-4.16.0-py3-none-any.whl (134 kB)
+#9 80.72 Downloading blinker-1.9.0-py3-none-any.whl (8.5 kB)
+#9 80.75 Downloading cachetools-5.5.2-py3-none-any.whl (10 kB)
+#9 80.79 Downloading certifi-2026.11.20-py3-none-any.whl (127 kB)
+#9 81.16 Downloading cffi-2.1.1-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (221 kB)
+#9 81.70 Downloading charset_normalizer-3.5.3-cp312-cp312-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl (257 kB)
+#9 82.33 Downloading click-8.5.1-py3-none-any.whl (126 kB)
+#9 82.67 Downloading cloudpickle-3.1.3-py3-none-any.whl (22 kB)
+#9 82.73 Downloading contourpy-1.4.0-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (383 kB)
+#9 84.05 Downloading coverage-7.18.0-cp312-cp312-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl (266 kB)
+MONITOR 2026-12-03T15:31:19+00:00
+Filesystem      Size  Used Avail Use% Mounted on
+C:\             238G  219G   20G  92% /mnt/c
+/dev/sdd       1007G  8.9G  947G   1% /var/lib/docker
+#9 85.17 Downloading cryptography-51.0.0-cp311-abi3-manylinux_2_34_x86_64.whl (4.9 MB)
+MONITOR 2026-12-03T15:31:24+00:00
+Filesystem      Size  Used Avail Use% Mounted on
+C:\             238G  219G   20G  92% /mnt/c
+/dev/sdd       1007G  8.9G  947G   1% /var/lib/docker
+MONITOR 2026-12-03T15:31:29+00:00
+Filesystem      Size  Used Avail Use% Mounted on
+C:\             238G  219G   20G  92% /mnt/c
+/dev/sdd       1007G  8.9G  947G   1% /var/lib/docker
+#9 98.52    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 4.9/4.9 MB 337.2 kB/s eta 0:00:00
+#9 98.57 Downloading cycler-0.12.1-py3-none-any.whl (8.3 kB)
+#9 98.62 Downloading databricks_sdk-0.171.0-py3-none-any.whl (1.3 MB)
+MONITOR 2026-12-03T15:31:33+00:00
+Filesystem      Size  Used Avail Use% Mounted on
+C:\             238G  219G   20G  92% /mnt/c
+/dev/sdd       1007G  8.9G  947G   1% /var/lib/docker
+#9 101.6    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1.3/1.3 MB 417.0 kB/s eta 0:00:00
+#9 101.7 Downloading docker-7.2.0-py3-none-any.whl (148 kB)
+#9 102.2 Downloading fastapi-0.115.5-py3-none-any.whl (94 kB)
+#9 102.6 Downloading flask-3.1.3-py3-none-any.whl (103 kB)
+#9 102.9 Downloading fonttools-4.69.1-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (6.7 MB)
+MONITOR 2026-12-03T15:31:38+00:00
+Filesystem      Size  Used Avail Use% Mounted on
+C:\             238G  219G   20G  92% /mnt/c
+/dev/sdd       1007G  8.9G  947G   1% /var/lib/docker
+MONITOR 2026-12-03T15:31:43+00:00
+Filesystem      Size  Used Avail Use% Mounted on
+C:\             238G  219G   20G  92% /mnt/c
+/dev/sdd       1007G  8.9G  947G   1% /var/lib/docker
+MONITOR 2026-12-03T15:31:48+00:00
+Filesystem      Size  Used Avail Use% Mounted on
+C:\             238G  219G   20G  92% /mnt/c
+/dev/sdd       1007G  8.9G  947G   1% /var/lib/docker
+#9 114.6    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 6.7/6.7 MB 576.5 kB/s eta 0:00:00
+#9 114.7 Downloading gitdb-4.0.12-py3-none-any.whl (62 kB)
+#9 114.8 Downloading gitpython-3.2.1-py3-none-any.whl (231 kB)
+#9 115.4 Downloading google_auth-2.63.2-py3-none-any.whl (273 kB)
+#9 115.9 Downloading graphene-3.4.3-py2.py3-none-any.whl (114 kB)
+#9 116.2 Downloading graphql_core-3.2.14-py3-none-any.whl (279 kB)
+#9 116.6 Downloading graphql_relay-3.2.0-py3-none-any.whl (16 kB)
+#9 116.7 Downloading greenlet-3.5.6-cp312-cp312-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl (621 kB)
+#9 117.4    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 621.4/621.4 kB 987.9 kB/s eta 0:00:00
+#9 117.5 Downloading gunicorn-23.0.0-py3-none-any.whl (85 kB)
+#9 117.6 Downloading h11-0.16.0-py3-none-any.whl (37 kB)
+#9 117.7 Downloading httpx-0.27.2-py3-none-any.whl (76 kB)
+#9 118.0 Downloading idna-3.20-py3-none-any.whl (69 kB)
+#9 118.1 Downloading importlib_metadata-8.9.0-py3-none-any.whl (27 kB)
+#9 118.2 Downloading iniconfig-2.3.1-py3-none-any.whl (7.6 kB)
+#9 118.4 Downloading itsdangerous-2.2.0-py3-none-any.whl (16 kB)
+#9 118.4 Downloading jinja2-3.1.6-py3-none-any.whl (134 kB)
+#9 118.8 Downloading joblib-1.6.0-py3-none-any.whl (306 kB)
+MONITOR 2026-12-03T15:31:53+00:00
+Filesystem      Size  Used Avail Use% Mounted on
+C:\             238G  219G   20G  92% /mnt/c
+/dev/sdd       1007G  8.9G  947G   1% /var/lib/docker
+#9 119.2 Downloading kiwisolver-1.5.1-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (1.5 MB)
+#9 120.8    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1.5/1.5 MB 1.0 MB/s eta 0:00:00
+#9 120.8 Downloading mako-1.4.3-py3-none-any.whl (80 kB)
+#9 120.9 Downloading markdown-3.11.4-py3-none-any.whl (119 kB)
+#9 121.2 Downloading markupsafe-3.0.4-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (22 kB)
+#9 121.3 Downloading matplotlib-3.11.2-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (9.9 MB)
+MONITOR 2026-12-03T15:31:58+00:00
+Filesystem      Size  Used Avail Use% Mounted on
+C:\             238G  219G   20G  92% /mnt/c
+/dev/sdd       1007G  8.9G  947G   1% /var/lib/docker
+MONITOR 2026-12-03T15:32:02+00:00
+Filesystem      Size  Used Avail Use% Mounted on
+C:\             238G  219G   20G  92% /mnt/c
+/dev/sdd       1007G  8.9G  947G   1% /var/lib/docker
+#9 129.6    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 9.9/9.9 MB 1.1 MB/s eta 0:00:00
+#9 129.6 Downloading mlflow-2.17.2-py3-none-any.whl (26.7 MB)
+MONITOR 2026-12-03T15:32:07+00:00
+Filesystem      Size  Used Avail Use% Mounted on
+C:\             238G  219G   20G  92% /mnt/c
+/dev/sdd       1007G  8.9G  947G   1% /var/lib/docker
+MONITOR 2026-12-03T15:32:12+00:00
+Filesystem      Size  Used Avail Use% Mounted on
+C:\             238G  219G   20G  92% /mnt/c
+/dev/sdd       1007G  8.9G  947G   1% /var/lib/docker
+MONITOR 2026-12-03T15:32:17+00:00
+Filesystem      Size  Used Avail Use% Mounted on
+C:\             238G  219G   20G  92% /mnt/c
+/dev/sdd       1007G  8.9G  947G   1% /var/lib/docker
+#9 148.0    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 26.7/26.7 MB 1.5 MB/s eta 0:00:00MONITOR 2026-12-03T15:32:22+00:00
+Filesystem      Size  Used Avail Use% Mounted on
+C:\             238G  219G   20G  92% /mnt/c
+/dev/sdd       1007G  8.9G  947G   1% /var/lib/docker
+
+#9 148.1 Downloading mlflow_skinny-2.17.2-py3-none-any.whl (5.7 MB)
+MONITOR 2026-12-03T15:32:27+00:00
+Filesystem      Size  Used Avail Use% Mounted on
+C:\             238G  219G   20G  92% /mnt/c
+/dev/sdd       1007G  8.9G  947G   1% /var/lib/docker
+#9 154.1    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 5.7/5.7 MB 929.5 kB/s eta 0:00:00
+#9 154.2 Downloading numpy-2.1.3-cp312-cp312-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (16.0 MB)
+MONITOR 2026-12-03T15:32:32+00:00
+Filesystem      Size  Used Avail Use% Mounted on
+C:\             238G  219G   20G  92% /mnt/c
+/dev/sdd       1007G  8.9G  947G   1% /var/lib/docker
+#9 158.9    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 16.0/16.0 MB 3.4 MB/s eta 0:00:00
+#9 159.0 Downloading opentelemetry_api-1.45.3-py3-none-any.whl (60 kB)
+#9 159.0 Downloading opentelemetry_sdk-1.45.3-py3-none-any.whl (141 kB)
+#9 159.1 Downloading opentelemetry_semantic_conventions-0.66b3-py3-none-any.whl (206 kB)
+#9 159.2 Downloading packaging-24.2-py3-none-any.whl (65 kB)
+#9 159.3 Downloading pandas-2.2.3-cp312-cp312-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (12.7 MB)
+MONITOR 2026-12-03T15:32:36+00:00
+Filesystem      Size  Used Avail Use% Mounted on
+C:\             238G  219G   20G  92% /mnt/c
+/dev/sdd       1007G  8.9G  947G   1% /var/lib/docker
+#9 166.7    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 12.7/12.7 MB 1.5 MB/s eta 0:00:00
+#9 166.8 Downloading pillow-13.0.0-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (7.1 MB)
+MONITOR 2026-12-03T15:32:41+00:00
+Filesystem      Size  Used Avail Use% Mounted on
+C:\             238G  219G   20G  92% /mnt/c
+/dev/sdd       1007G  9.0G  947G   1% /var/lib/docker
+#9 172.2    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 7.1/7.1 MB 1.3 MB/s eta 0:00:00MONITOR 2026-12-03T15:32:46+00:00
+Filesystem      Size  Used Avail Use% Mounted on
+C:\             238G  219G   20G  92% /mnt/c
+/dev/sdd       1007G  9.0G  947G   1% /var/lib/docker
+
+#9 172.2 Downloading pluggy-1.7.0-py3-none-any.whl (27 kB)
+#9 172.3 Downloading protobuf-5.29.6-cp38-abi3-manylinux2014_x86_64.whl (320 kB)
+#9 172.6 Downloading pyarrow-17.0.0-cp312-cp312-manylinux_2_28_x86_64.whl (39.9 MB)
+MONITOR 2026-12-03T15:32:51+00:00
+Filesystem      Size  Used Avail Use% Mounted on
+C:\             238G  219G   20G  92% /mnt/c
+/dev/sdd       1007G  9.0G  947G   1% /var/lib/docker
+MONITOR 2026-12-03T15:32:56+00:00
+Filesystem      Size  Used Avail Use% Mounted on
+C:\             238G  219G   20G  92% /mnt/c
+/dev/sdd       1007G  9.0G  947G   1% /var/lib/docker
+MONITOR 2026-12-03T15:33:01+00:00
+Filesystem      Size  Used Avail Use% Mounted on
+C:\             238G  219G   20G  92% /mnt/c
+/dev/sdd       1007G  9.0G  947G   1% /var/lib/docker
+MONITOR 2026-12-03T15:33:05+00:00
+Filesystem      Size  Used Avail Use% Mounted on
+C:\             238G  219G   20G  92% /mnt/c
+/dev/sdd       1007G  9.0G  947G   1% /var/lib/docker
+MONITOR 2026-12-03T15:33:10+00:00
+Filesystem      Size  Used Avail Use% Mounted on
+C:\             238G  219G   20G  92% /mnt/c
+/dev/sdd       1007G  9.0G  947G   1% /var/lib/docker
+#9 199.2    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 39.9/39.9 MB 1.4 MB/s eta 0:00:00
+#9 199.2 Downloading pyasn1-0.6.5-py3-none-any.whl (84 kB)
+#9 199.3 Downloading pyasn1_modules-0.4.2-py3-none-any.whl (181 kB)
+#9 199.4 Downloading pycparser-3.12-py3-none-any.whl (62 kB)
+#9 199.4 Downloading pydantic-2.10.2-py3-none-any.whl (456 kB)
+#9 199.5 Downloading pydantic_core-2.27.1-cp312-cp312-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (2.2 MB)
+#9 200.1    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 2.2/2.2 MB 4.3 MB/s eta 0:00:00
+#9 200.1 Downloading pyparsing-3.3.3-py3-none-any.whl (126 kB)
+#9 200.2 Downloading pytest-8.3.4-py3-none-any.whl (343 kB)
+#9 200.3 Downloading pytest_cov-6.0.0-py3-none-any.whl (22 kB)
+#9 200.3 Downloading python_dateutil-2.9.0.post0-py2.py3-none-any.whl (229 kB)
+#9 200.4 Downloading pytz-2026.6-py2.py3-none-any.whl (506 kB)
+#9 200.6 Downloading PyYAML-6.0.2-cp312-cp312-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (767 kB)
+#9 200.7    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 767.5/767.5 kB 6.1 MB/s eta 0:00:00
+#9 200.7 Downloading requests-2.34.2-py3-none-any.whl (73 kB)
+#9 200.8 Downloading ruff-0.8.2-py3-none-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (11.2 MB)
+MONITOR 2026-12-03T15:33:15+00:00
+Filesystem      Size  Used Avail Use% Mounted on
+C:\             238G  219G   20G  92% /mnt/c
+/dev/sdd       1007G  9.0G  947G   1% /var/lib/docker
+#9 204.2    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 11.2/11.2 MB 3.2 MB/s eta 0:00:00
+#9 204.2 Downloading scikit_learn-1.5.2-cp312-cp312-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (12.9 MB)
+MONITOR 2026-12-03T15:33:20+00:00
+Filesystem      Size  Used Avail Use% Mounted on
+C:\             238G  219G   20G  92% /mnt/c
+/dev/sdd       1007G  9.0G  947G   1% /var/lib/docker
+MONITOR 2026-12-03T15:33:25+00:00
+Filesystem      Size  Used Avail Use% Mounted on
+C:\             238G  219G   20G  92% /mnt/c
+/dev/sdd       1007G  9.0G  947G   1% /var/lib/docker
+#9 214.5    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 12.9/12.9 MB 1.3 MB/s eta 0:00:00
+#9 214.5 Downloading scipy-1.18.1-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (35.3 MB)
+MONITOR 2026-12-03T15:33:30+00:00
+Filesystem      Size  Used Avail Use% Mounted on
+C:\             238G  219G   20G  92% /mnt/c
+/dev/sdd       1007G  9.0G  947G   1% /var/lib/docker
+MONITOR 2026-12-03T15:33:35+00:00
+Filesystem      Size  Used Avail Use% Mounted on
+C:\             238G  219G   20G  92% /mnt/c
+/dev/sdd       1007G  9.0G  947G   1% /var/lib/docker
+#9 223.9    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 35.3/35.3 MB 3.4 MB/s eta 0:00:00
+#9 223.9 Downloading six-1.17.0-py2.py3-none-any.whl (11 kB)
+#9 224.0 Downloading smmap-5.0.3-py3-none-any.whl (24 kB)
+#9 224.0 Downloading SQLAlchemy-1.4.54-cp312-cp312-manylinux_2_5_x86_64.manylinux1_x86_64.manylinux_2_17_x86_64.manylinux2014_x86_64.whl (1.6 MB)
+#9 224.8    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1.6/1.6 MB 1.9 MB/s eta 0:00:00
+#9 224.8 Downloading sqlparse-0.6.1-py3-none-any.whl (51 kB)
+#9 224.9 Downloading starlette-0.41.3-py3-none-any.whl (73 kB)
+#9 224.9 Downloading threadpoolctl-3.8.0-py3-none-any.whl (32 kB)
+#9 225.0 Downloading typing_extensions-4.16.0-py3-none-any.whl (45 kB)
+#9 225.0 Downloading tzdata-2026.6-py2.py3-none-any.whl (348 kB)
+#9 225.2 Downloading urllib3-2.8.0-py3-none-any.whl (135 kB)
+#9 225.3 Downloading uvicorn-0.32.1-py3-none-any.whl (63 kB)
+#9 225.3 Downloading werkzeug-3.1.9-py3-none-any.whl (228 kB)
+MONITOR 2026-12-03T15:33:39+00:00
+Filesystem      Size  Used Avail Use% Mounted on
+C:\             238G  219G   20G  92% /mnt/c
+/dev/sdd       1007G  9.1G  947G   1% /var/lib/docker
+#9 225.5 Downloading zipp-4.1.2-py3-none-any.whl (10 kB)
+#9 225.5 Downloading httpcore-1.0.9-py3-none-any.whl (78 kB)
+#9 225.7 Downloading sniffio-1.3.1-py3-none-any.whl (10 kB)
+#9 228.3 Installing collected packages: pytz, zipp, urllib3, tzdata, typing_extensions, threadpoolctl, sqlparse, sniffio, smmap, six, ruff, PyYAML, pyparsing, pycparser, pyasn1, protobuf, pluggy, pillow, packaging, numpy, MarkupSafe, Markdown, kiwisolver, itsdangerous, iniconfig, idna, h11, greenlet, graphql-core, fonttools, cycler, coverage, cloudpickle, click, charset-normalizer, certifi, cachetools, blinker, annotated-types, Werkzeug, uvicorn, SQLAlchemy, scipy, requests, python-dateutil, pytest, pydantic_core, pyasn1_modules, pyarrow, opentelemetry-api, Mako, joblib, Jinja2, importlib_metadata, httpcore, gunicorn, graphql-relay, gitdb, contourpy, cffi, anyio, starlette, scikit-learn, pytest-cov, pydantic, pandas, opentelemetry-semantic-conventions, matplotlib, httpx, graphene, GitPython, Flask, docker, cryptography, alembic, opentelemetry-sdk, google-auth, fastapi, databricks-sdk, mlflow-skinny, mlflow
+MONITOR 2026-12-03T15:33:44+00:00
+Filesystem      Size  Used Avail Use% Mounted on
+C:\             238G  219G   20G  92% /mnt/c
+/dev/sdd       1007G  9.1G  947G   1% /var/lib/docker
+MONITOR 2026-12-03T15:33:49+00:00
+Filesystem      Size  Used Avail Use% Mounted on
+C:\             238G  219G   20G  92% /mnt/c
+/dev/sdd       1007G  9.2G  947G   1% /var/lib/docker
+MONITOR 2026-12-03T15:33:54+00:00
+Filesystem      Size  Used Avail Use% Mounted on
+C:\             238G  219G   20G  92% /mnt/c
+/dev/sdd       1007G  9.2G  947G   1% /var/lib/docker
+MONITOR 2026-12-03T15:33:59+00:00
+Filesystem      Size  Used Avail Use% Mounted on
+C:\             238G  219G   20G  92% /mnt/c
+/dev/sdd       1007G  9.2G  947G   1% /var/lib/docker
+MONITOR 2026-12-03T15:34:04+00:00
+Filesystem      Size  Used Avail Use% Mounted on
+C:\             238G  219G   20G  92% /mnt/c
+/dev/sdd       1007G  9.3G  947G   1% /var/lib/docker
+MONITOR 2026-12-03T15:34:08+00:00
+Filesystem      Size  Used Avail Use% Mounted on
+C:\             238G  219G   20G  92% /mnt/c
+/dev/sdd       1007G  9.4G  947G   1% /var/lib/docker
+MONITOR 2026-12-03T15:34:13+00:00
+Filesystem      Size  Used Avail Use% Mounted on
+C:\             238G  219G   20G  92% /mnt/c
+/dev/sdd       1007G  9.4G  947G   1% /var/lib/docker
+MONITOR 2026-12-03T15:34:18+00:00
+Filesystem      Size  Used Avail Use% Mounted on
+C:\             238G  219G   20G  92% /mnt/c
+/dev/sdd       1007G  9.4G  947G   1% /var/lib/docker
+MONITOR 2026-12-03T15:34:23+00:00
+Filesystem      Size  Used Avail Use% Mounted on
+C:\             238G  219G   20G  92% /mnt/c
+/dev/sdd       1007G  9.4G  947G   1% /var/lib/docker
+MONITOR 2026-12-03T15:34:28+00:00
+Filesystem      Size  Used Avail Use% Mounted on
+C:\             238G  219G   20G  92% /mnt/c
+/dev/sdd       1007G  9.5G  947G   1% /var/lib/docker
+MONITOR 2026-12-03T15:34:33+00:00
+Filesystem      Size  Used Avail Use% Mounted on
+C:\             238G  219G   20G  92% /mnt/c
+/dev/sdd       1007G  9.5G  947G   1% /var/lib/docker
+MONITOR 2026-12-03T15:34:37+00:00
+Filesystem      Size  Used Avail Use% Mounted on
+C:\             238G  219G   20G  92% /mnt/c
+/dev/sdd       1007G  9.6G  947G   1% /var/lib/docker
+MONITOR 2026-12-03T15:34:42+00:00
+Filesystem      Size  Used Avail Use% Mounted on
+C:\             238G  219G   20G  92% /mnt/c
+/dev/sdd       1007G  9.6G  947G   1% /var/lib/docker
+MONITOR 2026-12-03T15:34:47+00:00
+Filesystem      Size  Used Avail Use% Mounted on
+C:\             238G  219G   20G  92% /mnt/c
+/dev/sdd       1007G  9.7G  947G   2% /var/lib/docker
+MONITOR 2026-12-03T15:34:52+00:00
+Filesystem      Size  Used Avail Use% Mounted on
+C:\             238G  219G   20G  92% /mnt/c
+/dev/sdd       1007G  9.7G  947G   2% /var/lib/docker
+MONITOR 2026-12-03T15:34:58+00:00
+Filesystem      Size  Used Avail Use% Mounted on
+C:\             238G  219G   20G  92% /mnt/c
+/dev/sdd       1007G  9.7G  947G   2% /var/lib/docker
+MONITOR 2026-12-03T15:35:03+00:00
+Filesystem      Size  Used Avail Use% Mounted on
+C:\             238G  219G   20G  92% /mnt/c
+/dev/sdd       1007G  9.7G  947G   2% /var/lib/docker
+MONITOR 2026-12-03T15:35:08+00:00
+Filesystem      Size  Used Avail Use% Mounted on
+C:\             238G  219G   20G  92% /mnt/c
+/dev/sdd       1007G  9.7G  946G   2% /var/lib/docker
+MONITOR 2026-12-03T15:35:11+00:00
+Filesystem      Size  Used Avail Use% Mounted on
+C:\             238G  219G   20G  92% /mnt/c
+/dev/sdd       1007G  9.7G  946G   2% /var/lib/docker
+MONITOR 2026-12-03T15:35:16+00:00
+Filesystem      Size  Used Avail Use% Mounted on
+C:\             238G  219G   20G  92% /mnt/c
+/dev/sdd       1007G  9.8G  946G   2% /var/lib/docker
+MONITOR 2026-12-03T15:35:21+00:00
+Filesystem      Size  Used Avail Use% Mounted on
+C:\             238G  219G   20G  92% /mnt/c
+/dev/sdd       1007G  9.8G  946G   2% /var/lib/docker
+MONITOR 2026-12-03T15:35:27+00:00
+Filesystem      Size  Used Avail Use% Mounted on
+C:\             238G  219G   20G  92% /mnt/c
+/dev/sdd       1007G  9.9G  946G   2% /var/lib/docker
+#9 334.9 Successfully installed Flask-3.1.3 GitPython-3.2.1 Jinja2-3.1.6 Mako-1.4.3 Markdown-3.11.4 MarkupSafe-3.0.4 PyYAML-6.0.2 SQLAlchemy-1.4.54 Werkzeug-3.1.9 alembic-1.13.3 annotated-types-0.8.0 anyio-4.16.0 blinker-1.9.0 cachetools-5.5.2 certifi-2026.11.20 cffi-2.1.1 charset-normalizer-3.5.3 click-8.5.1 cloudpickle-3.1.3 contourpy-1.4.0 coverage-7.18.0 cryptography-51.0.0 cycler-0.12.1 databricks-sdk-0.171.0 docker-7.2.0 fastapi-0.115.5 fonttools-4.69.1 gitdb-4.0.12 google-auth-2.63.2 graphene-3.4.3 graphql-core-3.2.14 graphql-relay-3.2.0 greenlet-3.5.6 gunicorn-23.0.0 h11-0.16.0 httpcore-1.0.9 httpx-0.27.2 idna-3.20 importlib_metadata-8.9.0 iniconfig-2.3.1 itsdangerous-2.2.0 joblib-1.6.0 kiwisolver-1.5.1 matplotlib-3.11.2 mlflow-2.17.2 mlflow-skinny-2.17.2 numpy-2.1.3 opentelemetry-api-1.45.3 opentelemetry-sdk-1.45.3 opentelemetry-semantic-conventions-0.66b3 packaging-24.2 pandas-2.2.3 pillow-13.0.0 pluggy-1.7.0 protobuf-5.29.6 pyarrow-17.0.0 pyasn1-0.6.5 pyasn1_modules-0.4.2 pycparser-3.12 pydantic-2.10.2 pydantic_core-2.27.1 pyparsing-3.3.3 pytest-8.3.4 pytest-cov-6.0.0 python-dateutil-2.9.0.post0 pytz-2026.6 requests-2.34.2 ruff-0.8.2 scikit-learn-1.5.2 scipy-1.18.1 six-1.17.0 smmap-5.0.3 sniffio-1.3.1 sqlparse-0.6.1 starlette-0.41.3 threadpoolctl-3.8.0 typing_extensions-4.16.0 tzdata-2026.6 urllib3-2.8.0 uvicorn-0.32.1 zipp-4.1.2
+#9 334.9 WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager, possibly rendering your system unusable. It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv. Use the --root-user-action option if you know what you are doing and want to suppress this warning.
+#9 335.4 
+#9 335.4 [notice] A new release of pip is available: 25.0.1 -> 26.3
+#9 335.4 [notice] To update, run: pip install --upgrade pip
+#9 DONE 337.0s
+
+#10 [api  6/12] COPY --chown=appuser:appgroup src ./src
+MONITOR 2026-12-03T15:35:32+00:00
+Filesystem      Size  Used Avail Use% Mounted on
+C:\             238G  219G   20G  92% /mnt/c
+/dev/sdd       1007G  9.7G  947G   2% /var/lib/docker
+#10 DONE 0.8s
+
+#11 [api  7/12] COPY --chown=appuser:appgroup scripts ./scripts
+#11 DONE 0.1s
+
+#12 [api  8/12] COPY --chown=appuser:appgroup configs ./configs
+#12 DONE 0.1s
+
+#13 [api  9/12] COPY --chown=appuser:appgroup reports ./reports
+#13 DONE 0.1s
+
+#14 [api 10/12] COPY --chown=appuser:appgroup mlflow.db ./mlflow.db
+#14 DONE 0.1s
+
+#15 [api 11/12] COPY --chown=appuser:appgroup mlartifacts ./mlartifacts
+#15 DONE 0.2s
+
+#16 [api 12/12] COPY --chown=appuser:appgroup mlruns ./mlruns
+#16 DONE 2.3s
+
+#17 [api] exporting to image
+#17 exporting layers
+MONITOR 2026-12-03T15:35:37+00:00
+Filesystem      Size  Used Avail Use% Mounted on
+C:\             238G  219G   20G  92% /mnt/c
+/dev/sdd       1007G   10G  946G   2% /var/lib/docker
+MONITOR 2026-12-03T15:35:40+00:00
+Filesystem      Size  Used Avail Use% Mounted on
+C:\             238G  219G   20G  92% /mnt/c
+/dev/sdd       1007G   10G  946G   2% /var/lib/docker
+MONITOR 2026-12-03T15:35:45+00:00
+Filesystem      Size  Used Avail Use% Mounted on
+C:\             238G  219G   20G  92% /mnt/c
+/dev/sdd       1007G   11G  946G   2% /var/lib/docker
+MONITOR 2026-12-03T15:35:50+00:00
+Filesystem      Size  Used Avail Use% Mounted on
+C:\             238G  219G   20G  92% /mnt/c
+/dev/sdd       1007G   11G  946G   2% /var/lib/docker
+MONITOR 2026-12-03T15:35:55+00:00
+Filesystem      Size  Used Avail Use% Mounted on
+C:\             238G  219G   20G  92% /mnt/c
+/dev/sdd       1007G   11G  946G   2% /var/lib/docker
+MONITOR 2026-12-03T15:36:00+00:00
+Filesystem      Size  Used Avail Use% Mounted on
+C:\             238G  219G   20G  92% /mnt/c
+/dev/sdd       1007G   11G  946G   2% /var/lib/docker
+MONITOR 2026-12-03T15:36:05+00:00
+Filesystem      Size  Used Avail Use% Mounted on
+C:\             238G  219G   20G  92% /mnt/c
+/dev/sdd       1007G   11G  946G   2% /var/lib/docker
+MONITOR 2026-12-03T15:36:10+00:00
+Filesystem      Size  Used Avail Use% Mounted on
+C:\             238G  219G   20G  92% /mnt/c
+/dev/sdd       1007G   11G  946G   2% /var/lib/docker
+MONITOR 2026-12-03T15:36:14+00:00
+Filesystem      Size  Used Avail Use% Mounted on
+C:\             238G  219G   20G  92% /mnt/c
+/dev/sdd       1007G   11G  946G   2% /var/lib/docker
+MONITOR 2026-12-03T15:36:19+00:00
+Filesystem      Size  Used Avail Use% Mounted on
+C:\             238G  219G   20G  92% /mnt/c
+/dev/sdd       1007G   11G  946G   2% /var/lib/docker
+MONITOR 2026-12-03T15:36:24+00:00
+Filesystem      Size  Used Avail Use% Mounted on
+C:\             238G  219G   20G  92% /mnt/c
+/dev/sdd       1007G   11G  946G   2% /var/lib/docker
+MONITOR 2026-12-03T15:36:29+00:00
+Filesystem      Size  Used Avail Use% Mounted on
+C:\             238G  219G   20G  92% /mnt/c
+/dev/sdd       1007G   11G  946G   2% /var/lib/docker
+MONITOR 2026-12-03T15:36:34+00:00
+Filesystem      Size  Used Avail Use% Mounted on
+C:\             238G  219G   20G  92% /mnt/c
+/dev/sdd       1007G   11G  946G   2% /var/lib/docker
+MONITOR 2026-12-03T15:36:39+00:00
+Filesystem      Size  Used Avail Use% Mounted on
+C:\             238G  219G   20G  92% /mnt/c
+/dev/sdd       1007G   11G  946G   2% /var/lib/docker
+MONITOR 2026-12-03T15:36:43+00:00
+Filesystem      Size  Used Avail Use% Mounted on
+C:\             238G  219G   20G  92% /mnt/c
+/dev/sdd       1007G   11G  946G   2% /var/lib/docker
+MONITOR 2026-12-03T15:36:48+00:00
+Filesystem      Size  Used Avail Use% Mounted on
+C:\             238G  219G   20G  92% /mnt/c
+/dev/sdd       1007G   11G  946G   2% /var/lib/docker
+MONITOR 2026-12-03T15:36:53+00:00
+Filesystem      Size  Used Avail Use% Mounted on
+C:\             238G  219G   20G  92% /mnt/c
+/dev/sdd       1007G   11G  946G   2% /var/lib/docker
+MONITOR 2026-12-03T15:36:58+00:00
+Filesystem      Size  Used Avail Use% Mounted on
+C:\             238G  219G   20G  92% /mnt/c
+/dev/sdd       1007G   11G  946G   2% /var/lib/docker
+MONITOR 2026-12-03T15:37:03+00:00
+Filesystem      Size  Used Avail Use% Mounted on
+C:\             238G  219G   20G  92% /mnt/c
+/dev/sdd       1007G   11G  946G   2% /var/lib/docker
+MONITOR 2026-12-03T15:37:08+00:00
+Filesystem      Size  Used Avail Use% Mounted on
+C:\             238G  219G   20G  92% /mnt/c
+/dev/sdd       1007G   11G  946G   2% /var/lib/docker
+MONITOR 2026-12-03T15:37:13+00:00
+Filesystem      Size  Used Avail Use% Mounted on
+C:\             238G  219G   20G  92% /mnt/c
+/dev/sdd       1007G   11G  946G   2% /var/lib/docker
+MONITOR 2026-12-03T15:37:17+00:00
+Filesystem      Size  Used Avail Use% Mounted on
+C:\             238G  219G   20G  92% /mnt/c
+/dev/sdd       1007G   11G  946G   2% /var/lib/docker
+MONITOR 2026-12-03T15:37:22+00:00
+Filesystem      Size  Used Avail Use% Mounted on
+C:\             238G  219G   20G  92% /mnt/c
+/dev/sdd       1007G   11G  946G   2% /var/lib/docker
+#17 exporting layers 108.8s done
+#17 exporting manifest sha256:f6e6a7104f2a9f887dd711493a43cd342deb86296431100a9fa066ae89d3677c 0.0s done
+#17 exporting config sha256:a193658dd6813e4a692c5d11af69e13dc18ad55b0eaeaace4877e68c8b4e40f6 0.0s done
+#17 exporting attestation manifest sha256:adcf15cb933d565c496d281aedfa62a71bfd03a902ac4f9a739ae3c870f93c0f 0.1s done
+#17 exporting manifest list sha256:a10ade6c1a164fd77e8a7e3bc5ad43daaa4f1ea43a02a4ae4784d9b6bd160f43
+#17 exporting manifest list sha256:a10ade6c1a164fd77e8a7e3bc5ad43daaa4f1ea43a02a4ae4784d9b6bd160f43 0.0s done
+#17 naming to docker.io/library/mlops-california-housing-api:4-3529ed4ff62e done
+#17 unpacking to docker.io/library/mlops-california-housing-api:4-3529ed4ff62e
+MONITOR 2026-12-03T15:37:27+00:00
+Filesystem      Size  Used Avail Use% Mounted on
+C:\             238G  219G   20G  92% /mnt/c
+/dev/sdd       1007G   11G  946G   2% /var/lib/docker
+MONITOR 2026-12-03T15:37:32+00:00
+Filesystem      Size  Used Avail Use% Mounted on
+C:\             238G  219G   20G  92% /mnt/c
+/dev/sdd       1007G   11G  946G   2% /var/lib/docker
+MONITOR 2026-12-03T15:37:37+00:00
+Filesystem      Size  Used Avail Use% Mounted on
+C:\             238G  219G   20G  92% /mnt/c
+/dev/sdd       1007G   11G  945G   2% /var/lib/docker
+MONITOR 2026-12-03T15:37:42+00:00
+Filesystem      Size  Used Avail Use% Mounted on
+C:\             238G  219G   20G  92% /mnt/c
+/dev/sdd       1007G   11G  945G   2% /var/lib/docker
+MONITOR 2026-12-03T15:37:46+00:00
+Filesystem      Size  Used Avail Use% Mounted on
+C:\             238G  219G   20G  92% /mnt/c
+/dev/sdd       1007G   11G  945G   2% /var/lib/docker
+MONITOR 2026-12-03T15:37:51+00:00
+Filesystem      Size  Used Avail Use% Mounted on
+C:\             238G  219G   20G  92% /mnt/c
+/dev/sdd       1007G   12G  945G   2% /var/lib/docker
+MONITOR 2026-12-03T15:37:56+00:00
+Filesystem      Size  Used Avail Use% Mounted on
+C:\             238G  219G   19G  93% /mnt/c
+/dev/sdd       1007G   12G  945G   2% /var/lib/docker
+#17 unpacking to docker.io/library/mlops-california-housing-api:4-3529ed4ff62e 35.4s done
+#17 DONE 144.6s
+
+#18 [api] resolving provenance for metadata file
+#18 DONE 0.0s
+ api  Built
+== Build API MODEL_VERSION=3 ==
+MONITOR 2026-12-03T15:38:01+00:00
+Filesystem      Size  Used Avail Use% Mounted on
+C:\             238G  219G   19G  93% /mnt/c
+/dev/sdd       1007G   12G  945G   2% /var/lib/docker
+--progress is a global compose flag, better use `docker compose --progress xx build ...
+time="2026-12-03T15:38:02Z" level=warning msg="Docker Compose is configured to build using Bake, but buildx isn't installed"
+#0 building with "default" instance using docker driver
+
+#1 [api internal] load build definition from Dockerfile
+#1 transferring dockerfile: 1.37kB done
+#1 DONE 0.0s
+
+#2 [api internal] load metadata for docker.io/library/python:3.12-slim
+#2 DONE 1.5s
+
+#3 [api internal] load .dockerignore
+#3 transferring context: 165B done
+#3 DONE 0.0s
+
+#4 [api internal] load build context
+#4 transferring context: 44.31kB 0.1s done
+#4 DONE 0.2s
+
+#5 [api  1/12] FROM docker.io/library/python:3.12-slim@sha256:5b5fe805d367f8f5a359ded6ab2652b7f9a206453ee6ee789c0045ba6ec15016
+#5 resolve docker.io/library/python:3.12-slim@sha256:5b5fe805d367f8f5a359ded6ab2652b7f9a206453ee6ee789c0045ba6ec15016 0.1s done
+#5 DONE 0.1s
+
+#6 [api  2/12] WORKDIR /app
+#6 CACHED
+
+#7 [api  3/12] RUN addgroup --system appgroup && adduser --system --ingroup appgroup appuser
+#7 DONE 1.7s
+
+#8 [api  4/12] COPY requirements.txt .
+#8 DONE 0.1s
+
+#9 [api  5/12] RUN pip install --no-cache-dir -r requirements.txt
+MONITOR 2026-12-03T15:38:06+00:00
+Filesystem      Size  Used Avail Use% Mounted on
+C:\             238G  220G   19G  93% /mnt/c
+/dev/sdd       1007G   12G  945G   2% /var/lib/docker
+#9 4.867 Collecting alembic==1.13.3 (from -r requirements.txt (line 1))
+#9 5.081   Downloading alembic-1.13.3-py3-none-any.whl.metadata (7.4 kB)
+#9 5.134 Collecting annotated-types==0.8.0 (from -r requirements.txt (line 2))
+#9 5.162   Downloading annotated_types-0.8.0-py3-none-any.whl.metadata (15 kB)
+#9 5.293 Collecting anyio==4.16.0 (from -r requirements.txt (line 3))
+#9 5.353   Downloading anyio-4.16.0-py3-none-any.whl.metadata (4.7 kB)
+#9 5.438 Collecting blinker==1.9.0 (from -r requirements.txt (line 4))
+#9 5.483   Downloading blinker-1.9.0-py3-none-any.whl.metadata (1.6 kB)
+#9 5.632 Collecting cachetools==5.5.2 (from -r requirements.txt (line 5))
+MONITOR 2026-12-03T15:38:11+00:00
+Filesystem      Size  Used Avail Use% Mounted on
+C:\             238G  220G   19G  93% /mnt/c
+/dev/sdd       1007G   12G  945G   2% /var/lib/docker
+#9 5.675   Downloading cachetools-5.5.2-py3-none-any.whl.metadata (5.4 kB)
+#9 5.813 Collecting certifi==2026.11.20 (from -r requirements.txt (line 6))
+#9 5.866   Downloading certifi-2026.11.20-py3-none-any.whl.metadata (2.5 kB)
+#9 6.383 Collecting cffi==2.1.1 (from -r requirements.txt (line 7))
+#9 6.413   Downloading cffi-2.1.1-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (2.5 kB)
+#9 6.949 Collecting charset-normalizer==3.5.3 (from -r requirements.txt (line 8))
+#9 6.982   Downloading charset_normalizer-3.5.3-cp312-cp312-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl.metadata (43 kB)
+#9 7.080 Collecting click==8.5.1 (from -r requirements.txt (line 9))
+#9 7.105   Downloading click-8.5.1-py3-none-any.whl.metadata (2.6 kB)
+#9 7.162 Collecting cloudpickle==3.1.3 (from -r requirements.txt (line 10))
+#9 7.193   Downloading cloudpickle-3.1.3-py3-none-any.whl.metadata (7.1 kB)
+#9 7.496 Collecting contourpy==1.4.0 (from -r requirements.txt (line 11))
+#9 7.536   Downloading contourpy-1.4.0-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl.metadata (3.8 kB)
+#9 9.215 Collecting coverage==7.18.0 (from -r requirements.txt (line 12))
+#9 9.243   Downloading coverage-7.18.0-cp312-cp312-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl.metadata (8.3 kB)
+#9 9.881 Collecting cryptography==51.0.0 (from -r requirements.txt (line 13))
+#9 9.913   Downloading cryptography-51.0.0-cp311-abi3-manylinux_2_34_x86_64.whl.metadata (4.5 kB)
+#9 9.956 Collecting cycler==0.12.1 (from -r requirements.txt (line 14))
+#9 8.576   Downloading cycler-0.12.1-py3-none-any.whl.metadata (3.8 kB)
+#9 8.761 Collecting databricks-sdk==0.171.0 (from -r requirements.txt (line 15))
+#9 8.805   Downloading databricks_sdk-0.171.0-py3-none-any.whl.metadata (44 kB)
+#9 8.925 Collecting docker==7.2.0 (from -r requirements.txt (line 16))
+#9 8.962   Downloading docker-7.2.0-py3-none-any.whl.metadata (3.8 kB)
+#9 9.284 Collecting fastapi==0.115.5 (from -r requirements.txt (line 17))
+MONITOR 2026-12-03T15:38:15+00:00
+Filesystem      Size  Used Avail Use% Mounted on
+C:\             238G  220G   19G  93% /mnt/c
+/dev/sdd       1007G   12G  945G   2% /var/lib/docker
+#9 9.317   Downloading fastapi-0.115.5-py3-none-any.whl.metadata (27 kB)
+#9 9.528 Collecting Flask==3.1.3 (from -r requirements.txt (line 18))
+#9 9.579   Downloading flask-3.1.3-py3-none-any.whl.metadata (3.2 kB)
+#9 10.21 Collecting fonttools==4.69.1 (from -r requirements.txt (line 19))
+#9 10.27   Downloading fonttools-4.69.1-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (147 kB)
+#9 10.49 Collecting gitdb==4.0.12 (from -r requirements.txt (line 20))
+#9 10.54   Downloading gitdb-4.0.12-py3-none-any.whl.metadata (1.2 kB)
+#9 10.72 Collecting GitPython==3.2.1 (from -r requirements.txt (line 21))
+#9 10.76   Downloading gitpython-3.2.1-py3-none-any.whl.metadata (13 kB)
+#9 10.97 Collecting google-auth==2.63.2 (from -r requirements.txt (line 22))
+#9 11.00   Downloading google_auth-2.63.2-py3-none-any.whl.metadata (6.0 kB)
+#9 11.17 Collecting graphene==3.4.3 (from -r requirements.txt (line 23))
+#9 11.21   Downloading graphene-3.4.3-py2.py3-none-any.whl.metadata (6.9 kB)
+#9 11.34 Collecting graphql-core==3.2.14 (from -r requirements.txt (line 24))
+#9 11.42   Downloading graphql_core-3.2.14-py3-none-any.whl.metadata (11 kB)
+#9 11.77 Collecting graphql-relay==3.2.0 (from -r requirements.txt (line 25))
+#9 11.82   Downloading graphql_relay-3.2.0-py3-none-any.whl.metadata (12 kB)
+#9 12.58 Collecting greenlet==3.5.6 (from -r requirements.txt (line 26))
+#9 12.62   Downloading greenlet-3.5.6-cp312-cp312-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl.metadata (3.8 kB)
+#9 12.75 Collecting gunicorn==23.0.0 (from -r requirements.txt (line 27))
+#9 12.79   Downloading gunicorn-23.0.0-py3-none-any.whl.metadata (4.4 kB)
+#9 12.87 Collecting h11==0.16.0 (from -r requirements.txt (line 28))
+#9 12.91   Downloading h11-0.16.0-py3-none-any.whl.metadata (8.3 kB)
+#9 13.00 Collecting httpx==0.27.2 (from -r requirements.txt (line 29))
+#9 13.03   Downloading httpx-0.27.2-py3-none-any.whl.metadata (7.1 kB)
+#9 13.21 Collecting idna==3.20 (from -r requirements.txt (line 30))
+#9 13.24   Downloading idna-3.20-py3-none-any.whl.metadata (7.2 kB)
+#9 13.47 Collecting importlib_metadata==8.9.0 (from -r requirements.txt (line 31))
+#9 13.51   Downloading importlib_metadata-8.9.0-py3-none-any.whl.metadata (4.5 kB)
+#9 13.56 Collecting iniconfig==2.3.1 (from -r requirements.txt (line 32))
+#9 13.59   Downloading iniconfig-2.3.1-py3-none-any.whl.metadata (2.8 kB)
+#9 13.64 Collecting itsdangerous==2.2.0 (from -r requirements.txt (line 33))
+#9 13.72   Downloading itsdangerous-2.2.0-py3-none-any.whl.metadata (1.9 kB)
+#9 13.79 Collecting Jinja2==3.1.6 (from -r requirements.txt (line 34))
+#9 13.82   Downloading jinja2-3.1.6-py3-none-any.whl.metadata (2.9 kB)
+#9 13.95 Collecting joblib==1.6.0 (from -r requirements.txt (line 35))
+#9 13.99   Downloading joblib-1.6.0-py3-none-any.whl.metadata (6.5 kB)
+#9 14.30 Collecting kiwisolver==1.5.1 (from -r requirements.txt (line 36))
+MONITOR 2026-12-03T15:38:20+00:00
+Filesystem      Size  Used Avail Use% Mounted on
+C:\             238G  220G   19G  93% /mnt/c
+/dev/sdd       1007G   12G  945G   2% /var/lib/docker
+#9 14.33   Downloading kiwisolver-1.5.1-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (5.2 kB)
+#9 14.41 Collecting Mako==1.4.3 (from -r requirements.txt (line 37))
+#9 14.44   Downloading mako-1.4.3-py3-none-any.whl.metadata (2.9 kB)
+#9 14.51 Collecting Markdown==3.11.4 (from -r requirements.txt (line 38))
+#9 14.54   Downloading markdown-3.11.4-py3-none-any.whl.metadata (5.1 kB)
+#9 14.78 Collecting MarkupSafe==3.0.4 (from -r requirements.txt (line 39))
+#9 14.82   Downloading markupsafe-3.0.4-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (2.7 kB)
+#9 15.50 Collecting matplotlib==3.11.2 (from -r requirements.txt (line 40))
+#9 15.54   Downloading matplotlib-3.11.2-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (80 kB)
+#9 15.77 Collecting mlflow==2.17.2 (from -r requirements.txt (line 41))
+#9 15.81   Downloading mlflow-2.17.2-py3-none-any.whl.metadata (29 kB)
+#9 16.04 Collecting mlflow-skinny==2.17.2 (from -r requirements.txt (line 42))
+#9 16.07   Downloading mlflow_skinny-2.17.2-py3-none-any.whl.metadata (30 kB)
+#9 16.86 Collecting numpy==2.1.3 (from -r requirements.txt (line 43))
+#9 16.89   Downloading numpy-2.1.3-cp312-cp312-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (62 kB)
+#9 17.11 Collecting opentelemetry-api==1.45.3 (from -r requirements.txt (line 44))
+#9 17.23   Downloading opentelemetry_api-1.45.3-py3-none-any.whl.metadata (1.4 kB)
+#9 17.41 Collecting opentelemetry-sdk==1.45.3 (from -r requirements.txt (line 45))
+#9 17.58   Downloading opentelemetry_sdk-1.45.3-py3-none-any.whl.metadata (1.6 kB)
+#9 17.67 Collecting opentelemetry-semantic-conventions==0.66b3 (from -r requirements.txt (line 46))
+#9 17.73   Downloading opentelemetry_semantic_conventions-0.66b3-py3-none-any.whl.metadata (2.4 kB)
+#9 17.81 Collecting packaging==24.2 (from -r requirements.txt (line 47))
+#9 17.84   Downloading packaging-24.2-py3-none-any.whl.metadata (3.2 kB)
+#9 18.55 Collecting pandas==2.2.3 (from -r requirements.txt (line 48))
+#9 18.62   Downloading pandas-2.2.3-cp312-cp312-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (89 kB)
+MONITOR 2026-12-03T15:38:25+00:00
+Filesystem      Size  Used Avail Use% Mounted on
+C:\             238G  220G   19G  93% /mnt/c
+/dev/sdd       1007G   12G  945G   2% /var/lib/docker
+#9 19.45 Collecting pillow==13.0.0 (from -r requirements.txt (line 49))
+#9 19.50   Downloading pillow-13.0.0-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl.metadata (9.1 kB)
+#9 19.56 Collecting pluggy==1.7.0 (from -r requirements.txt (line 50))
+#9 19.63   Downloading pluggy-1.7.0-py3-none-any.whl.metadata (5.0 kB)
+#9 20.70 Collecting protobuf==5.29.6 (from -r requirements.txt (line 51))
+#9 20.73   Downloading protobuf-5.29.6-cp38-abi3-manylinux2014_x86_64.whl.metadata (592 bytes)
+#9 21.11 Collecting pyarrow==17.0.0 (from -r requirements.txt (line 52))
+#9 21.14   Downloading pyarrow-17.0.0-cp312-cp312-manylinux_2_28_x86_64.whl.metadata (3.3 kB)
+#9 21.24 Collecting pyasn1==0.6.5 (from -r requirements.txt (line 53))
+#9 21.28   Downloading pyasn1-0.6.5-py3-none-any.whl.metadata (8.4 kB)
+#9 21.41 Collecting pyasn1_modules==0.4.2 (from -r requirements.txt (line 54))
+#9 21.46   Downloading pyasn1_modules-0.4.2-py3-none-any.whl.metadata (3.5 kB)
+#9 21.52 Collecting pycparser==3.12 (from -r requirements.txt (line 55))
+#9 21.56   Downloading pycparser-3.12-py3-none-any.whl.metadata (9.7 kB)
+#9 22.40 Collecting pydantic==2.10.2 (from -r requirements.txt (line 56))
+#9 22.44   Downloading pydantic-2.10.2-py3-none-any.whl.metadata (170 kB)
+MONITOR 2026-12-03T15:38:30+00:00
+Filesystem      Size  Used Avail Use% Mounted on
+C:\             238G  220G   19G  93% /mnt/c
+/dev/sdd       1007G   12G  945G   2% /var/lib/docker
+#9 26.33 Collecting pydantic_core==2.27.1 (from -r requirements.txt (line 57))
+#9 26.37   Downloading pydantic_core-2.27.1-cp312-cp312-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (6.6 kB)
+#9 26.57 Collecting pyparsing==3.3.3 (from -r requirements.txt (line 58))
+#9 26.61   Downloading pyparsing-3.3.3-py3-none-any.whl.metadata (5.9 kB)
+#9 26.84 Collecting pytest==8.3.4 (from -r requirements.txt (line 59))
+#9 27.00   Downloading pytest-8.3.4-py3-none-any.whl.metadata (7.5 kB)
+#9 27.12 Collecting pytest-cov==6.0.0 (from -r requirements.txt (line 60))
+#9 27.17   Downloading pytest_cov-6.0.0-py3-none-any.whl.metadata (27 kB)
+#9 27.32 Collecting python-dateutil==2.9.0.post0 (from -r requirements.txt (line 61))
+#9 27.37   Downloading python_dateutil-2.9.0.post0-py2.py3-none-any.whl.metadata (8.4 kB)
+#9 27.80 Collecting pytz==2026.6 (from -r requirements.txt (line 62))
+#9 27.83   Downloading pytz-2026.6-py2.py3-none-any.whl.metadata (22 kB)
+#9 28.08 Collecting PyYAML==6.0.2 (from -r requirements.txt (line 63))
+#9 28.16   Downloading PyYAML-6.0.2-cp312-cp312-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (2.1 kB)
+#9 28.36 Collecting requests==2.34.2 (from -r requirements.txt (line 64))
+#9 28.40   Downloading requests-2.34.2-py3-none-any.whl.metadata (4.8 kB)
+MONITOR 2026-12-03T15:38:35+00:00
+Filesystem      Size  Used Avail Use% Mounted on
+C:\             238G  220G   19G  93% /mnt/c
+/dev/sdd       1007G   12G  945G   2% /var/lib/docker
+#9 30.59 Collecting ruff==0.8.2 (from -r requirements.txt (line 65))
+#9 30.62   Downloading ruff-0.8.2-py3-none-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (25 kB)
+#9 30.95 Collecting scikit-learn==1.5.2 (from -r requirements.txt (line 66))
+#9 30.99   Downloading scikit_learn-1.5.2-cp312-cp312-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (13 kB)
+#9 31.60 Collecting scipy==1.18.1 (from -r requirements.txt (line 67))
+#9 31.66   Downloading scipy-1.18.1-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl.metadata (62 kB)
+#9 31.86 Collecting six==1.17.0 (from -r requirements.txt (line 68))
+#9 31.92   Downloading six-1.17.0-py2.py3-none-any.whl.metadata (1.7 kB)
+#9 31.99 Collecting smmap==5.0.3 (from -r requirements.txt (line 69))
+#9 32.04   Downloading smmap-5.0.3-py3-none-any.whl.metadata (4.6 kB)
+#9 33.62 Collecting SQLAlchemy==1.4.54 (from -r requirements.txt (line 70))
+#9 33.67   Downloading SQLAlchemy-1.4.54-cp312-cp312-manylinux_2_5_x86_64.manylinux1_x86_64.manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (10 kB)
+#9 33.80 Collecting sqlparse==0.6.1 (from -r requirements.txt (line 71))
+#9 33.83   Downloading sqlparse-0.6.1-py3-none-any.whl.metadata (6.9 kB)
+#9 34.05 Collecting starlette==0.41.3 (from -r requirements.txt (line 72))
+#9 34.12   Downloading starlette-0.41.3-py3-none-any.whl.metadata (6.0 kB)
+#9 34.23 Collecting threadpoolctl==3.8.0 (from -r requirements.txt (line 73))
+#9 34.36   Downloading threadpoolctl-3.8.0-py3-none-any.whl.metadata (29 kB)
+MONITOR 2026-12-03T15:38:40+00:00
+Filesystem      Size  Used Avail Use% Mounted on
+C:\             238G  220G   19G  93% /mnt/c
+/dev/sdd       1007G   12G  945G   2% /var/lib/docker
+#9 34.82 Collecting typing_extensions==4.16.0 (from -r requirements.txt (line 74))
+#9 34.89   Downloading typing_extensions-4.16.0-py3-none-any.whl.metadata (3.3 kB)
+#9 34.96 Collecting tzdata==2026.6 (from -r requirements.txt (line 75))
+#9 35.02   Downloading tzdata-2026.6-py2.py3-none-any.whl.metadata (1.4 kB)
+#9 35.21 Collecting urllib3==2.8.0 (from -r requirements.txt (line 76))
+#9 35.24   Downloading urllib3-2.8.0-py3-none-any.whl.metadata (7.4 kB)
+#9 35.48 Collecting uvicorn==0.32.1 (from -r requirements.txt (line 77))
+#9 35.53   Downloading uvicorn-0.32.1-py3-none-any.whl.metadata (6.6 kB)
+#9 35.70 Collecting Werkzeug==3.1.9 (from -r requirements.txt (line 78))
+#9 35.77   Downloading werkzeug-3.1.9-py3-none-any.whl.metadata (4.1 kB)
+#9 35.96 Collecting zipp==4.1.2 (from -r requirements.txt (line 79))
+#9 36.02   Downloading zipp-4.1.2-py3-none-any.whl.metadata (3.6 kB)
+#9 37.73 Collecting httpcore==1.* (from httpx==0.27.2->-r requirements.txt (line 29))
+#9 37.77   Downloading httpcore-1.0.9-py3-none-any.whl.metadata (21 kB)
+#9 37.85 Collecting sniffio (from httpx==0.27.2->-r requirements.txt (line 29))
+#9 37.89   Downloading sniffio-1.3.1-py3-none-any.whl.metadata (3.9 kB)
+MONITOR 2026-12-03T15:38:45+00:00
+Filesystem      Size  Used Avail Use% Mounted on
+C:\             238G  220G   19G  93% /mnt/c
+/dev/sdd       1007G   12G  945G   2% /var/lib/docker
+#9 40.76 Downloading alembic-1.13.3-py3-none-any.whl (233 kB)
+#9 39.39 Downloading annotated_types-0.8.0-py3-none-any.whl (13 kB)
+#9 39.48 Downloading anyio-4.16.0-py3-none-any.whl (134 kB)
+#9 39.56 Downloading blinker-1.9.0-py3-none-any.whl (8.5 kB)
+#9 39.61 Downloading cachetools-5.5.2-py3-none-any.whl (10 kB)
+#9 39.67 Downloading certifi-2026.11.20-py3-none-any.whl (127 kB)
+#9 39.77 Downloading cffi-2.1.1-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (221 kB)
+#9 40.00 Downloading charset_normalizer-3.5.3-cp312-cp312-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl (257 kB)
+#9 40.21 Downloading click-8.5.1-py3-none-any.whl (126 kB)
+#9 40.29 Downloading cloudpickle-3.1.3-py3-none-any.whl (22 kB)
+#9 40.33 Downloading contourpy-1.4.0-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (383 kB)
+#9 40.58 Downloading coverage-7.18.0-cp312-cp312-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl (266 kB)
+#9 40.76 Downloading cryptography-51.0.0-cp311-abi3-manylinux_2_34_x86_64.whl (4.9 MB)
+#9 42.65    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 4.9/4.9 MB 2.6 MB/s eta 0:00:00
+#9 42.70 Downloading cycler-0.12.1-py3-none-any.whl (8.3 kB)
+#9 42.74 Downloading databricks_sdk-0.171.0-py3-none-any.whl (1.3 MB)
+MONITOR 2026-12-03T15:38:49+00:00
+Filesystem      Size  Used Avail Use% Mounted on
+C:\             238G  220G   19G  93% /mnt/c
+/dev/sdd       1007G   12G  945G   2% /var/lib/docker
+#9 43.33    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1.3/1.3 MB 2.3 MB/s eta 0:00:00
+#9 43.37 Downloading docker-7.2.0-py3-none-any.whl (148 kB)
+#9 43.47 Downloading fastapi-0.115.5-py3-none-any.whl (94 kB)
+#9 43.54 Downloading flask-3.1.3-py3-none-any.whl (103 kB)
+#9 43.60 Downloading fonttools-4.69.1-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (6.7 MB)
+#9 47.11    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 6.7/6.7 MB 1.9 MB/s eta 0:00:00
+#9 47.19 Downloading gitdb-4.0.12-py3-none-any.whl (62 kB)
+#9 47.25 Downloading gitpython-3.2.1-py3-none-any.whl (231 kB)
+#9 47.39 Downloading google_auth-2.63.2-py3-none-any.whl (273 kB)
+#9 47.57 Downloading graphene-3.4.3-py2.py3-none-any.whl (114 kB)
+#9 47.64 Downloading graphql_core-3.2.14-py3-none-any.whl (279 kB)
+#9 47.89 Downloading graphql_relay-3.2.0-py3-none-any.whl (16 kB)
+#9 47.93 Downloading greenlet-3.5.6-cp312-cp312-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl (621 kB)
+MONITOR 2026-12-03T15:38:54+00:00
+Filesystem      Size  Used Avail Use% Mounted on
+C:\             238G  220G   19G  93% /mnt/c
+/dev/sdd       1007G   12G  945G   2% /var/lib/docker
+#9 48.62    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 621.4/621.4 kB 1.3 MB/s eta 0:00:00
+#9 48.65 Downloading gunicorn-23.0.0-py3-none-any.whl (85 kB)
+#9 48.72 Downloading h11-0.16.0-py3-none-any.whl (37 kB)
+#9 48.77 Downloading httpx-0.27.2-py3-none-any.whl (76 kB)
+#9 48.84 Downloading idna-3.20-py3-none-any.whl (69 kB)
+#9 48.90 Downloading importlib_metadata-8.9.0-py3-none-any.whl (27 kB)
+#9 48.98 Downloading iniconfig-2.3.1-py3-none-any.whl (7.6 kB)
+#9 49.01 Downloading itsdangerous-2.2.0-py3-none-any.whl (16 kB)
+#9 49.05 Downloading jinja2-3.1.6-py3-none-any.whl (134 kB)
+#9 49.18 Downloading joblib-1.6.0-py3-none-any.whl (306 kB)
+#9 49.44 Downloading kiwisolver-1.5.1-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (1.5 MB)
+#9 50.78    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1.5/1.5 MB 1.1 MB/s eta 0:00:00
+#9 50.81 Downloading mako-1.4.3-py3-none-any.whl (80 kB)
+#9 50.90 Downloading markdown-3.11.4-py3-none-any.whl (119 kB)
+#9 50.98 Downloading markupsafe-3.0.4-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (22 kB)
+#9 51.03 Downloading matplotlib-3.11.2-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (9.9 MB)
+MONITOR 2026-12-03T15:38:59+00:00
+Filesystem      Size  Used Avail Use% Mounted on
+C:\             238G  220G   19G  93% /mnt/c
+/dev/sdd       1007G   12G  945G   2% /var/lib/docker
+#9 56.93    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 9.9/9.9 MB 1.7 MB/s eta 0:00:00
+#9 57.02 Downloading mlflow-2.17.2-py3-none-any.whl (26.7 MB)
+MONITOR 2026-12-03T15:39:04+00:00
+Filesystem      Size  Used Avail Use% Mounted on
+C:\             238G  220G   19G  93% /mnt/c
+/dev/sdd       1007G   12G  945G   2% /var/lib/docker
+MONITOR 2026-12-03T15:39:09+00:00
+Filesystem      Size  Used Avail Use% Mounted on
+C:\             238G  220G   19G  93% /mnt/c
+/dev/sdd       1007G   12G  945G   2% /var/lib/docker
+MONITOR 2026-12-03T15:39:14+00:00
+Filesystem      Size  Used Avail Use% Mounted on
+C:\             238G  220G   19G  93% /mnt/c
+/dev/sdd       1007G   12G  945G   2% /var/lib/docker
+MONITOR 2026-12-03T15:39:18+00:00
+Filesystem      Size  Used Avail Use% Mounted on
+C:\             238G  220G   19G  93% /mnt/c
+/dev/sdd       1007G   12G  945G   2% /var/lib/docker
+MONITOR 2026-12-03T15:39:23+00:00
+Filesystem      Size  Used Avail Use% Mounted on
+C:\             238G  220G   19G  93% /mnt/c
+/dev/sdd       1007G   12G  945G   2% /var/lib/docker
+#9 77.93    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 26.7/26.7 MB 1.2 MB/s eta 0:00:00
+#9 77.97 Downloading mlflow_skinny-2.17.2-py3-none-any.whl (5.7 MB)
+MONITOR 2026-12-03T15:39:28+00:00
+Filesystem      Size  Used Avail Use% Mounted on
+C:\             238G  220G   19G  93% /mnt/c
+/dev/sdd       1007G   12G  945G   2% /var/lib/docker
+#9 82.36    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 5.7/5.7 MB 1.3 MB/s eta 0:00:00
+#9 82.47 Downloading numpy-2.1.3-cp312-cp312-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (16.0 MB)
+MONITOR 2026-12-03T15:39:33+00:00
+Filesystem      Size  Used Avail Use% Mounted on
+C:\             238G  220G   19G  93% /mnt/c
+/dev/sdd       1007G   12G  945G   2% /var/lib/docker
+MONITOR 2026-12-03T15:39:38+00:00
+Filesystem      Size  Used Avail Use% Mounted on
+C:\             238G  220G   19G  93% /mnt/c
+/dev/sdd       1007G   12G  945G   2% /var/lib/docker
+MONITOR 2026-12-03T15:39:43+00:00
+Filesystem      Size  Used Avail Use% Mounted on
+C:\             238G  220G   19G  93% /mnt/c
+/dev/sdd       1007G   12G  945G   2% /var/lib/docker
+MONITOR 2026-12-03T15:39:48+00:00
+Filesystem      Size  Used Avail Use% Mounted on
+C:\             238G  220G   19G  93% /mnt/c
+/dev/sdd       1007G   12G  945G   2% /var/lib/docker
+#9 101.7    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 16.0/16.0 MB 779.2 kB/s eta 0:00:00
+#9 101.7 Downloading opentelemetry_api-1.45.3-py3-none-any.whl (60 kB)
+#9 101.8 Downloading opentelemetry_sdk-1.45.3-py3-none-any.whl (141 kB)
+#9 102.0 Downloading opentelemetry_semantic_conventions-0.66b3-py3-none-any.whl (206 kB)
+#9 102.2 Downloading packaging-24.2-py3-none-any.whl (65 kB)
+#9 102.4 Downloading pandas-2.2.3-cp312-cp312-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (12.7 MB)
+MONITOR 2026-12-03T15:39:52+00:00
+Filesystem      Size  Used Avail Use% Mounted on
+C:\             238G  220G   19G  93% /mnt/c
+/dev/sdd       1007G   12G  945G   2% /var/lib/docker
+#9 107.0    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 12.7/12.7 MB 2.8 MB/s eta 0:00:00
+#9 107.1 Downloading pillow-13.0.0-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (7.1 MB)
+#9 108.8    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 7.1/7.1 MB 4.2 MB/s eta 0:00:00
+#9 108.9 Downloading pluggy-1.7.0-py3-none-any.whl (27 kB)
+#9 108.9 Downloading protobuf-5.29.6-cp38-abi3-manylinux2014_x86_64.whl (320 kB)
+#9 109.0 Downloading pyarrow-17.0.0-cp312-cp312-manylinux_2_28_x86_64.whl (39.9 MB)
+MONITOR 2026-12-03T15:39:57+00:00
+Filesystem      Size  Used Avail Use% Mounted on
+C:\             238G  220G   19G  93% /mnt/c
+/dev/sdd       1007G   12G  945G   2% /var/lib/docker

@@ -1,0 +1,55 @@
+{
+  "status": "PASS",
+  "observations": 20640,
+  "checks": {
+    "columns": {
+      "missing": [],
+      "extra": [],
+      "status": "PASS"
+    },
+    "numeric_types": {
+      "status": "PASS"
+    },
+    "observation_count": {
+      "count": 20640,
+      "status": "PASS"
+    },
+    "missing_values": {
+      "columns": [],
+      "status": "PASS"
+    },
+    "infinite_values": {
+      "status": "PASS"
+    },
+    "business_bounds": {
+      "out_of_bounds": {},
+      "status": "PASS"
+    },
+    "duplicates": {
+      "count": 0,
+      "status": "PASS"
+    },
+    "target_distribution": {
+      "min": 0.14999,
+      "max": 5.00001,
+      "mean": 2.068558169089147,
+      "status": "PASS"
+    },
+    "extreme_values": {
+      "counts": {
+        "AveRooms": 9,
+        "AveOccup": 10,
+        "Population": 2
+      },
+      "status": "WARNING"
+    }
+  },
+  "errors": [],
+  "warnings": [
+    "9 extreme values above the review threshold in AveRooms",
+    "10 extreme values above the review threshold in AveOccup",
+    "2 extreme values above the review threshold in Population"
+  ],
+  "data_sha256": "94ef369b909f5c725340b512b7c9a05c1550a554b6592d29303990e3ba521a1f",
+  "timestamp": "2026-12-03T11:24:41.983789+00:00"
+}

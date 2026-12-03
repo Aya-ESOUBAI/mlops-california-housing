@@ -1,0 +1,84 @@
+GIT_COMMIT=3529ed4ff62e MODEL_VERSION=1 docker compose up -d --build mlflow api
+ Image mlops-california-housing-api:1-3529ed4ff62e Building 
+#1 [internal] load local bake definitions
+#1 reading from stdin 667B done
+#1 DONE 0.0s
+
+#2 [internal] load build definition from Dockerfile
+#2 transferring dockerfile: 1.37kB done
+#2 DONE 0.0s
+
+#3 [internal] load metadata for docker.io/library/python:3.12-slim
+#3 DONE 1.1s
+
+#4 [internal] load .dockerignore
+#4 transferring context: 165B done
+#4 DONE 0.0s
+
+#5 [internal] load build context
+#5 transferring context: 39.15kB 0.1s done
+#5 DONE 0.2s
+
+#6 [ 1/12] FROM docker.io/library/python:3.12-slim@sha256:5b5fe805d367f8f5a359ded6ab2652b7f9a206453ee6ee789c0045ba6ec15016
+#6 resolve docker.io/library/python:3.12-slim@sha256:5b5fe805d367f8f5a359ded6ab2652b7f9a206453ee6ee789c0045ba6ec15016 0.2s done
+#6 DONE 0.2s
+
+#7 [10/12] COPY --chown=appuser:appgroup mlflow.db ./mlflow.db
+#7 CACHED
+
+#8 [ 8/12] COPY --chown=appuser:appgroup configs ./configs
+#8 CACHED
+
+#9 [ 2/12] WORKDIR /app
+#9 CACHED
+
+#10 [ 7/12] COPY --chown=appuser:appgroup scripts ./scripts
+#10 CACHED
+
+#11 [11/12] COPY --chown=appuser:appgroup mlartifacts ./mlartifacts
+#11 CACHED
+
+#12 [ 4/12] COPY requirements.txt .
+#12 CACHED
+
+#13 [ 5/12] RUN pip install --no-cache-dir -r requirements.txt
+#13 CACHED
+
+#14 [ 6/12] COPY --chown=appuser:appgroup src ./src
+#14 CACHED
+
+#15 [ 9/12] COPY --chown=appuser:appgroup reports ./reports
+#15 CACHED
+
+#16 [ 3/12] RUN addgroup --system appgroup && adduser --system --ingroup appgroup appuser
+#16 CACHED
+
+#17 [12/12] COPY --chown=appuser:appgroup mlruns ./mlruns
+#17 CACHED
+
+#18 exporting to image
+#18 exporting layers 0.0s done
+#18 exporting manifest sha256:146cf7cfcb5e987e6ebee405fe24937e8b1b951f56a99806c27e4294c41e0bbc done
+#18 exporting config sha256:806f4ee4f2a7085e336d970f83afbe3f69dc26eaffd5bed44e33ab69ff329148 done
+#18 exporting attestation manifest sha256:c447f52ffd21d8dc466cb110ad8a214426939bbfd006cf9dad1fe0c9db91add5 done
+#18 exporting manifest list sha256:4818734a8af6abd620a8559b229e6b2930be7b190dc8add679e127db47fdee81 0.0s done
+#18 naming to docker.io/library/mlops-california-housing-api:1-3529ed4ff62e
+#18 naming to docker.io/library/mlops-california-housing-api:1-3529ed4ff62e done
+#18 unpacking to docker.io/library/mlops-california-housing-api:1-3529ed4ff62e 0.0s done
+#18 DONE -0.6s
+
+#19 resolving provenance for metadata file
+#19 DONE 0.1s
+ Image mlops-california-housing-api:1-3529ed4ff62e Built 
+ Network mlops-california-housing_default Creating 
+ Network mlops-california-housing_default Created 
+ Container mlops-california-housing-mlflow-1 Creating 
+ Container mlops-california-housing-mlflow-1 Created 
+ Container mlops-california-housing-api-1 Creating 
+ Container mlops-california-housing-api-1 Created 
+ Container mlops-california-housing-mlflow-1 Starting 
+ Container mlops-california-housing-mlflow-1 Started 
+ Container mlops-california-housing-mlflow-1 Waiting 
+ Container mlops-california-housing-mlflow-1 Healthy 
+ Container mlops-california-housing-api-1 Starting 
+ Container mlops-california-housing-api-1 Started 

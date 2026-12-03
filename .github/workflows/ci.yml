@@ -1,0 +1,63 @@
+name: Phase 2 CI
+
+on:
+  push:
+    branches: ["main", "feat/etu1-phase2"]
+  pull_request:
+  workflow_dispatch:
+    inputs:
+      gate_scenario:
+        description: "Quality gate scenario"
+        required: true
+        default: "nominal"
+        type: choice
+        options:
+          - nominal
+          - degraded
+
+jobs:
+  phase2:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: python -m venv .venv
+      - run: .venv/bin/python -m pip install --upgrade pip
+      - run: .venv/bin/python -m pip install -r requirements.txt
+      - run: .venv/bin/python -m ruff check src tests scripts
+      - run: make pipeline
+      - name: Generate degraded gate scenario
+        if: github.event_name == 'workflow_dispatch' && inputs.gate_scenario == 'degraded'
+        run: |
+          set +e
+          .venv/bin/python src/gate/quality_gate.py --scenario degraded --report reports/gate_decision_reject.json
+          status=$?
+          set -e
+          if [ "$status" -ne 1 ]; then
+            echo "Expected the degraded gate to reject with exit code 1, got $status"
+            exit 1
+          fi
+          .venv/bin/python -c "import json; assert json.load(open('reports/gate_decision_reject.json'))['decision'] == 'REJECT'"
+      - name: Fail workflow for the red scenario
+        if: github.event_name == 'workflow_dispatch' && inputs.gate_scenario == 'degraded'
+        run: |
+          echo "Intentional CI failure: degraded scenario correctly produced REJECT"
+          exit 1
+      - name: Validate nominal quality gate
+        if: github.event_name != 'workflow_dispatch' || inputs.gate_scenario == 'nominal'
+        run: .venv/bin/python src/gate/quality_gate.py --scenario nominal
+      - run: make test
+      - run: .venv/bin/python scripts/export_openapi.py
+      - run: docker build --build-arg GIT_COMMIT=$GITHUB_SHA --build-arg MODEL_VERSION=1 -t mlops-housing-api:1-$GITHUB_SHA .
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: phase2-ci-reports
+          path: |
+            reports/
+            evidence/
+            htmlcov/
+            docs/openapi.json
