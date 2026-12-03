@@ -2,7 +2,7 @@ name: Phase 2 CI
 
 on:
   push:
-    branches: ["main", "feat/etu1-phase2"]
+    branches: ["main", "feat/etu1-phase2", "test/phase2-degraded"]
   pull_request:
   workflow_dispatch:
     inputs:
@@ -30,7 +30,7 @@ jobs:
       - run: .venv/bin/python -m ruff check src tests scripts
       - run: make pipeline
       - name: Generate degraded gate scenario
-        if: github.event_name == 'workflow_dispatch' && inputs.gate_scenario == 'degraded'
+        if: github.ref == 'refs/heads/test/phase2-degraded' || (github.event_name == 'workflow_dispatch' && inputs.gate_scenario == 'degraded')
         run: |
           set +e
           .venv/bin/python src/gate/quality_gate.py --scenario degraded --report reports/gate_decision_reject.json
@@ -42,7 +42,7 @@ jobs:
           fi
           .venv/bin/python -c "import json; assert json.load(open('reports/gate_decision_reject.json'))['decision'] == 'REJECT'"
       - name: Fail workflow for the red scenario
-        if: github.event_name == 'workflow_dispatch' && inputs.gate_scenario == 'degraded'
+        if: github.ref == 'refs/heads/test/phase2-degraded' || (github.event_name == 'workflow_dispatch' && inputs.gate_scenario == 'degraded')
         run: |
           echo "Intentional CI failure: degraded scenario correctly produced REJECT"
           exit 1
