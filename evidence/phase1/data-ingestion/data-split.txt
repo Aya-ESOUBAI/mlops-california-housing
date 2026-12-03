@@ -1,6 +1,0 @@
-Data split result (real execution)
-
-Train: 14448
-Validation: 3096
-Test: 3096
-Random state: 42
