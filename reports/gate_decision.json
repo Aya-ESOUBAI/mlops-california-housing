@@ -1,0 +1,71 @@
+{
+  "decision": "ACCEPT",
+  "scenario": "nominal",
+  "run_id": "fd8cd8e5f12f4c18895f6d175ef6f2c4",
+  "model_name": "random_forest",
+  "model_fingerprint_sha256": "89f1bdffef81decb3521b068ab3df2ad4a0a0644978d76885b74d32ddd20951f",
+  "metrics": {
+    "mae": 0.3520986257806769,
+    "r2": 0.786416030342207,
+    "test_size": 3096,
+    "recent_mae": 0.36229532179501917,
+    "old_mae": 0.3407612352599553
+  },
+  "subgroup_mae_gap": 0.02153408653506389,
+  "thresholds": {
+    "max_mae": 0.45,
+    "min_r2": 0.7,
+    "max_mae_degradation": 0.02,
+    "max_subgroup_mae_gap": 0.15,
+    "min_test_size": 100,
+    "min_subgroup_size": 50,
+    "house_age_old_threshold": 30
+  },
+  "rules": [
+    {
+      "name": "mae_threshold",
+      "passed": true,
+      "observed": 0.3520986257806769,
+      "threshold": 0.45
+    },
+    {
+      "name": "r2_threshold",
+      "passed": true,
+      "observed": 0.786416030342207,
+      "threshold": 0.7
+    },
+    {
+      "name": "subgroup_mae_gap",
+      "passed": true,
+      "observed": 0.02153408653506389,
+      "threshold": 0.15
+    },
+    {
+      "name": "minimum_test_size",
+      "passed": true,
+      "observed": 3096,
+      "threshold": 100
+    },
+    {
+      "name": "minimum_subgroup_size",
+      "passed": true,
+      "observed": {
+        "recent": 1548,
+        "old": 1548
+      },
+      "threshold": 50
+    },
+    {
+      "name": "production_non_regression",
+      "passed": true,
+      "observed": null,
+      "threshold": 0.02,
+      "reason": "No production model exists at first deployment"
+    }
+  ],
+  "reasons": [],
+  "data_sha256": "94ef369b909f5c725340b512b7c9a05c1550a554b6592d29303990e3ba521a1f",
+  "git_commit": "unknown",
+  "git_dirty": true,
+  "evaluation_date": "2026-12-03T00:07:11.451447+00:00"
+}
