@@ -8,13 +8,17 @@
 - [x] B4 vérifié dans WSL Ubuntu avec le contexte Docker natif `default` (`unix:///var/run/docker.sock`), client/serveur 29.1.3 et Compose 2.40.3. Les images API v3/v4 et MLflow ont été préparées sans nettoyage; Compose a démarré les deux services sans rebuild.
 - [x] B4: les conteneurs API et MLflow sont `healthy`; `/health`, `/predict`, `/model-info` et `/metrics` ont tous répondu HTTP 200 et l'API a servi la version 4 en production.
 - [x] B4: depuis le conteneur API, les trois alias étaient v4 et les artefacts v3/v4 existaient et se chargeaient. C: avait 9,1 Go libres au contrôle final; WSL `/` 941 Go.
-- [x] B5 local: lint réussi, 22 tests réussis, couverture 57%, compilation réussie. La validation CI locale en checkout propre et le scénario REJECT sont conservés dans les preuves existantes; aucun run GitHub n'a été déclenché.
+- [x] B5 local: lint réussi, 22 tests réussis, couverture 57%, compilation réussie. La validation CI locale en checkout propre et le scénario REJECT sont conservés dans les preuves locales, séparément des résultats GitHub.
 - [x] B6: staging v4 vérifié, rollback réel avec tags v4→v3 effectué, staging et production v3 smoke-testés, puis staging et production restaurés sur v4. Tous les alias sont v4 à la fin.
 - [x] B6: le contrôle a révélé que `promote-production` pouvait réutiliser le numéro de version de production antérieur pour étiqueter l'image. Le Makefile lit maintenant la version candidate avant le déploiement; le test réel confirme l'image `mlops-california-housing-api:4-3529ed4ff62e` et le modèle servi v4.
 - [x] Documentation, matrice des preuves et journal des décisions actualisés.
-- [ ] Runs GitHub Actions vert et rouge — à lancer par le responsable après son commit/push.
-- [ ] Captures d'écran et signatures humaines Gate 2/Gate 1 — à réaliser par le responsable.
-- [ ] Commit, push, PR, merge et tag — volontairement non exécutés.
+- [x] CI GitHub nominal — Phase 2 CI #1: push sur `feat/etu1-phase2`, commit `9db5fb5`, Success en 3 min 6 s; Quality Gate ACCEPT, lint, pipeline, tests, export OpenAPI et build Docker réussis; artefact `phase2-ci-reports` généré.
+- [x] CI GitHub dégradée — Phase 2 CI #2: branche temporaire `test/phase2-degraded`, commit `76f3bc5`, Failure attendu en 1 min 27 s. La génération dégradée a réussi et produit REJECT; `Fail workflow for the red scenario` a échoué volontairement avec `Intentional CI failure: degraded scenario correctly produced REJECT` (code 1); artefact `phase2-ci-reports` généré (145 KB).
+- [x] Le scénario dégradé a utilisé la branche temporaire car GitHub exige que le workflow existe sur la branche par défaut pour permettre `workflow_dispatch`. Seul ce déclenchement a été adapté; ne pas fusionner `test/phase2-degraded` dans `main`.
+- [x] Avertissement non bloquant GitHub concernant la dépréciation de Node.js 20: les actions ont été exécutées avec Node.js 24 et le run nominal est resté Success.
+- [ ] Validation indépendante et signatures Gate 1/Gate 2 — à compléter manuellement.
+- [ ] Pull Request, merge et tag `gate-2-ok` — en attente.
+- [x] Commit et push de phase 2 réalisés par la responsable du projet. Aucune opération Git n'a été faite pendant cette actualisation documentaire.
 
 ## Version et rollback vérifiés
 
@@ -24,7 +28,7 @@ Le rollback exécuté pendant cette reprise a utilisé les images réelles `mlop
 
 La correction du Makefile est testée: `promote-production` prend maintenant le numéro d'image de l'alias `candidate`, pas l'alias `production` susceptible d'être encore sur la version précédente. La dry-run a montré `MODEL_VERSION=4`; la vérification d'exécution a confirmé l'image et le label OCI v4.
 
-Le run ML local v4 porte `git_dirty: true`; son commit de référence est le HEAD conservé ci-dessus. Les runs GitHub de la révision finale restent à déclencher par le responsable après commit/push.
+Le run ML local v4 porte `git_dirty: true`; son commit source reste `3529ed4ff62eef41d631a6156076e7d1ea4a3468`. Ce commit source du modèle est antérieur et distinct du commit de phase 2 `9db5fb5`. Les résultats CI GitHub ci-dessous sont des preuves distantes distinctes des logs locaux conservés sous `evidence/phase2/`.
 
 Commande reproductible de rollback sur ce registre:
 
@@ -47,45 +51,30 @@ Les preuves réelles horodatées sont sous `evidence/phase2/`, notamment:
 
 Ces exécutions locales ne constituent pas des runs GitHub Actions. Aucun résultat distant n'est inventé.
 
-## Déclencher les scénarios GitHub après le commit
+## Résultats CI GitHub
 
-1. Après votre commit, pousser la branche:
-
-   ```bash
-   git push origin feat/etu1-phase2
-   ```
-
-   Le push déclenche le workflow vert. Dans **Actions → Phase 2 CI**, vérifier les étapes lint, pipeline, quality gate nominale, pytest/couverture, export OpenAPI et Docker build.
-
-2. Déclencher le scénario rouge, sans changer de branche:
-
-   ```bash
-   gh workflow run ci.yml --ref feat/etu1-phase2 -f gate_scenario=degraded
-   gh run list --workflow ci.yml --branch feat/etu1-phase2 --limit 5
-   ```
-
-   Ou dans GitHub: **Actions → Phase 2 CI → Run workflow → `feat/etu1-phase2` → `degraded`**. Vérifier le rapport `REJECT`, l'étape d'échec intentionnel et l'artefact `phase2-ci-reports`. Ce scénario est rouge par conception; le scénario nominal reste vert.
-
-## Captures d'écran à réaliser
-
-Enregistrer les captures sous `evidence/phase2/captures/`. Les commandes ci-dessous sont à lancer dans un terminal ouvert à la racine du dépôt; pour GitHub, capturer les pages/actions indiquées après le push.
-
-| Fichier | Contenu à capturer | Commande exacte / emplacement |
+| Workflow | Branche / commit | Résultat et vérifications |
 |---|---|---|
-| `B4-01-docker-context-versions.png` | Contexte WSL actif, versions du client/serveur et Compose | WSL Ubuntu, racine du dépôt: `docker context show; docker version; docker compose version` |
-| `B4-02-compose-health.png` | MLflow et API `healthy`, ports 5000/8000 | WSL Ubuntu: `docker compose ps --all` |
-| `B4-03-api-production-v4.png` | Quatre endpoints HTTP 200 et version v4 réellement servie | WSL Ubuntu: `.venv/bin/python scripts/smoke_api.py --base-url http://127.0.0.1:8000 --expected-alias production` |
-| `B4-04-mlflow-artifacts-container.png` | Alias v4 et artefacts v3/v4 chargeables depuis l'API | WSL Ubuntu: `tail -n 36 evidence/phase2/docker/runtime-validation-final-20261203.log` |
-| `B5-01-local-validation.png` | Lint PASS, 22 tests PASS, couverture 57%, compile PASS | WSL Ubuntu: `grep -E '== make |All checks passed|22 passed|TOTAL +671|VALIDATION_POST_FIX_EXIT' evidence/phase2/resume/validation-post-make-fix-20261203.log` |
-| `B5-02-ci-green-run.png` | Run GitHub Actions nominal vert après le commit/push du responsable | GitHub **Actions → Phase 2 CI → run déclenché par le push**, statut vert |
-| `B5-03-ci-green-steps.png` | Lint, pipeline/gate ACCEPT, tests/couverture et build Docker | Dans le run vert, développer chaque étape |
-| `B5-04-ci-red-gate.png` | Rapport du scénario dégradé REJECT | Après le push: lancer `gh workflow run ci.yml --ref feat/etu1-phase2 -f gate_scenario=degraded`; afficher `Generate degraded gate scenario` |
-| `B5-05-ci-red-run.png` | Run dégradé rouge sur l'échec attendu | Même run GitHub, étape `Fail workflow for the red scenario` |
-| `B5-06-ci-red-artifact.png` | Artefact de preuve du run rouge | Page du run → **Artifacts → phase2-ci-reports** |
-| `B6-01-staging-v4.png` | Staging v4 ACCEPT, quatre routes HTTP 200 | WSL Ubuntu: `grep -A 75 '== Staging smoke/version check ==' evidence/phase2/deployment/production-image-tag-verified-20261203.log` |
-| `B6-02-rollback-production-v3.png` | Rollback v3 avec image v3, alias production v3 et smoke réussi | WSL Ubuntu: `grep -E 'Rollback production|MODEL_VERSION=3 MLFLOW_MODEL_ALIAS=|model_version.*3|active_version.*3|active_alias.*production|quality_gate_decision.*ACCEPT|rollback.*true|ROLLBACK_EXIT=0' evidence/phase2/deployment/rollback-tagged-runtime-20261203.log` |
-| `B6-03-production-restored-v4.png` | Image/tag v4, aliases v4, endpoints HTTP 200 | WSL Ubuntu: `grep -E 'Running container image labels|image=|Final aliases|candidate|model_version|active_version|active_alias|quality_gate_decision|status.*200' evidence/phase2/deployment/production-image-tag-verified-20261203.log` |
-| `B7-01-handoff-gate2.png` | Handoff Gate 2, état final et actions humaines restantes | Ouvrir `docs/handoff/gate-2.md` dans VS Code |
-| `B7-02-head-preserved.png` | HEAD initial conservé, branche inchangée et worktree non commité | WSL Ubuntu: `git status --short --branch; git rev-parse HEAD; git branch --show-current` |
+| Phase 2 CI #1 | `feat/etu1-phase2` / `9db5fb5` | Déclenchement automatique par push; Success, 3 min 6 s; Quality Gate nominal ACCEPT; lint, pipeline, tests, export OpenAPI et build Docker réussis; artefact `phase2-ci-reports` généré. |
+| Phase 2 CI #2 | `test/phase2-degraded` / `76f3bc5` | Déclenchement manuel adapté; Failure attendu, 1 min 27 s; génération dégradée réussie, Quality Gate REJECT, échec volontaire `Fail workflow for the red scenario`, message `Intentional CI failure: degraded scenario correctly produced REJECT`, code 1; artefact `phase2-ci-reports` de 145 KB généré malgré l'échec. Ne pas fusionner cette branche temporaire dans `main`. |
 
-Les captures GitHub restent à faire après le commit/push du responsable; aucun run distant n'est déclaré. Les preuves textuelles de cette validation locale sont déjà conservées sous `evidence/phase2/`.
+GitHub Actions exige que le workflow soit présent sur la branche par défaut pour autoriser `workflow_dispatch`; c'est pourquoi seule l'exécution dégradée a été lancée depuis la branche temporaire. GitHub a signalé la dépréciation de Node.js 20 pour certaines actions, mais les actions ont été exécutées avec Node.js 24 et cela n'a pas bloqué le run nominal. Aucun lien GitHub ni identifiant de run supplémentaire n'est consigné faute d'information fournie.
+
+Les logs et résultats CI locaux restent conservés dans `evidence/phase2/ci/`, `evidence/phase2/tests/` et `evidence/phase2/resume/`; ils ne remplacent pas les runs GitHub ci-dessus. Les preuves historiques du modèle v4, dont le commit source `3529ed4ff62eef41d631a6156076e7d1ea4a3468` et `git_dirty: true`, sont conservées.
+
+## Captures d'écran
+
+Les captures d'écran de la phase 2 sont conservées par la responsable du projet dans un dossier externe au dépôt. Elles ne sont ni copiées dans ce dépôt ni référencées par un chemin ou un lien GitHub dans ce handoff.
+
+## Validation humaine — à compléter
+
+| Champ | Valeur |
+|---|---|
+| Responsable du projet | À compléter manuellement |
+| Validateur indépendant | À compléter manuellement |
+| Date de validation | À compléter manuellement |
+| Observations | À compléter manuellement |
+| Signature de la responsable | À compléter manuellement |
+| Signature du validateur indépendant | À compléter manuellement |
+
+La validation indépendante et les signatures Gate 1/Gate 2 restent en attente. La Pull Request, le merge et le tag `gate-2-ok` restent également en attente.

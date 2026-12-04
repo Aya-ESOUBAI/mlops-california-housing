@@ -105,16 +105,18 @@ Dans le registre local vérifié pendant cette phase, le rollback réel vers la 
 
 ## CI GitHub Actions
 
-`.github/workflows/ci.yml` crée un `.venv` propre et exécute le lint, le pipeline, les scénarios quality gate, les tests avec couverture, l'export OpenAPI et le build Docker. Après votre commit, poussez `feat/etu1-phase2` pour déclencher le scénario vert. Pour vérifier le scénario rouge, dans GitHub: **Actions → Phase 2 CI → Run workflow → branch `feat/etu1-phase2` → `gate_scenario: degraded`**. Ce dispatch vérifie un résultat `REJECT`, puis échoue volontairement afin de démontrer une CI rouge.
+Le workflow `.github/workflows/ci.yml` crée un environnement propre et exécute lint, pipeline, quality gate, tests avec couverture, export OpenAPI et build Docker.
 
-Commandes GitHub CLI équivalentes:
+Résultats GitHub Actions rapportés pour la phase 2:
 
-```bash
-git push origin feat/etu1-phase2
-gh run list --workflow ci.yml --branch feat/etu1-phase2 --limit 5
-gh workflow run ci.yml --ref feat/etu1-phase2 -f gate_scenario=degraded
-gh run list --workflow ci.yml --branch feat/etu1-phase2 --limit 5
-```
+| Exécution | Branche / commit | Résultat |
+|---|---|---|
+| Phase 2 CI #1, nominale | `feat/etu1-phase2`, `9db5fb5` | Push automatique; Success en 3 min 6 s; Quality Gate ACCEPT; lint, pipeline, tests, export OpenAPI et build Docker réussis; artefact `phase2-ci-reports` généré. |
+| Phase 2 CI #2, dégradée | `test/phase2-degraded`, `76f3bc5` | Failure attendu en 1 min 27 s; génération dégradée réussie, Quality Gate REJECT, échec volontaire avec `Intentional CI failure: degraded scenario correctly produced REJECT` (code 1); artefact `phase2-ci-reports` généré (145 KB). |
+
+Le scénario dégradé a été dispatché depuis une branche temporaire parce que GitHub Actions exige la présence du workflow sur la branche par défaut pour permettre `workflow_dispatch`. Seul ce déclenchement a été adapté; ne pas fusionner `test/phase2-degraded` dans `main`.
+
+GitHub a signalé la dépréciation de Node.js 20 pour certaines actions; elles ont été exécutées avec Node.js 24. L'avertissement n'a pas bloqué le run nominal. Les résultats ci-dessus sont les runs GitHub; ils sont distincts des preuves CI locales conservées sous `evidence/phase2/`.
 
 ## Résultats actuels
 
