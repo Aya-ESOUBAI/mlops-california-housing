@@ -12,12 +12,19 @@ import mlflow
 import mlflow.sklearn
 import pandas as pd
 import yaml
+from mlflow import MlflowClient
+from mlflow.exceptions import MlflowException
 from mlflow.models import infer_signature
 from sklearn.ensemble import GradientBoostingRegressor, RandomForestRegressor
 from sklearn.linear_model import LinearRegression
 from sklearn.metrics import mean_absolute_error, mean_squared_error, r2_score
 from sklearn.pipeline import Pipeline
 from sklearn.preprocessing import StandardScaler
+
+PROJECT_ROOT = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(PROJECT_ROOT))
+
+from src.registry.mlflow_paths import resolve_tracking_uri  # noqa: E402
 
 
 LOGGER = logging.getLogger("training")
@@ -86,8 +93,27 @@ def train(config_path: Path, project_root: Path, repeat: int = 1) -> dict:
     x_test = test_frame[FEATURE_COLUMNS]
     y_test = test_frame[TARGET_COLUMN]
 
-    mlflow.set_tracking_uri(config["mlflow"]["tracking_uri"])
-    mlflow.set_experiment(config["mlflow"]["experiment_name"])
+    tracking_uri = resolve_tracking_uri(config["mlflow"]["tracking_uri"], project_root)
+    mlflow.set_tracking_uri(tracking_uri)
+    client = MlflowClient(tracking_uri=tracking_uri)
+    experiment = client.get_experiment_by_name(config["mlflow"]["experiment_name"])
+    if experiment is None:
+        artifact_location = Path(config["mlflow"]["artifact_location"])
+        if not artifact_location.is_absolute():
+            artifact_location = project_root / artifact_location
+        try:
+            experiment_id = client.create_experiment(
+                config["mlflow"]["experiment_name"],
+                artifact_location=artifact_location.resolve().as_uri(),
+            )
+        except MlflowException:
+            experiment = client.get_experiment_by_name(config["mlflow"]["experiment_name"])
+            if experiment is None:
+                raise
+            experiment_id = experiment.experiment_id
+    else:
+        experiment_id = experiment.experiment_id
+    mlflow.set_experiment(experiment_id=experiment_id)
     git_info = git_identity(project_root)
     data_sha = sha256_file(raw_path)
     comparison = []
@@ -176,9 +202,10 @@ def main() -> int:
     parser.add_argument("--config", type=Path, default=Path("configs/params.yaml"))
     parser.add_argument("--repeat", type=int, default=2)
     args = parser.parse_args()
-    project_root = Path(__file__).resolve().parents[2]
+    project_root = PROJECT_ROOT
     logging.basicConfig(level=logging.INFO, format="%(levelname)s %(name)s: %(message)s")
-    result = train(args.config, project_root, args.repeat)
+    config_path = args.config if args.config.is_absolute() else project_root / args.config
+    result = train(config_path, project_root, args.repeat)
     reports_dir = project_root / "reports"
     reports_dir.mkdir(parents=True, exist_ok=True)
     (reports_dir / "model_comparison.json").write_text(json.dumps(result, indent=2, ensure_ascii=False), encoding="utf-8")

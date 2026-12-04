@@ -1,9 +1,9 @@
 {
   "decision": "ACCEPT",
   "scenario": "nominal",
-  "run_id": "fd8cd8e5f12f4c18895f6d175ef6f2c4",
+  "run_id": "dbb9157f6389450ea72f3199d362dbb1",
   "model_name": "random_forest",
-  "model_fingerprint_sha256": "89f1bdffef81decb3521b068ab3df2ad4a0a0644978d76885b74d32ddd20951f",
+  "model_fingerprint_sha256": "93c1d645d1d80e469052b456ff685594174dafc51451dc5c9df71600be49cbd9",
   "metrics": {
     "mae": 0.3520986257806769,
     "r2": 0.786416030342207,
@@ -65,7 +65,7 @@
   ],
   "reasons": [],
   "data_sha256": "94ef369b909f5c725340b512b7c9a05c1550a554b6592d29303990e3ba521a1f",
-  "git_commit": "unknown",
+  "git_commit": "3529ed4ff62eef41d631a6156076e7d1ea4a3468",
   "git_dirty": true,
-  "evaluation_date": "2026-12-03T00:07:11.451447+00:00"
+  "evaluation_date": "2026-12-03T12:24:19.776446+00:00"
 }

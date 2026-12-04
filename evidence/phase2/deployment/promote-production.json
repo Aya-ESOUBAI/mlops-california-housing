@@ -1,0 +1,63 @@
+.venv/bin/python scripts/smoke_api.py
+{
+  "health": {
+    "status": 200,
+    "body": {
+      "status": "ready",
+      "model_loaded": true,
+      "model_name": "california-housing",
+      "model_version": "1",
+      "alias": "staging",
+      "timestamp": "2026-12-03T00:58:17.010162+00:00"
+    }
+  },
+  "predict": {
+    "status": 200,
+    "body": {
+      "prediction": 4.492242228863934,
+      "unit": "hundreds_of_thousands_of_USD",
+      "model_version": "1",
+      "prediction_id": "16548452-cf65-4735-b72c-24d815fd1c4c",
+      "disclaimer": "This is an estimated median value for a California housing block group, not an individual property price."
+    }
+  },
+  "model_info": {
+    "status": 200,
+    "body": {
+      "name": "california-housing",
+      "active_version": "1",
+      "active_alias": "staging",
+      "run_id": "d92bf8fa5f984f34955e7febc65b3320",
+      "registered_date": null,
+      "training_date": null,
+      "metrics": {
+        "mae": 0.3502645472716642,
+        "rmse": 0.5316028103556767,
+        "r2": 0.7888225766067569,
+        "recent_houseage_mae": 0.3551146434713958,
+        "old_houseage_mae": 0.344358269664541,
+        "training_duration_seconds": 3.6124089140012074
+      },
+      "quality_gate_decision": "ACCEPT",
+      "traceability": {
+        "source": "runs:/d92bf8fa5f984f34955e7febc65b3320/model",
+        "data_sha256": "94ef369b909f5c725340b512b7c9a05c1550a554b6592d29303990e3ba521a1f",
+        "git_commit": "3529ed4ff62eef41d631a6156076e7d1ea4a3468",
+        "model_name": "random_forest",
+        "gate_scenario": "nominal"
+      }
+    }
+  },
+  "metrics": {
+    "status": 200,
+    "body": "# HELP housing_model_loaded Whether the registered model is loaded.\n# TYPE housing_model_loaded gauge\nhousing_model_loaded 1\n# HELP housing_prediction_requests_total Number of prediction requests received.\n# TYPE housing_prediction_requests_total counter\nhousing_prediction_requests_total 2\n# HELP housing_prediction_errors_total Number of prediction errors.\n# TYPE housing_prediction_errors_total counter\nhousing_prediction_errors_total 0\n"
+  }
+}
+.venv/bin/python scripts/promote_model.py --alias production --smoke-passed
+{
+  "name": "california-housing",
+  "version": 1,
+  "alias": "production",
+  "run_id": "d92bf8fa5f984f34955e7febc65b3320",
+  "smoke_passed": true
+}

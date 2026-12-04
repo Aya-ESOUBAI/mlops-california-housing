@@ -1,5 +1,4 @@
 import json
-from pathlib import Path
 
 from src.gate.quality_gate import evaluate_gate
 

@@ -1,0 +1,15 @@
+Reverification after user confirmation - 2026-12-03, approximately 14:20 UTC
+
+- C: free space: 1,824,358,400 bytes.
+- Docker Windows client command `docker info`: timed out after 30 seconds.
+- WSL `timeout 10 docker info`: Docker client 29.1.3 reported Context `default`;
+  the Server section remained empty and the command exited 124.
+- Windows `docker compose ps --all`: did not return before the bounded wait and
+  was stopped; no container health result obtained.
+- Windows probes to localhost:8000/health, /predict, /model-info, /metrics and
+  localhost:5000/health each timed out.
+- The service query did not return a usable status in this recheck.
+
+No Compose restore, rollback, image build, endpoint smoke test, or production
+restoration is claimed for this recheck. The Docker-dependent steps remain
+blocked until the Docker Engine endpoint actually responds.

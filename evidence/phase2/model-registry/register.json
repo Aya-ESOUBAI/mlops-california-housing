@@ -1,0 +1,20 @@
+.venv/bin/python scripts/register_model.py
+{
+  "name": "california-housing",
+  "version": 1,
+  "run_id": "d92bf8fa5f984f34955e7febc65b3320",
+  "source": "runs:/d92bf8fa5f984f34955e7febc65b3320/model",
+  "aliases": [
+    "candidate",
+    "staging"
+  ],
+  "tags": {
+    "data_sha256": "94ef369b909f5c725340b512b7c9a05c1550a554b6592d29303990e3ba521a1f",
+    "git_commit": "3529ed4ff62eef41d631a6156076e7d1ea4a3468",
+    "gate_decision": "ACCEPT",
+    "gate_scenario": "nominal",
+    "model_name": "random_forest",
+    "mae": "0.3520986257806769",
+    "r2": "0.786416030342207"
+  }
+}

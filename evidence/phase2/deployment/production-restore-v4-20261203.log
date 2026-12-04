@@ -1,0 +1,130 @@
+.venv/bin/python scripts/smoke_api.py --expected-alias staging
+{
+  "health": {
+    "status": 200,
+    "body": {
+      "status": "ready",
+      "model_loaded": true,
+      "model_name": "california-housing",
+      "model_version": "4",
+      "alias": "staging",
+      "timestamp": "2026-12-03T12:33:58.615399+00:00"
+    }
+  },
+  "predict": {
+    "status": 200,
+    "body": {
+      "prediction": 4.492242228863935,
+      "unit": "hundreds_of_thousands_of_USD",
+      "model_version": "4",
+      "prediction_id": "01fb0a14-11e0-4851-9b6c-21545cdf9b34",
+      "disclaimer": "This is an estimated median value for a California housing block group, not an individual property price."
+    }
+  },
+  "model_info": {
+    "status": 200,
+    "body": {
+      "name": "california-housing",
+      "active_version": "4",
+      "active_alias": "staging",
+      "run_id": "dbb9157f6389450ea72f3199d362dbb1",
+      "registered_date": null,
+      "training_date": null,
+      "metrics": {
+        "mae": 0.3502645472716642,
+        "rmse": 0.5316028103556768,
+        "r2": 0.7888225766067569,
+        "recent_houseage_mae": 0.3551146434713959,
+        "old_houseage_mae": 0.344358269664541,
+        "training_duration_seconds": 3.258979927000155
+      },
+      "quality_gate_decision": "ACCEPT",
+      "traceability": {
+        "source": "runs:/dbb9157f6389450ea72f3199d362dbb1/model",
+        "data_sha256": "94ef369b909f5c725340b512b7c9a05c1550a554b6592d29303990e3ba521a1f",
+        "git_commit": "3529ed4ff62eef41d631a6156076e7d1ea4a3468",
+        "model_name": "random_forest",
+        "gate_scenario": "nominal"
+      }
+    }
+  },
+  "metrics": {
+    "status": 200,
+    "body": "# HELP housing_model_loaded Whether the registered model is loaded.\n# TYPE housing_model_loaded gauge\nhousing_model_loaded 1\n# HELP housing_prediction_requests_total Number of prediction requests received.\n# TYPE housing_prediction_requests_total counter\nhousing_prediction_requests_total 2\n# HELP housing_prediction_errors_total Number of prediction errors.\n# TYPE housing_prediction_errors_total counter\nhousing_prediction_errors_total 0\n"
+  }
+}
+.venv/bin/python scripts/promote_model.py --alias production --smoke-passed
+{
+  "name": "california-housing",
+  "version": 4,
+  "alias": "production",
+  "run_id": "dbb9157f6389450ea72f3199d362dbb1",
+  "smoke_passed": true
+}
+GIT_COMMIT=3529ed4ff62e MODEL_VERSION=1 MLFLOW_MODEL_ALIAS=production docker compose up -d --wait --force-recreate api
+ Container mlops-california-housing-mlflow-1 Running 
+ Container mlops-california-housing-api-1 Recreate 
+ Container mlops-california-housing-api-1 Recreated 
+ Container mlops-california-housing-mlflow-1 Waiting 
+ Container mlops-california-housing-mlflow-1 Healthy 
+ Container mlops-california-housing-api-1 Starting 
+ Container mlops-california-housing-api-1 Started 
+ Container mlops-california-housing-api-1 Waiting 
+ Container mlops-california-housing-mlflow-1 Waiting 
+ Container mlops-california-housing-mlflow-1 Healthy 
+ Container mlops-california-housing-api-1 Healthy 
+.venv/bin/python scripts/smoke_api.py --expected-alias production
+{
+  "health": {
+    "status": 200,
+    "body": {
+      "status": "ready",
+      "model_loaded": true,
+      "model_name": "california-housing",
+      "model_version": "4",
+      "alias": "production",
+      "timestamp": "2026-12-03T12:34:15.603769+00:00"
+    }
+  },
+  "predict": {
+    "status": 200,
+    "body": {
+      "prediction": 4.492242228863933,
+      "unit": "hundreds_of_thousands_of_USD",
+      "model_version": "4",
+      "prediction_id": "f0609ea5-0b45-45b1-9a64-d51cd3dbe564",
+      "disclaimer": "This is an estimated median value for a California housing block group, not an individual property price."
+    }
+  },
+  "model_info": {
+    "status": 200,
+    "body": {
+      "name": "california-housing",
+      "active_version": "4",
+      "active_alias": "production",
+      "run_id": "dbb9157f6389450ea72f3199d362dbb1",
+      "registered_date": null,
+      "training_date": null,
+      "metrics": {
+        "mae": 0.3502645472716642,
+        "rmse": 0.5316028103556768,
+        "r2": 0.7888225766067569,
+        "recent_houseage_mae": 0.3551146434713959,
+        "old_houseage_mae": 0.344358269664541,
+        "training_duration_seconds": 3.258979927000155
+      },
+      "quality_gate_decision": "ACCEPT",
+      "traceability": {
+        "source": "runs:/dbb9157f6389450ea72f3199d362dbb1/model",
+        "data_sha256": "94ef369b909f5c725340b512b7c9a05c1550a554b6592d29303990e3ba521a1f",
+        "git_commit": "3529ed4ff62eef41d631a6156076e7d1ea4a3468",
+        "model_name": "random_forest",
+        "gate_scenario": "nominal"
+      }
+    }
+  },
+  "metrics": {
+    "status": 200,
+    "body": "# HELP housing_model_loaded Whether the registered model is loaded.\n# TYPE housing_model_loaded gauge\nhousing_model_loaded 1\n# HELP housing_prediction_requests_total Number of prediction requests received.\n# TYPE housing_prediction_requests_total counter\nhousing_prediction_requests_total 1\n# HELP housing_prediction_errors_total Number of prediction errors.\n# TYPE housing_prediction_errors_total counter\nhousing_prediction_errors_total 0\n"
+  }
+}

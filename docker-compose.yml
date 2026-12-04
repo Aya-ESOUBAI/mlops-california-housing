@@ -1,0 +1,46 @@
+services:
+  mlflow:
+    image: ghcr.io/mlflow/mlflow:v2.17.2
+    command:
+      - mlflow
+      - server
+      - --backend-store-uri
+      - sqlite:////data/mlflow.db
+      - --default-artifact-root
+      - /data/mlartifacts
+      - --host
+      - 0.0.0.0
+      - --port
+      - "5000"
+    volumes:
+      - ./mlflow.db:/data/mlflow.db
+      - ./mlartifacts:/data/mlartifacts
+    ports:
+      - "127.0.0.1:5000:5000"
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:5000/health', timeout=3)"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+
+  api:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      args:
+        GIT_COMMIT: ${GIT_COMMIT:-unknown}
+        MODEL_VERSION: ${MODEL_VERSION:-unknown}
+    image: mlops-california-housing-api:${MODEL_VERSION:-unknown}-${GIT_COMMIT:-unknown}
+    environment:
+      MLFLOW_TRACKING_URI: sqlite:////app/mlflow.db
+      MLFLOW_MODEL_NAME: california-housing
+      MLFLOW_MODEL_ALIAS: ${MLFLOW_MODEL_ALIAS:-production}
+    volumes:
+      - ./mlflow.db:/app/mlflow.db
+      - ./mlartifacts:/app/mlartifacts
+      - ./mlruns:/app/mlruns
+    ports:
+      - "127.0.0.1:8000:8000"
+    depends_on:
+      mlflow:
+        condition: service_healthy

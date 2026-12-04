@@ -1,0 +1,3 @@
+NAME                                IMAGE                                         COMMAND                  SERVICE   CREATED          STATUS                    PORTS
+mlops-california-housing-api-1      mlops-california-housing-api:1-3529ed4ff62e   "python -m uvicorn s…"   api       42 seconds ago   Up 41 seconds (healthy)   127.0.0.1:8000->8000/tcp
+mlops-california-housing-mlflow-1   ghcr.io/mlflow/mlflow:v2.17.2                 "mlflow server --bac…"   mlflow    26 minutes ago   Up 9 minutes (healthy)    127.0.0.1:5000->5000/tcp

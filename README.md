@@ -86,10 +86,42 @@ make test
 
 Les rapports de couverture sont écrits dans `htmlcov/` et le terminal.
 
+## Phase 2 — API et Model Registry
+
+```bash
+make pipeline
+make promote-staging
+MLFLOW_MODEL_ALIAS=staging make serve
+.venv/bin/python scripts/smoke_api.py --expected-alias staging
+make promote-production
+```
+
+L'API expose `/health`, `/predict`, `/model-info` et `/metrics` sur le port 8000.
+`make pipeline` enregistre le run accepté par la quality gate. Le registre MLflow utilise SQLite, des chemins d'artefacts résolus depuis la racine du dépôt et les alias `candidate`, `staging` et `production`.
+Le contrat est documenté dans `docs/contrat_api.md`; le schéma réel est dans `docs/openapi.json`.
+Les tests d'API utilisent un registre temporaire et n'exigent pas que `mlflow.db` soit préinitialisée.
+Le rollback exige une version antérieure existante, `ACCEPT`, staged et chargeable; la production n'est changée qu'après le smoke test staging. Consultez `docs/strategie_deploiement.md`.
+Dans le registre local vérifié pendant cette phase, le rollback réel vers la version 3 s'exécute avec `make rollback-production ROLLBACK_VERSION=3`; sur un autre registre, remplacez `3` par une version antérieure réellement disponible.
+
+## CI GitHub Actions
+
+Le workflow `.github/workflows/ci.yml` crée un environnement propre et exécute lint, pipeline, quality gate, tests avec couverture, export OpenAPI et build Docker.
+
+Résultats GitHub Actions rapportés pour la phase 2:
+
+| Exécution | Branche / commit | Résultat |
+|---|---|---|
+| Phase 2 CI #1, nominale | `feat/etu1-phase2`, `9db5fb5` | Push automatique; Success en 3 min 6 s; Quality Gate ACCEPT; lint, pipeline, tests, export OpenAPI et build Docker réussis; artefact `phase2-ci-reports` généré. |
+| Phase 2 CI #2, dégradée | `test/phase2-degraded`, `76f3bc5` | Failure attendu en 1 min 27 s; génération dégradée réussie, Quality Gate REJECT, échec volontaire avec `Intentional CI failure: degraded scenario correctly produced REJECT` (code 1); artefact `phase2-ci-reports` généré (145 KB). |
+
+Le scénario dégradé a été dispatché depuis une branche temporaire parce que GitHub Actions exige la présence du workflow sur la branche par défaut pour permettre `workflow_dispatch`. Seul ce déclenchement a été adapté; ne pas fusionner `test/phase2-degraded` dans `main`.
+
+GitHub a signalé la dépréciation de Node.js 20 pour certaines actions; elles ont été exécutées avec Node.js 24. L'avertissement n'a pas bloqué le run nominal. Les résultats ci-dessus sont les runs GitHub; ils sont distincts des preuves CI locales conservées sous `evidence/phase2/`.
+
 ## Résultats actuels
 
 La meilleure validation observée est actuellement le Random Forest. Les valeurs exactes sont disponibles dans `reports/model_comparison.json` et `evidence/phase1/`.
 
 ## Commandes Git
 
-Le développement doit rester sur `feat/etu1-phase1`. Aucun push, merge, tag ou Pull Request n'est effectué automatiquement.
+Le travail de Phase 2 reste sur `feat/etu1-phase2`. Aucun commit, push, merge ou tag n'est effectué automatiquement.

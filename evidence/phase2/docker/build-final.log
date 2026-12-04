@@ -1,0 +1,76 @@
+GIT_COMMIT=3529ed4ff62e MODEL_VERSION=1 docker compose build api
+ Image mlops-housing-api:1-3529ed4ff62e Building 
+#1 [internal] load local bake definitions
+#1 reading from stdin 656B done
+#1 DONE 0.0s
+
+#2 [internal] load build definition from Dockerfile
+#2 transferring dockerfile: 1.37kB 0.0s done
+#2 DONE 0.1s
+
+#3 [internal] load metadata for docker.io/library/python:3.12-slim
+#3 DONE 1.2s
+
+#4 [internal] load .dockerignore
+#4 transferring context: 165B done
+#4 DONE 0.0s
+
+#5 [ 1/12] FROM docker.io/library/python:3.12-slim@sha256:5b5fe805d367f8f5a359ded6ab2652b7f9a206453ee6ee789c0045ba6ec15016
+#5 resolve docker.io/library/python:3.12-slim@sha256:5b5fe805d367f8f5a359ded6ab2652b7f9a206453ee6ee789c0045ba6ec15016 0.1s done
+#5 DONE 0.1s
+
+#6 [internal] load build context
+#6 transferring context: 108.06MB 5.1s
+#6 transferring context: 241.78MB 8.8s done
+#6 DONE 8.8s
+
+#7 [ 7/12] COPY --chown=appuser:appgroup scripts ./scripts
+#7 CACHED
+
+#8 [ 8/12] COPY --chown=appuser:appgroup configs ./configs
+#8 CACHED
+
+#9 [ 5/12] RUN pip install --no-cache-dir -r requirements.txt
+#9 CACHED
+
+#10 [ 6/12] COPY --chown=appuser:appgroup src ./src
+#10 CACHED
+
+#11 [ 2/12] WORKDIR /app
+#11 CACHED
+
+#12 [ 3/12] RUN addgroup --system appgroup && adduser --system --ingroup appgroup appuser
+#12 CACHED
+
+#13 [ 4/12] COPY requirements.txt .
+#13 CACHED
+
+#14 [10/12] COPY --chown=appuser:appgroup mlflow.db ./mlflow.db
+#14 CACHED
+
+#15 [ 9/12] COPY --chown=appuser:appgroup reports ./reports
+#15 CACHED
+
+#16 [11/12] COPY --chown=appuser:appgroup mlartifacts ./mlartifacts
+#16 CACHED
+
+#17 [12/12] COPY --chown=appuser:appgroup mlruns ./mlruns
+#17 DONE 7.3s
+
+#18 exporting to image
+#18 exporting layers
+#18 exporting layers 31.9s done
+#18 exporting manifest sha256:d8cbd857b424bb0727b3ab916c55a180a5743f665d6164ae7edcb4609091ee04 0.0s done
+#18 exporting config sha256:2bc87cdbf5ea67cbd2641251051d333de360fc2f21be3779acb7d32e7ec518cd 0.0s done
+#18 exporting attestation manifest sha256:87a56d0d91fffb9947fb551b4affce5c34e83cccb86f77becda12a8b6ecfcbea
+#18 exporting attestation manifest sha256:87a56d0d91fffb9947fb551b4affce5c34e83cccb86f77becda12a8b6ecfcbea 0.1s done
+#18 exporting manifest list sha256:a31abcaada52b7c0a1893eaf9d41f8501df438bfe9c7dc2753487a10140a2679 0.1s done
+#18 naming to docker.io/library/mlops-housing-api:1-3529ed4ff62e
+#18 naming to docker.io/library/mlops-housing-api:1-3529ed4ff62e done
+#18 unpacking to docker.io/library/mlops-housing-api:1-3529ed4ff62e
+#18 unpacking to docker.io/library/mlops-housing-api:1-3529ed4ff62e 4.9s done
+#18 DONE 37.3s
+
+#19 resolving provenance for metadata file
+#19 DONE 0.1s
+ Image mlops-housing-api:1-3529ed4ff62e Built 

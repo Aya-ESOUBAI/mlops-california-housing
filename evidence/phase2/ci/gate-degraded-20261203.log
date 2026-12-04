@@ -1,0 +1,3 @@
+REJECT
+Intentional red CI step
+Expected workflow failure exit code verified: 1

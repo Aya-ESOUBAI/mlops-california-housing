@@ -1,0 +1,30 @@
+== Disk before Compose ==
+Filesystem      Size  Used Avail Use% Mounted on
+C:\             238G  229G  9.3G  97% /mnt/c
+/dev/sdd       1007G   16G  941G   2% /var/lib/docker
+== Start services without rebuilding ==
+ Network mlops-california-housing_default  Creating
+ Network mlops-california-housing_default  Created
+ Container mlops-california-housing-mlflow-1  Creating
+ Container mlops-california-housing-mlflow-1  Created
+ Container mlops-california-housing-api-1  Creating
+ Container mlops-california-housing-api-1  Created
+ Container mlops-california-housing-mlflow-1  Starting
+ Container mlops-california-housing-mlflow-1  Started
+ Container mlops-california-housing-mlflow-1  Waiting
+ Container mlops-california-housing-mlflow-1  Healthy
+ Container mlops-california-housing-api-1  Starting
+ Container mlops-california-housing-api-1  Started
+ Container mlops-california-housing-api-1  Waiting
+ Container mlops-california-housing-mlflow-1  Waiting
+ Container mlops-california-housing-mlflow-1  Healthy
+ Container mlops-california-housing-api-1  Healthy
+COMPOSE_EXIT=0
+== Compose status ==
+NAME                                IMAGE                                         COMMAND                  SERVICE   CREATED          STATUS                    PORTS
+mlops-california-housing-api-1      mlops-california-housing-api:4-3529ed4ff62e   "python -m uvicorn s…"   api       43 seconds ago   Up 11 seconds (healthy)   127.0.0.1:8000->8000/tcp
+mlops-california-housing-mlflow-1   ghcr.io/mlflow/mlflow:v2.17.2                 "mlflow server --bac…"   mlflow    43 seconds ago   Up 42 seconds (healthy)   127.0.0.1:5000->5000/tcp
+== Disk after Compose ==
+Filesystem      Size  Used Avail Use% Mounted on
+C:\             238G  229G  9.1G  97% /mnt/c
+/dev/sdd       1007G   16G  941G   2% /var/lib/docker
