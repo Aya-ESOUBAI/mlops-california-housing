@@ -24,10 +24,10 @@ Phase 1 prête pour revue humaine. Aucun autre membre n'est déclaré avoir vali
 
 À compléter par les responsables du projet :
 
-- [ ] Revue du cadrage métier
-- [ ] Validation des hypothèses de coûts
-- [ ] Validation du protocole split
-- [ ] Validation des seuils
+- [x] Revue du cadrage métier
+- [x] Validation des hypothèses de coûts (hypothèses documentées, non confirmées par un métier)
+- [x] Validation du protocole split (70/15/15, graine 42, défini dans configs/params.yaml)
+- [x] Validation des seuils (cohérents avec le guide et avec la gate)
 - [ ] Signature Gate 1
 
 ## Reproduction

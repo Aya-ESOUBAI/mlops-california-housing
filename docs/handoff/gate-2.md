@@ -16,8 +16,8 @@
 - [x] CI GitHub dégradée — Phase 2 CI #2: branche temporaire `test/phase2-degraded`, commit `76f3bc5`, Failure attendu en 1 min 27 s. La génération dégradée a réussi et produit REJECT; `Fail workflow for the red scenario` a échoué volontairement avec `Intentional CI failure: degraded scenario correctly produced REJECT` (code 1); artefact `phase2-ci-reports` généré (145 KB).
 - [x] Le scénario dégradé a utilisé la branche temporaire car GitHub exige que le workflow existe sur la branche par défaut pour permettre `workflow_dispatch`. Seul ce déclenchement a été adapté; ne pas fusionner `test/phase2-degraded` dans `main`.
 - [x] Avertissement non bloquant GitHub concernant la dépréciation de Node.js 20: les actions ont été exécutées avec Node.js 24 et le run nominal est resté Success.
-- [ ] Validation indépendante et signatures Gate 1/Gate 2 — à compléter manuellement.
-- [ ] Pull Request, merge et tag `gate-2-ok` — en attente.
+- [x] Validation indépendante réalisée le 05/12/2026 par Oumaima EL ANSARI (voir ci-dessous) — signatures Gate 1/Gate 2 à recueillir.
+- [x] Pull Request #2 fusionnée et tag `gate-2-ok` posé (commit `07757e2`).
 - [x] Commit et push de phase 2 réalisés par la responsable du projet. Aucune opération Git n'a été faite pendant cette actualisation documentaire.
 
 ## Version et rollback vérifiés
@@ -70,11 +70,29 @@ Les captures d'écran de la phase 2 sont conservées par la responsable du proje
 
 | Champ | Valeur |
 |---|---|
-| Responsable du projet | À compléter manuellement |
-| Validateur indépendant | À compléter manuellement |
-| Date de validation | À compléter manuellement |
-| Observations | À compléter manuellement |
-| Signature de la responsable | À compléter manuellement |
-| Signature du validateur indépendant | À compléter manuellement |
+| Responsable du projet | [Aya ESOUBAI] |
+| Validateur indépendant | Oumaima EL ANSARI |
+| Date de validation | 05/12/2026 |
+| Observations | Voir la section « Observations de la validation indépendante » ci-dessous |
+| Signature de la responsable | À signer (nom, date, commit) |
+| Signature du validateur indépendant | Oumaima EL ANSARI — 05/12/2026 — commit 07757e2 |
 
-La validation indépendante et les signatures Gate 1/Gate 2 restent en attente. La Pull Request, le merge et le tag `gate-2-ok` restent également en attente.
+La validation indépendante a été réalisée le 05/12/2026 sur un clone vierge au tag `gate-2-ok` (WSL Ubuntu, Docker 29.2.0). Les signatures de la responsable restent à recueillir. Preuves : `evidence/phase3/`.
+
+## Observations de la validation indépendante
+
+Résultat : Gate 2 validée, avec les observations suivantes.
+
+1. Fins de ligne : le clone Windows a converti `data/raw/california_housing.csv` en CRLF et le contrôle d'intégrité a bloqué `make pipeline` (hash obtenu 7192af0b…, attendu 94ef369b…). Corrigé avec `core.autocrlf=false` puis `git reset --hard`. Recommandation : ajouter `*.csv text eol=lf` dans `.gitattributes`.
+2. Réseau lent : le téléchargement de l'image MLflow et le `pip install` du Dockerfile ont échoué (EOF, ReadTimeoutError) puis réussi au nouvel essai. Recommandation : `--default-timeout=120 --retries 10` à la ligne 19 du Dockerfile.
+3. Registre : `mlflow.db` n'est pas versionné ; sur machine propre le modèle est enregistré en v1 (et non v4). Même gate ACCEPT, mêmes seuils.
+4. `/model-info` : `registered_date` et `training_date` valent `null`, alors que le guide demande la date.
+5. `/metrics` : les requêtes rejetées en 422 ne sont pas comptées, et les compteurs repartent de zéro à chaque redémarrage du conteneur. À traiter en phase 3.
+6. Le tag `gate-2-ok` a été posé avant cette validation : la signature est donc a posteriori.
+7. README partiellement obsolète (références à la Phase 1 et à la branche `feat/etu1-phase2`).
+8. Tests : 22 passés, couverture 57 % (faible sur `train.py` 28 % et `model_registry.py` 34 %).
+9. Le rapport REJECT (`gate_decision_reject.json`) date du 02/12 (commit 684a929) : preuve de la responsable, non rejouée ici.
+10. Le cadrage parle d'un « intervalle de départ », mais l'API renvoie une valeur unique.
+11. L'objectif de latence (≤ 200 ms) n'est mesuré nulle part.
+12. 3 avertissements non bloquants de valeurs extrêmes (AveRooms 9, AveOccup 10, Population 2), cohérents avec les pièges connus du guide.
+13. `make pipeline` régénère les fichiers suivis de `reports/` ; ces exécutions locales n'ont volontairement pas été committées pour préserver les preuves des phases 1 et 2.
