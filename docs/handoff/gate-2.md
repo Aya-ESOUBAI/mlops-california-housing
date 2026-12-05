@@ -14,10 +14,10 @@
 - [x] Documentation, matrice des preuves et journal des décisions actualisés.
 - [x] CI GitHub nominal — Phase 2 CI #1: push sur `feat/etu1-phase2`, commit `9db5fb5`, Success en 3 min 6 s; Quality Gate ACCEPT, lint, pipeline, tests, export OpenAPI et build Docker réussis; artefact `phase2-ci-reports` généré.
 - [x] CI GitHub dégradée — Phase 2 CI #2: branche temporaire `test/phase2-degraded`, commit `76f3bc5`, Failure attendu en 1 min 27 s. La génération dégradée a réussi et produit REJECT; `Fail workflow for the red scenario` a échoué volontairement avec `Intentional CI failure: degraded scenario correctly produced REJECT` (code 1); artefact `phase2-ci-reports` généré (145 KB).
-- [x] Le scénario dégradé a utilisé la branche temporaire car GitHub exige que le workflow existe sur la branche par défaut pour permettre `workflow_dispatch`. Seul ce déclenchement a été adapté; ne pas fusionner `test/phase2-degraded` dans `main`.
+- [x] Le scénario dégradé a été déclenché automatiquement par push sur la branche temporaire `test/phase2-degraded`; ne pas fusionner cette branche dans `main`.
 - [x] Avertissement non bloquant GitHub concernant la dépréciation de Node.js 20: les actions ont été exécutées avec Node.js 24 et le run nominal est resté Success.
-- [ ] Validation indépendante et signatures Gate 1/Gate 2 — à compléter manuellement.
-- [ ] Pull Request, merge et tag `gate-2-ok` — en attente.
+- [x] Validation indépendante de Gate 1 et Gate 2 réalisée le 05/12/2026 par Oumaima EL ANSARI sur un clone vierge au tag `gate-2-ok`; observations et preuves consignées dans la PR #3 et `evidence/phase3/`.
+- [x] Pull Request #2 fusionnée et tag `gate-2-ok` posé (commit `07757e2`).
 - [x] Commit et push de phase 2 réalisés par la responsable du projet. Aucune opération Git n'a été faite pendant cette actualisation documentaire.
 
 ## Version et rollback vérifiés
@@ -56,9 +56,9 @@ Ces exécutions locales ne constituent pas des runs GitHub Actions. Aucun résul
 | Workflow | Branche / commit | Résultat et vérifications |
 |---|---|---|
 | Phase 2 CI #1 | `feat/etu1-phase2` / `9db5fb5` | Déclenchement automatique par push; Success, 3 min 6 s; Quality Gate nominal ACCEPT; lint, pipeline, tests, export OpenAPI et build Docker réussis; artefact `phase2-ci-reports` généré. |
-| Phase 2 CI #2 | `test/phase2-degraded` / `76f3bc5` | Déclenchement manuel adapté; Failure attendu, 1 min 27 s; génération dégradée réussie, Quality Gate REJECT, échec volontaire `Fail workflow for the red scenario`, message `Intentional CI failure: degraded scenario correctly produced REJECT`, code 1; artefact `phase2-ci-reports` de 145 KB généré malgré l'échec. Ne pas fusionner cette branche temporaire dans `main`. |
+| Phase 2 CI #2 | `test/phase2-degraded` / `76f3bc5` | Déclenchement automatique par push; Failure attendu, 1 min 27 s; génération dégradée réussie, Quality Gate REJECT, échec volontaire `Fail workflow for the red scenario`, message `Intentional CI failure: degraded scenario correctly produced REJECT`, code 1; artefact `phase2-ci-reports` de 145 KB généré malgré l'échec. Ne pas fusionner cette branche temporaire dans `main`. |
 
-GitHub Actions exige que le workflow soit présent sur la branche par défaut pour autoriser `workflow_dispatch`; c'est pourquoi seule l'exécution dégradée a été lancée depuis la branche temporaire. GitHub a signalé la dépréciation de Node.js 20 pour certaines actions, mais les actions ont été exécutées avec Node.js 24 et cela n'a pas bloqué le run nominal. Aucun lien GitHub ni identifiant de run supplémentaire n'est consigné faute d'information fournie.
+GitHub a signalé la dépréciation de Node.js 20 pour certaines actions, mais les actions ont été exécutées avec Node.js 24 et cela n'a pas bloqué le run nominal. Aucun identifiant de run supplémentaire n'est consigné faute d'information fournie.
 
 Les logs et résultats CI locaux restent conservés dans `evidence/phase2/ci/`, `evidence/phase2/tests/` et `evidence/phase2/resume/`; ils ne remplacent pas les runs GitHub ci-dessus. Les preuves historiques du modèle v4, dont le commit source `3529ed4ff62eef41d631a6156076e7d1ea4a3468` et `git_dirty: true`, sont conservées.
 
@@ -66,15 +66,42 @@ Les logs et résultats CI locaux restent conservés dans `evidence/phase2/ci/`, 
 
 Les captures d'écran de la phase 2 sont conservées par la responsable du projet dans un dossier externe au dépôt. Elles ne sont ni copiées dans ce dépôt ni référencées par un chemin ou un lien GitHub dans ce handoff.
 
-## Validation humaine — à compléter
+## Signatures
 
 | Champ | Valeur |
 |---|---|
-| Responsable du projet | À compléter manuellement |
-| Validateur indépendant | À compléter manuellement |
-| Date de validation | À compléter manuellement |
-| Observations | À compléter manuellement |
-| Signature de la responsable | À compléter manuellement |
-| Signature du validateur indépendant | À compléter manuellement |
+| Responsable du projet | Aya ESOUBAI |
+| Rôle de la responsable | responsable des phases 1 et 2 |
+| Date de signature de la responsable | 05/12/2026 |
+| Commit Gate 2 de la responsable | `07757e2862d831f209079369890b8783dac966ee` |
+| Validateur indépendant | Oumaima EL ANSARI |
+| Date de validation indépendante | 05/12/2026 |
+| Observations | Voir « Observations de la validation indépendante » ci-dessous |
+| Signature de la responsable | Aya ESOUBAI — 05/12/2026 — commit 07757e2 |
+| Signature du validateur indépendant | Oumaima EL ANSARI — 05/12/2026 — commit 07757e2 |
 
-La validation indépendante et les signatures Gate 1/Gate 2 restent en attente. La Pull Request, le merge et le tag `gate-2-ok` restent également en attente.
+La validation indépendante a été réalisée le 05/12/2026 sur un clone vierge au tag `gate-2-ok` (WSL Ubuntu, Docker 29.2.0). Preuves : `evidence/phase3/`.
+
+La validation humaine a été effectuée après la création du tag `gate-2-ok`; la signature indépendante est donc a posteriori. Le tag `gate-2-ok` correspond au commit `07757e2862d831f209079369890b8783dac966ee`.
+
+## Fonctionnalités validées et améliorations restantes
+
+Les contrôles listés comme réussis dans le bilan technique, ainsi que le parcours indépendant (pipeline, tests, Docker, API, promotion en production et alias), sont les fonctionnalités et vérifications validées. Les observations ci-dessous sont les limites et améliorations restantes relevées par la binôme; elles ne sont pas présentées comme des fonctionnalités déjà corrigées.
+
+## Observations de la validation indépendante
+
+Résultat consigné par la binôme : Gate 2 validée, avec les observations suivantes.
+
+1. Fins de ligne : le clone Windows a converti `data/raw/california_housing.csv` en CRLF et le contrôle d'intégrité a bloqué `make pipeline` (hash obtenu 7192af0b…, attendu 94ef369b…). Corrigé avec `core.autocrlf=false` puis `git reset --hard`. Recommandation : ajouter `*.csv text eol=lf` dans `.gitattributes`.
+2. Réseau lent : le téléchargement de l'image MLflow et le `pip install` du Dockerfile ont échoué (EOF, ReadTimeoutError) puis réussi au nouvel essai. Recommandation : `--default-timeout=120 --retries 10` à la ligne 19 du Dockerfile.
+3. Registre : `mlflow.db` n'est pas versionné ; sur machine propre le modèle est enregistré en v1 (et non v4). Même gate ACCEPT, mêmes seuils.
+4. `/model-info` : `registered_date` et `training_date` valent `null`, alors que le guide demande la date.
+5. `/metrics` : les requêtes rejetées en 422 ne sont pas comptées, et les compteurs repartent de zéro à chaque redémarrage du conteneur. À traiter en phase 3.
+6. Le tag `gate-2-ok` a été posé avant cette validation : la signature est donc a posteriori.
+7. README partiellement obsolète (références à la Phase 1 et à la branche `feat/etu1-phase2`).
+8. Tests : 22 passés, couverture 57 % (faible sur `train.py` 28 % et `model_registry.py` 34 %).
+9. Le rapport REJECT (`gate_decision_reject.json`) date du 02/12 (commit 684a929) : preuve de la responsable, non rejouée ici.
+10. Le cadrage parle d'un « intervalle de départ », mais l'API renvoie une valeur unique.
+11. L'objectif de latence (≤ 200 ms) n'est mesuré nulle part.
+12. 3 avertissements non bloquants de valeurs extrêmes (AveRooms 9, AveOccup 10, Population 2), cohérents avec les pièges connus du guide.
+13. `make pipeline` régénère les fichiers suivis de `reports/` ; ces exécutions locales n'ont volontairement pas été committées pour préserver les preuves des phases 1 et 2.
