@@ -64,3 +64,16 @@ Les valeurs exactes sont générées dans `reports/model_comparison.json`. Le ca
 | Signature | Aya ESOUBAI — 05/12/2026 — commit 3529ed4 |
 
 Le commit `3529ed4ff62eef41d631a6156076e7d1ea4a3468` correspond au commit visé par le tag `gate-1-ok`.
+
+## Signature du validateur indépendant
+
+| Champ | Valeur |
+|---|---|
+| Nom | Oumaima EL ANSARI |
+| Date de validation | 05/12/2026 |
+| Date de signature | 06/12/2026 |
+| Rôle | validatrice indépendante, étudiante 2 (phases 3 et 4) |
+| Commit validé | `07757e2862d831f209079369890b8783dac966ee` (tag `gate-2-ok`) |
+| Signature | Oumaima EL ANSARI — 06/12/2026 — commit 07757e2 |
+
+Validation réalisée sur un clone vierge au tag `gate-2-ok` (WSL Ubuntu, Docker 29.2.0) : `make pipeline` (qualité PASS, gate ACCEPT), `make test` (22 tests), `make serve`, tests API, promotion en production. Les contenus de la Gate 1 (pipeline, qualité des données, quality gate ACCEPT et REJECT) ont été vérifiés à ce commit, qui inclut le commit `3529ed4` du tag `gate-1-ok`. Observations et preuves : `docs/handoff/gate-2.md` et `evidence/phase3/`.
