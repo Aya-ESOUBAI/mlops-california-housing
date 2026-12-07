@@ -1,4 +1,5 @@
 import json
+import sys
 from types import SimpleNamespace
 
 import pandas as pd
@@ -6,6 +7,8 @@ import pytest
 from fastapi.testclient import TestClient
 from sklearn.dummy import DummyRegressor
 
+import src.monitoring.drift as drift_module
+import src.monitoring.simulate as simulate_module
 import src.serving.app as app_module
 from src.monitoring.metrics import Histogram, MetricsRegistry
 
@@ -89,3 +92,38 @@ def test_metrics_endpoint_does_not_count_itself(client):
     text = client.get("/metrics").text
     assert 'path="/metrics"' not in text
     assert 'housing_http_requests_total{method="GET",path="/health",status="200"} 1' in text
+
+
+def test_drift_explains_missing_log(tmp_path, monkeypatch, capsys):
+    monkeypatch.setattr(
+        sys, "argv",
+        ["drift", "--log", str(tmp_path / "absent.jsonl"), "--output", str(tmp_path / "out.json")],
+    )
+    with pytest.raises(SystemExit) as exit_info:
+        drift_module.main()
+    assert exit_info.value.code == 2
+    assert "Journal introuvable" in capsys.readouterr().out
+
+
+class _FakeResponse:
+    def __init__(self, body):
+        self._body = body.encode()
+
+    def read(self):
+        return self._body
+
+    def __enter__(self):
+        return self
+
+    def __exit__(self, *exc):
+        return False
+
+
+@pytest.mark.parametrize("errors, expect_warning", [(0, False), (3, True)])
+def test_simulate_warns_when_log_not_written(monkeypatch, capsys, errors, expect_warning):
+    body = f"housing_prediction_log_errors_total {errors}\n"
+    monkeypatch.setattr(
+        simulate_module.urllib.request, "urlopen", lambda *a, **k: _FakeResponse(body)
+    )
+    simulate_module.warn_if_log_not_written("http://localhost:8000/predict")
+    assert ("ATTENTION" in capsys.readouterr().out) is expect_warning

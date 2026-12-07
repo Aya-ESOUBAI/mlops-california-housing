@@ -37,6 +37,14 @@ def main() -> None:
     parser.add_argument("--output", default="reports/drift_report.json")
     args = parser.parse_args()
 
+    if not Path(args.log).exists():
+        print(
+            f"Journal introuvable : {args.log}. Lance d'abord un scénario "
+            "(python -m src.monitoring.simulate) et vérifie que l'API peut écrire dans logs/ "
+            "(make serve corrige les droits ; sinon : chmod a+rwx logs)."
+        )
+        sys.exit(2)
+
     ref = load_reference(args.data)
     cur = load_recent(args.log, args.last)
     if len(cur) < MIN_SAMPLES:

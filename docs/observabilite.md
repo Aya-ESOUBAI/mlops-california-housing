@@ -44,3 +44,14 @@ Une erreur d'écriture ne fait jamais échouer une prédiction : elle incrément
   pour ne pas modifier `requirements.txt` ni refaire le `pip install` de l'image.
 - Grafana et Prometheus ne sont pas lancés par `make serve` ni par la CI.
 - Les identifiants Grafana par défaut conviennent à une démo locale, pas à une exposition réseau.
+
+## Droits d'écriture sur `logs/`
+
+L'API s'exécute en `appuser` (UID 100) dans le conteneur, alors que le dossier `logs/` appartient à
+l'utilisateur de la machine (souvent UID 1000, droits 755) : sans correction, l'écriture du journal est
+refusée sur un clone propre (Linux/WSL natif). `make serve` et `make monitor-up` appliquent donc
+`chmod a+rwx logs`. Les fichiers créés par le conteneur restent lisibles par l'utilisateur.
+
+Symptômes si les droits manquent : `housing_prediction_log_errors_total` > 0 dans `/metrics`,
+avertissement `ATTENTION` à la fin de `simulate`, et `drift` qui s'arrête avec « Journal introuvable ».
+Correction manuelle : `chmod a+rwx logs` (pas besoin de redémarrer l'API).

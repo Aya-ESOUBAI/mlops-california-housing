@@ -63,6 +63,7 @@ build:
 
 serve:
 	mkdir -p logs
+	chmod a+rwx logs || (echo "Impossible de modifier les droits de logs/ : lance sudo chmod a+rwx logs" && exit 1)
 	GIT_COMMIT=$(GIT_COMMIT) MODEL_VERSION=$(MODEL_VERSION) docker compose up -d --build --wait mlflow api
 
 serve-stop:
@@ -70,6 +71,7 @@ serve-stop:
 
 monitor-up:
 	mkdir -p logs
+	chmod a+rwx logs || (echo "Impossible de modifier les droits de logs/ : lance sudo chmod a+rwx logs" && exit 1)
 	docker compose up -d prometheus grafana
 
 monitor-down:

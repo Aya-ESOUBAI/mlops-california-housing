@@ -36,6 +36,24 @@ def post(url: str, payload: dict) -> int:
         return 0
 
 
+def warn_if_log_not_written(predict_url: str) -> None:
+    """Signale un journal des prédictions non écrit (souvent un problème de droits sur logs/)."""
+    metrics_url = predict_url.rsplit("/", 1)[0] + "/metrics"
+    try:
+        with urllib.request.urlopen(metrics_url, timeout=5) as resp:
+            text = resp.read().decode()
+    except (urllib.error.URLError, OSError):
+        return
+    for line in text.splitlines():
+        if line.startswith("housing_prediction_log_errors_total "):
+            errors = int(float(line.split()[1]))
+            if errors > 0:
+                print(
+                    f"ATTENTION : {errors} écriture(s) du journal ont échoué. L'API ne peut pas "
+                    "écrire dans logs/ : lance make serve (ou chmod a+rwx logs) puis recommence."
+                )
+
+
 def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--mode", choices=["stable", "degraded"], required=True)
@@ -64,6 +82,7 @@ def main() -> None:
         statuses[post(args.url, payload)] += 1
 
     print(f"mode={args.mode} n={args.n} statuts={dict(statuses)}")
+    warn_if_log_not_written(args.url)
 
 
 if __name__ == "__main__":
