@@ -59,4 +59,4 @@ L'ordre compte : la dérive lit les 500 dernières entrées du journal.
 
 ## Signatures
 - Étudiant 2 : <nom>, <date>, commit <hash>
-- Étudiant 1 : <nom>, <date>, commit <hash>
+- Étudiant 1 : Aya ESOUBAI, 07/12/2026, commit 6817f45
