@@ -132,7 +132,7 @@
     {
       "id": 3,
       "type": "stat",
-      "title": "Requêtes rejetées 4xx (5 min)",
+      "title": "Requêtes rejetées 4xx (depuis le démarrage)",
       "datasource": {
         "type": "prometheus",
         "uid": "prometheus"
@@ -149,7 +149,7 @@
             "type": "prometheus",
             "uid": "prometheus"
           },
-          "expr": "sum(increase(housing_http_requests_total{status=~\"4..\"}[5m])) or vector(0)",
+          "expr": "sum(housing_http_requests_total{status=~\"4..\"}) or vector(0)",
           "legendFormat": "4xx",
           "refId": "A",
           "instant": true
@@ -189,7 +189,7 @@
     {
       "id": 4,
       "type": "stat",
-      "title": "Erreurs serveur 5xx (5 min)",
+      "title": "Erreurs serveur 5xx (depuis le démarrage)",
       "datasource": {
         "type": "prometheus",
         "uid": "prometheus"
@@ -206,7 +206,7 @@
             "type": "prometheus",
             "uid": "prometheus"
           },
-          "expr": "sum(increase(housing_http_requests_total{status=~\"5..\"}[5m])) or vector(0)",
+          "expr": "sum(housing_http_requests_total{status=~\"5..\"}) or vector(0)",
           "legendFormat": "5xx",
           "refId": "A",
           "instant": true
@@ -513,7 +513,7 @@
     {
       "id": 10,
       "type": "timeseries",
-      "title": "Champs manquants dans les requêtes rejetées (5 min)",
+      "title": "Champs manquants dans les requêtes rejetées (depuis le démarrage)",
       "description": "",
       "datasource": {
         "type": "prometheus",
@@ -531,7 +531,7 @@
             "type": "prometheus",
             "uid": "prometheus"
           },
-          "expr": "sum by (feature) (increase(housing_input_missing_values_total[5m]))",
+          "expr": "sum by (feature) (housing_input_missing_values_total)",
           "legendFormat": "{{feature}}",
           "refId": "A"
         }

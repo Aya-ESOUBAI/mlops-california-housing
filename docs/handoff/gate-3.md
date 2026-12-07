@@ -25,7 +25,7 @@ Redémarrer ensuite l'API sur l'alias `production` : c'est la première commande
 
 ```bash
 MLFLOW_MODEL_ALIAS=production make serve
-make monitor-up   # Prometheus (9090) suffit ; Grafana (3000) est optionnel
+make monitor-up   # Prometheus (9090) suffit ; Grafana (3001) est optionnel
 
 # Stable : l'alerte ne doit PAS se déclencher (code 0)
 .venv/bin/python -m src.monitoring.simulate --mode stable --n 500

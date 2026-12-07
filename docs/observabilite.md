@@ -11,7 +11,7 @@ make monitor-up     # prometheus + grafana
 |---|---|---|
 | API | http://localhost:8000 (`/metrics`) | — |
 | Prometheus | http://localhost:9090 | — |
-| Grafana | http://localhost:3000 | admin / admin (lecture anonyme activée) |
+| Grafana | http://localhost:3001 | admin / admin (lecture anonyme activée) |
 
 Le tableau de bord « California Housing — service et modèle » est provisionné automatiquement
 (`monitoring/grafana/`). Arrêt : `make monitor-down`.
