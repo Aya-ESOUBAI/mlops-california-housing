@@ -1,4 +1,4 @@
-.PHONY: ingest prepare validate train gate test pipeline lint register-model promote-staging promote-production rollback-production serve serve-stop build smoke openapi
+.PHONY: ingest prepare validate train gate test pipeline lint register-model promote-staging promote-production rollback-production serve serve-stop monitor-up monitor-down build smoke openapi
 
 venv-python=.venv/bin/python
 GIT_COMMIT=$(shell git rev-parse --short=12 HEAD)
@@ -62,10 +62,18 @@ build:
 	GIT_COMMIT=$(GIT_COMMIT) MODEL_VERSION=$(MODEL_VERSION) docker compose build api
 
 serve:
+	mkdir -p logs
 	GIT_COMMIT=$(GIT_COMMIT) MODEL_VERSION=$(MODEL_VERSION) docker compose up -d --build --wait mlflow api
 
 serve-stop:
 	docker compose down
+
+monitor-up:
+	mkdir -p logs
+	docker compose up -d prometheus grafana
+
+monitor-down:
+	docker compose stop prometheus grafana
 
 smoke:
 	$(venv-python) scripts/smoke_api.py

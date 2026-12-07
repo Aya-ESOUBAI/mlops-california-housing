@@ -1,14 +1,19 @@
 import math
 import threading
+import time
 import uuid
 from datetime import datetime, timezone
 from typing import Any
 
 import pandas as pd
 from fastapi import FastAPI, HTTPException, Request
+from fastapi.exception_handlers import request_validation_exception_handler
+from fastapi.exceptions import RequestValidationError
 from fastapi.responses import PlainTextResponse
 from pydantic import BaseModel, ConfigDict, StrictFloat, StrictInt, field_validator
 
+from src.monitoring.metrics import MetricsRegistry
+from src.monitoring.prediction_log import write_prediction
 from src.serving.model_loader import load_registered_model
 
 
@@ -70,6 +75,34 @@ _load_error: str | None = None
 _prediction_requests = 0
 _prediction_errors = 0
 _lock = threading.Lock()
+METRICS = MetricsRegistry()
+
+
+@app.middleware("http")
+async def metrics_middleware(request: Request, call_next):
+    """Mesure chaque requête (y compris les 422 rejetés avant le handler)."""
+    started = time.perf_counter()
+    status = 500
+    try:
+        response = await call_next(request)
+        status = response.status_code
+        return response
+    finally:
+        route = request.scope.get("route")
+        path = getattr(route, "path", None) or "other"
+        if path != "/metrics":
+            METRICS.observe_request(request.method, path, status, time.perf_counter() - started)
+
+
+@app.exception_handler(RequestValidationError)
+async def validation_error_handler(request: Request, exc: RequestValidationError):
+    """Compte les champs manquants puis renvoie la réponse 422 standard."""
+    for error in exc.errors():
+        if error.get("type") == "missing":
+            location = error.get("loc") or ()
+            feature = str(location[-1]) if location else "body"
+            METRICS.observe_missing_input(feature if feature in FEATURE_COLUMNS else "body")
+    return await request_validation_exception_handler(request, exc)
 
 
 @app.on_event("startup")
@@ -106,6 +139,7 @@ def predict(features: HousingFeatures) -> dict:
         with _lock:
             _prediction_errors += 1
         raise HTTPException(status_code=503, detail="Model is not loaded")
+    inference_started = time.perf_counter()
     try:
         prediction = float(_loaded_model.model.predict(features.frame())[0])
         if not math.isfinite(prediction):
@@ -114,11 +148,24 @@ def predict(features: HousingFeatures) -> dict:
         with _lock:
             _prediction_errors += 1
         raise HTTPException(status_code=500, detail=f"Prediction failed: {type(exc).__name__}") from exc
+    prediction_id = str(uuid.uuid4())
+    inputs = {name: float(getattr(features, name)) for name in FEATURE_COLUMNS}
+    METRICS.observe_prediction(prediction, inputs)
+    logged = write_prediction(
+        prediction_id=prediction_id,
+        model_version=_loaded_model.version,
+        model_alias=_loaded_model.alias,
+        features=inputs,
+        prediction=prediction,
+        latency_ms=(time.perf_counter() - inference_started) * 1000,
+    )
+    if not logged:
+        METRICS.observe_log_error()
     return {
         "prediction": prediction,
         "unit": "hundreds_of_thousands_of_USD",
         "model_version": _loaded_model.version,
-        "prediction_id": str(uuid.uuid4()),
+        "prediction_id": prediction_id,
         "disclaimer": "This is an estimated median value for a California housing block group, not an individual property price.",
     }
 
@@ -150,6 +197,11 @@ def model_info() -> dict:
 def metrics(request: Request) -> str:
     del request
     loaded = 1 if _loaded_model is not None else 0
+    model_info = (
+        {"model_version": _loaded_model.version, "alias": _loaded_model.alias}
+        if _loaded_model is not None
+        else None
+    )
     return (
         "# HELP housing_model_loaded Whether the registered model is loaded.\n"
         "# TYPE housing_model_loaded gauge\n"
@@ -160,4 +212,5 @@ def metrics(request: Request) -> str:
         "# HELP housing_prediction_errors_total Number of prediction errors.\n"
         "# TYPE housing_prediction_errors_total counter\n"
         f"housing_prediction_errors_total {_prediction_errors}\n"
+        + METRICS.render(model_info)
     )

@@ -31,3 +31,7 @@ artifacts/*.pkl
 # Système
 .DS_Store
 Thumbs.db
+
+# Journal des prédictions (généré)
+logs/*
+!logs/.gitkeep
