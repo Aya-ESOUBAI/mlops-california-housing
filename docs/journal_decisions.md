@@ -44,6 +44,7 @@
 - Alternative écartée : dépannage prolongé de Grafana (hors périmètre du guide).
 - Preuves : captures 13 à 16 dans evidence/.
 - À déclarer comme limite en soutenance.
+- Mise à jour du 2026-12-07 : Grafana démarre sur le port 3001 (voir l'entrée du 2026-12-07 ci-dessous). Cette limite n'est plus à déclarer.
 
 ## 2026-12-06 : seuil d'alerte de latence p95
 - Décision : alerte si p95 de /predict > 200 ms.
@@ -62,3 +63,30 @@
 - Décision : ne pas commiter les rapports régénérés, pour conserver les preuves des phases 1 et 2.
 - Raison : sur une machine propre, `make pipeline` régénère rapports et registre ensemble, donc la traçabilité y est cohérente.
 - Limite : le lien décision de gate, run et modèle du registre local n'est pas identique aux rapports commités.
+
+## 2026-12-06 : métriques Prometheus écrites sans bibliothèque cliente (C1)
+- Décision : le format texte Prometheus est produit par `src/monitoring/metrics.py`, sans `prometheus_client`.
+- Raison : ajouter une dépendance à `requirements.txt` force un nouveau `pip install` complet dans l'image (15 à 20 minutes sur le réseau disponible, avec des coupures déjà observées) ; le besoin se limite à des compteurs et des histogrammes.
+- Alternative écartée : `prometheus_client` (plus complet, mais coût de build et dépendance supplémentaire).
+- Limite : compteurs en mémoire, remis à zéro à chaque redémarrage du conteneur ; le journal `logs/predictions.jsonl` reste la source durable.
+- Preuve : src/monitoring/metrics.py, tests/test_monitoring.py, capture 13.
+
+## 2026-12-07 : détection de dérive par PSI et KS, scénario dégradé (C2)
+- Décision : PSI par déciles de la distribution de référence (seuil 0,2) et test de Kolmogorov–Smirnov par variable ; scénario dégradé = MedInc multiplié par 1,3 et environ 5 % de requêtes invalides. L'alerte repose sur le PSI ; le KS est rapporté à titre complémentaire.
+- Raison : les déciles rendent le PSI peu sensible aux valeurs extrêmes d'AveRooms, AveOccup et Population signalées par la validation des données ; +30 % de MedInc reprend le scénario du guide.
+- Alternative écartée : Evidently (dépendance lourde) ; un seuil de PSI plus bas (fausses alertes).
+- Preuve : src/monitoring/drift.py, reports/drift_report_stable.json (PSI MedInc 0,0182), reports/drift_report_degraded.json (0,2805, puis 0,3016 chez l'étudiante 1), captures 19 et 20.
+
+## 2026-12-07 : Grafana démarré sur le port 3001 (remplace l'entrée du 2026-12-06)
+- Décision : exposer Grafana sur le port 3001 au lieu de 3000.
+- Raison : le port 3000 était indisponible côté Windows (erreur Docker 500) ; après le changement, le conteneur démarre et le tableau de bord s'affiche.
+- Correction liée : les panneaux 4xx, 5xx et champs manquants utilisent le cumul depuis le démarrage, car `increase()` sous-estimait les compteurs (8,46 affiché pour 13 requêtes rejetées).
+- Alternative écartée : libérer ou reconfigurer le port 3000 de Windows.
+- Preuve : docker-compose.yml, monitoring/grafana/dashboards/housing.json, captures 21a et 21b dans evidence/phase3/.
+
+## 2026-12-07 : validation de la Gate 3 et droits de logs/
+- Décision : Gate 3 signée par les deux étudiantes au commit 6817f45.
+- Constat : l'étudiante 1 a trouvé que l'API non-root ne pouvait pas écrire dans logs/ (UID 100 contre UID 1000, droits 755) ; corrigé par `chmod a+rwx logs` dans `make serve` et `make monitor-up`.
+- Alternative écartée : volume nommé Docker, car `drift` lit le journal sur l'hôte.
+- Limite : droits 777, acceptables en démo locale mais pas en production.
+- Preuve : docs/handoff/gate-3.md, commit 6817f45.
