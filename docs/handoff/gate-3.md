@@ -7,6 +7,20 @@
 - Dérive : `src/monitoring/drift.py` (PSI + KS) -> `reports/drift_report_*.json`
 - Runbook : `docs/runbook.md`
 
+## Prérequis (machine propre)
+
+Installer l'environnement comme décrit dans le README, puis préparer le modèle (les scénarios lisent `data/raw/*.csv`, produit par le pipeline) :
+
+```bash
+make pipeline
+make promote-staging
+MLFLOW_MODEL_ALIAS=staging make serve
+.venv/bin/python scripts/smoke_api.py --expected-alias staging
+make promote-production
+```
+
+Redémarrer ensuite l'API sur l'alias `production` : c'est la première commande de la section suivante.
+
 ## Commandes de validation (machine propre)
 
 ```bash
