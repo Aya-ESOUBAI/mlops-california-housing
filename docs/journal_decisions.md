@@ -56,3 +56,9 @@
 - Raison : ReadTimeoutError sur files.pythonhosted.org pendant le build (réseau instable sous WSL).
 - Alternative écartée : changer de miroir de paquets.
 - Preuve : `git diff` du Dockerfile, build réussi au second essai.
+
+## 2026-12-07 : rapports commités et registre local
+- Constat : le registre local contient le run dffa616c (pipeline du 2026-12-05), alors que les rapports commités dans reports/ viennent du run dbb9157f (2026-12-03). Les deux décisions sont ACCEPT.
+- Décision : ne pas commiter les rapports régénérés, pour conserver les preuves des phases 1 et 2.
+- Raison : sur une machine propre, `make pipeline` régénère rapports et registre ensemble, donc la traçabilité y est cohérente.
+- Limite : le lien décision de gate, run et modèle du registre local n'est pas identique aux rapports commités.
