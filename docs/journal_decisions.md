@@ -37,3 +37,22 @@
 | 03/12/2026 | Utiliser une branche temporaire uniquement pour le dispatch dégradé | GitHub Actions exige que le workflow existe sur la branche par défaut pour permettre `workflow_dispatch`; le dispatch dégradé a donc utilisé `test/phase2-degraded`. Cette branche de test ne doit pas être fusionnée dans `main` | Fusionner la branche temporaire ou affirmer que le run dégradé provient de `feat/etu1-phase2` | Phase 2 CI #2, commit `76f3bc5`; résultat communiqué par la responsable |
 | 03/12/2026 | Maintenir la validation humaine Gate 2 comme étape distincte | Les runs CI réussis selon leurs critères ne remplacent pas la validation indépendante, les observations et signatures humaines. La responsable conserve les captures dans un dossier externe au dépôt | Considérer le statut CI comme une signature de gate ou inventer un emplacement de captures | docs/handoff/gate-2.md, docs/matrice_preuves.md |
 | 05/12/2026 | Valider la Gate 2 sur clone vierge (étudiante 2) | Pipeline, tests, Docker, API (200 et 422), promotion en production et alias vérifiés; écarts consignés dans gate-2.md | Signer sans rejouer le parcours | evidence/phase3/ |
+## 2026-12-06 : Grafana non démarré, Prometheus comme tableau de bord (C1)
+- Décision : tableau de bord remplacé par Prometheus (cibles, requêtes PromQL) et par /metrics.
+- Le dashboard Grafana est configuré et provisionné dans `monitoring/grafana/`, mais le conteneur n'a pas démarré (état Created).
+- Raison : le conteneur Grafana est resté à l'état « Created » (port 3000 inaccessible).
+- Alternative écartée : dépannage prolongé de Grafana (hors périmètre du guide).
+- Preuves : captures 13 à 16 dans evidence/.
+- À déclarer comme limite en soutenance.
+
+## 2026-12-06 : seuil d'alerte de latence p95
+- Décision : alerte si p95 de /predict > 200 ms.
+- Raison : p95 observé en charge normale de 64 ms (p50 40 ms, n = 2000 prédictions du journal), soit une marge d'environ 3x. Une valeur isolée à 3,4 s (probable chargement à froid) n'affecte pas le p95.
+- Alternative écartée : seuil plus serré (100 ms), risque de fausses alertes sur WSL.
+- Preuve : logs/predictions.jsonl, capture 17-prometheus-latence.png.
+
+## 2026-12-07 : durcissement de pip dans le Dockerfile
+- Décision : `pip install` avec délai et nombre d'essais augmentés.
+- Raison : ReadTimeoutError sur files.pythonhosted.org pendant le build (réseau instable sous WSL).
+- Alternative écartée : changer de miroir de paquets.
+- Preuve : `git diff` du Dockerfile, build réussi au second essai.
