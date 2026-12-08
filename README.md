@@ -103,6 +103,39 @@ Les tests d'API utilisent un registre temporaire et n'exigent pas que `mlflow.db
 Le rollback exige une version antérieure existante, `ACCEPT`, staged et chargeable; la production n'est changée qu'après le smoke test staging. Consultez `docs/strategie_deploiement.md`.
 Dans le registre local vérifié pendant cette phase, le rollback réel vers la version 3 s'exécute avec `make rollback-production ROLLBACK_VERSION=3`; sur un autre registre, remplacez `3` par une version antérieure réellement disponible.
 
+## Phase 3 — Monitoring et dérive
+
+L'API est instrumentée avec Prometheus (`GET /metrics`) et journalise chaque prédiction dans `logs/predictions.jsonl` (`prediction_id`, `model_version`, horodatage, variables, prédiction, latence). Le runbook et les seuils d'alerte sont dans `docs/runbook.md`.
+
+```bash
+MLFLOW_MODEL_ALIAS=production make serve
+make monitor-up
+```
+
+Prometheus est accessible sur http://localhost:9090 (cible de l'API visible dans `/targets`).
+
+### Scénarios stable et dégradé
+
+L'ordre compte : la détection de dérive lit les 500 dernières entrées du journal.
+
+```bash
+# Stable : aucune alerte attendue (code de sortie 0)
+.venv/bin/python -m src.monitoring.simulate --mode stable --n 500
+.venv/bin/python -m src.monitoring.drift --last 500 --output reports/drift_report_stable.json; echo $?
+
+# Dégradé : MedInc +30 % et ~5 % de requêtes invalides, alerte attendue (code de sortie 1)
+.venv/bin/python -m src.monitoring.simulate --mode degraded --n 500
+.venv/bin/python -m src.monitoring.drift --last 500 --output reports/drift_report_degraded.json; echo $?
+```
+
+Résultats de référence (PSI de `MedInc`, seuil d'alerte 0,2) : 0,0182 en stable, 0,2805 en dégradé.
+
+### Limites
+
+- Grafana est configuré (dashboard provisionné dans `monitoring/grafana/`) mais n'a pas pu démarrer dans l'environnement de test ; Prometheus sert de tableau de bord. Le mot de passe Grafana `admin` dans `docker-compose.yml` est un mot de passe de démonstration, à changer hors environnement local.
+- La latence n'est pas simulée (dérive de données et erreurs 4xx seulement).
+- La détection de dérive est lancée à la demande, sans alerte automatique.
+
 ## CI GitHub Actions
 
 Le workflow `.github/workflows/ci.yml` crée un environnement propre et exécute lint, pipeline, quality gate, tests avec couverture, export OpenAPI et build Docker.

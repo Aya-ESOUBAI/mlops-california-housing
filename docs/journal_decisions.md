@@ -37,3 +37,56 @@
 | 03/12/2026 | Utiliser une branche temporaire uniquement pour le dispatch dégradé | GitHub Actions exige que le workflow existe sur la branche par défaut pour permettre `workflow_dispatch`; le dispatch dégradé a donc utilisé `test/phase2-degraded`. Cette branche de test ne doit pas être fusionnée dans `main` | Fusionner la branche temporaire ou affirmer que le run dégradé provient de `feat/etu1-phase2` | Phase 2 CI #2, commit `76f3bc5`; résultat communiqué par la responsable |
 | 03/12/2026 | Maintenir la validation humaine Gate 2 comme étape distincte | Les runs CI réussis selon leurs critères ne remplacent pas la validation indépendante, les observations et signatures humaines. La responsable conserve les captures dans un dossier externe au dépôt | Considérer le statut CI comme une signature de gate ou inventer un emplacement de captures | docs/handoff/gate-2.md, docs/matrice_preuves.md |
 | 05/12/2026 | Valider la Gate 2 sur clone vierge (étudiante 2) | Pipeline, tests, Docker, API (200 et 422), promotion en production et alias vérifiés; écarts consignés dans gate-2.md | Signer sans rejouer le parcours | evidence/phase3/ |
+## 2026-12-06 : Grafana non démarré, Prometheus comme tableau de bord (C1)
+- Décision : tableau de bord remplacé par Prometheus (cibles, requêtes PromQL) et par /metrics.
+- Le dashboard Grafana est configuré et provisionné dans `monitoring/grafana/`, mais le conteneur n'a pas démarré (état Created).
+- Raison : le conteneur Grafana est resté à l'état « Created » (port 3000 inaccessible).
+- Alternative écartée : dépannage prolongé de Grafana (hors périmètre du guide).
+- Preuves : captures 13 à 16 dans evidence/.
+- À déclarer comme limite en soutenance.
+- Mise à jour du 2026-12-07 : Grafana démarre sur le port 3001 (voir l'entrée du 2026-12-07 ci-dessous). Cette limite n'est plus à déclarer.
+
+## 2026-12-06 : seuil d'alerte de latence p95
+- Décision : alerte si p95 de /predict > 200 ms.
+- Raison : p95 observé en charge normale de 64 ms (p50 40 ms, n = 2000 prédictions du journal), soit une marge d'environ 3x. Une valeur isolée à 3,4 s (probable chargement à froid) n'affecte pas le p95.
+- Alternative écartée : seuil plus serré (100 ms), risque de fausses alertes sur WSL.
+- Preuve : logs/predictions.jsonl, capture 17-prometheus-latence.png.
+
+## 2026-12-07 : durcissement de pip dans le Dockerfile
+- Décision : `pip install` avec délai et nombre d'essais augmentés.
+- Raison : ReadTimeoutError sur files.pythonhosted.org pendant le build (réseau instable sous WSL).
+- Alternative écartée : changer de miroir de paquets.
+- Preuve : `git diff` du Dockerfile, build réussi au second essai.
+
+## 2026-12-07 : rapports commités et registre local
+- Constat : le registre local contient le run dffa616c (pipeline du 2026-12-05), alors que les rapports commités dans reports/ viennent du run dbb9157f (2026-12-03). Les deux décisions sont ACCEPT.
+- Décision : ne pas commiter les rapports régénérés, pour conserver les preuves des phases 1 et 2.
+- Raison : sur une machine propre, `make pipeline` régénère rapports et registre ensemble, donc la traçabilité y est cohérente.
+- Limite : le lien décision de gate, run et modèle du registre local n'est pas identique aux rapports commités.
+
+## 2026-12-06 : métriques Prometheus écrites sans bibliothèque cliente (C1)
+- Décision : le format texte Prometheus est produit par `src/monitoring/metrics.py`, sans `prometheus_client`.
+- Raison : ajouter une dépendance à `requirements.txt` force un nouveau `pip install` complet dans l'image (15 à 20 minutes sur le réseau disponible, avec des coupures déjà observées) ; le besoin se limite à des compteurs et des histogrammes.
+- Alternative écartée : `prometheus_client` (plus complet, mais coût de build et dépendance supplémentaire).
+- Limite : compteurs en mémoire, remis à zéro à chaque redémarrage du conteneur ; le journal `logs/predictions.jsonl` reste la source durable.
+- Preuve : src/monitoring/metrics.py, tests/test_monitoring.py, capture 13.
+
+## 2026-12-07 : détection de dérive par PSI et KS, scénario dégradé (C2)
+- Décision : PSI par déciles de la distribution de référence (seuil 0,2) et test de Kolmogorov–Smirnov par variable ; scénario dégradé = MedInc multiplié par 1,3 et environ 5 % de requêtes invalides. L'alerte repose sur le PSI ; le KS est rapporté à titre complémentaire.
+- Raison : les déciles rendent le PSI peu sensible aux valeurs extrêmes d'AveRooms, AveOccup et Population signalées par la validation des données ; +30 % de MedInc reprend le scénario du guide.
+- Alternative écartée : Evidently (dépendance lourde) ; un seuil de PSI plus bas (fausses alertes).
+- Preuve : src/monitoring/drift.py, reports/drift_report_stable.json (PSI MedInc 0,0182), reports/drift_report_degraded.json (0,2805, puis 0,3016 chez l'étudiante 1), captures 19 et 20.
+
+## 2026-12-07 : Grafana démarré sur le port 3001 (remplace l'entrée du 2026-12-06)
+- Décision : exposer Grafana sur le port 3001 au lieu de 3000.
+- Raison : le port 3000 était indisponible côté Windows (erreur Docker 500) ; après le changement, le conteneur démarre et le tableau de bord s'affiche.
+- Correction liée : les panneaux 4xx, 5xx et champs manquants utilisent le cumul depuis le démarrage, car `increase()` sous-estimait les compteurs (8,46 affiché pour 13 requêtes rejetées).
+- Alternative écartée : libérer ou reconfigurer le port 3000 de Windows.
+- Preuve : docker-compose.yml, monitoring/grafana/dashboards/housing.json, captures 21a et 21b dans evidence/phase3/.
+
+## 2026-12-07 : validation de la Gate 3 et droits de logs/
+- Décision : Gate 3 signée par les deux étudiantes au commit 6817f45.
+- Constat : l'étudiante 1 a trouvé que l'API non-root ne pouvait pas écrire dans logs/ (UID 100 contre UID 1000, droits 755) ; corrigé par `chmod a+rwx logs` dans `make serve` et `make monitor-up`.
+- Alternative écartée : volume nommé Docker, car `drift` lit le journal sur l'hôte.
+- Limite : droits 777, acceptables en démo locale mais pas en production.
+- Preuve : docs/handoff/gate-3.md, commit 6817f45.

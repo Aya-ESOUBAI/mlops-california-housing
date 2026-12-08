@@ -1,0 +1,57 @@
+{
+  "n_reference": 20640,
+  "n_current": 500,
+  "psi_threshold": 0.2,
+  "alert": false,
+  "drifted_features": [],
+  "features": {
+    "MedInc": {
+      "psi": 0.0182,
+      "ks_statistic": 0.0267,
+      "ks_pvalue": 0.8676515429966548,
+      "drift": false
+    },
+    "HouseAge": {
+      "psi": 0.0083,
+      "ks_statistic": 0.03,
+      "ks_pvalue": 0.7587672624756027,
+      "drift": false
+    },
+    "AveRooms": {
+      "psi": 0.009,
+      "ks_statistic": 0.0326,
+      "ks_pvalue": 0.6636991278965276,
+      "drift": false
+    },
+    "AveBedrms": {
+      "psi": 0.0261,
+      "ks_statistic": 0.0401,
+      "ks_pvalue": 0.40113098135133807,
+      "drift": false
+    },
+    "Population": {
+      "psi": 0.0075,
+      "ks_statistic": 0.0358,
+      "ks_pvalue": 0.5483525643733402,
+      "drift": false
+    },
+    "AveOccup": {
+      "psi": 0.0137,
+      "ks_statistic": 0.0352,
+      "ks_pvalue": 0.5672531790385069,
+      "drift": false
+    },
+    "Latitude": {
+      "psi": 0.026,
+      "ks_statistic": 0.041,
+      "ks_pvalue": 0.3752431715683705,
+      "drift": false
+    },
+    "Longitude": {
+      "psi": 0.0081,
+      "ks_statistic": 0.0241,
+      "ks_pvalue": 0.9324606578935845,
+      "drift": false
+    }
+  }
+}
