@@ -58,7 +58,7 @@ L'ordre compte : la dérive lit les 500 dernières entrées du journal.
 - [x] Rapport de dérive généré ; alerte sur le dégradé, pas sur le stable (captures 19, 20)
 - [x] Runbook avec seuils et décisions associées
 - [x] Journal de décisions et matrice de preuves à jour
-- [ ] PR mergée, tag gate-3-ok
+- [x] PR mergée, tag gate-3-ok
 
 ## Signatures
 - Étudiant 2 : Oumaima EL ANSARI, 07/12/2026, commit 6817f45
