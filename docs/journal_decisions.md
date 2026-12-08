@@ -90,3 +90,9 @@
 - Alternative écartée : volume nommé Docker, car `drift` lit le journal sur l'hôte.
 - Limite : droits 777, acceptables en démo locale mais pas en production.
 - Preuve : docs/handoff/gate-3.md, commit 6817f45.
+
+## 2026-12-08 : tag gate-3-ok reposé après le merge
+- Constat : un premier tag gate-3-ok avait été posé sur 69ff60d (merge de la PR #3, antérieur à la phase 3), avant le merge de la PR #5.
+- Décision : supprimer ce tag (local et distant), puis le reposer sur ac82040 (merge de la PR #5) après vérification.
+- Raison : un tag de passage de relais doit pointer sur un commit qui contient le travail validé.
+- Preuve : `git show gate-3-ok`, `git ls-remote --tags origin`.
