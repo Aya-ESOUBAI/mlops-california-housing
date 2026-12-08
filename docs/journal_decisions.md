@@ -103,3 +103,9 @@
 - Alternative écartée : accepter tout prediction_id et laisser le script de performance trier (le client ne saurait pas que son retour est inutilisable).
 - Limite : la vérification relit le journal à chaque retour, acceptable à cette échelle, à remplacer par une base de données au-delà.
 - Preuve : src/monitoring/feedback_log.py, tests/test_feedback.py, evidence/phase4/.
+
+## 2026-12-08 : erreurs d'écriture du journal des prédictions journalisées (retour de validation)
+- Constat : lors de la validation de la Gate 3, l'étudiante 1 a signalé que l'échec d'écriture de `logs/predictions.jsonl` n'était visible que dans le compteur `housing_prediction_log_errors_total`.
+- Décision : journaliser l'erreur (`logger.error`) en plus du compteur ; la prédiction continue de réussir.
+- Raison : un opérateur qui lit les logs du conteneur doit voir la cause (droits, disque plein) sans consulter les métriques.
+- Preuve : tests/test_prediction_log_errors.py.
