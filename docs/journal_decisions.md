@@ -96,3 +96,10 @@
 - Décision : supprimer ce tag (local et distant), puis le reposer sur ac82040 (merge de la PR #5) après vérification.
 - Raison : un tag de passage de relais doit pointer sur un commit qui contient le travail validé.
 - Preuve : `git show gate-3-ok`, `git ls-remote --tags origin`.
+
+## 2026-12-08 : contrat de l'endpoint POST /feedback (C4)
+- Décision : prediction_id obligatoire et connu du journal (404 sinon), un seul retour par prediction_id (409 sinon), valeur réelle entre 0 (exclu) et 50 dans la même unité que la prédiction, erreur d'écriture renvoyée en 503.
+- Raison : éviter les retours orphelins et le double comptage dans le calcul de la performance réelle ; une prédiction perdue dans le journal ne casse pas le service, mais un retour perdu fausserait la mesure, donc l'échec doit être visible.
+- Alternative écartée : accepter tout prediction_id et laisser le script de performance trier (le client ne saurait pas que son retour est inutilisable).
+- Limite : la vérification relit le journal à chaque retour, acceptable à cette échelle, à remplacer par une base de données au-delà.
+- Preuve : src/monitoring/feedback_log.py, tests/test_feedback.py, evidence/phase4/.
