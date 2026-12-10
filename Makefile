@@ -1,4 +1,4 @@
-.PHONY: ingest prepare validate train gate test pipeline lint register-model promote-staging promote-production rollback-production serve serve-stop monitor-up monitor-down build smoke openapi
+.PHONY: ingest prepare validate train gate test pipeline lint register-model promote-staging promote-production rollback-production serve serve-stop monitor-up monitor-down build smoke openapi rollback
 
 venv-python=.venv/bin/python
 GIT_COMMIT=$(shell git rev-parse --short=12 HEAD)
@@ -82,3 +82,4 @@ smoke:
 
 openapi:
 	$(venv-python) scripts/export_openapi.py
+rollback: rollback-production

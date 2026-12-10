@@ -35,3 +35,5 @@ Thumbs.db
 # Journal des prédictions (généré)
 logs/*
 !logs/.gitkeep
+
+data/retrain*/
