@@ -124,3 +124,28 @@
 - Alternative écartée : lire la production depuis les rapports JSON (pas de lien garanti avec le registre).
 - Limite : le jeu de test est fixe ; si le marché change vraiment, il faudra le renouveler, sinon la gate protège l'ancien comportement.
 - Preuve : src/gate/quality_gate.py, tests/test_gate_non_regression.py.
+
+## 2026-12-10 : promotion du candidat A, réentraîné sur le feedback (C4, C5)
+- Décision : candidat A promu en production (version 2).
+- Constat : MAE de test 0,3490 contre 0,3521 pour la production (version 1), soit une variation de −0,0031 pour une tolérance de 0,02 ; R² de 0,789 ; gate ACCEPT.
+- Raison : la règle de non-régression compare au modèle en production, pas seulement à des seuils fixes.
+- Preuve : evidence/phase4/gate_decision_candidate_A_accept.json, captures 04 à 06.
+
+## 2026-12-10 : non-promotion du candidat B (rejet de justesse)
+- Décision : candidat B refusé ; il n'est pas enregistré et les alias n'ont pas bougé.
+- Constat : MAE de test 0,3691 contre 0,3490 en production, soit +0,0201 pour une tolérance de 0,02 ; R² de 0,7814. Les seuils absolus sont respectés ; seule la règle `production_non_regression` échoue.
+- Limite : le rejet tient à 0,0001. Il est réel et reproductible (graines fixes), mais marginal : un autre jeu de données ou une autre tolérance pourrait l'inverser.
+- Preuve : evidence/phase4/gate_decision_candidate_B_reject.json, model_comparison_candidate_B.json, retrain_dataset_shift.json, captures 07 et 08. `make promote-staging` refuse (code 2) ; `make register-model` refuse aussi, avec une trace Python.
+
+## 2026-12-10 : rollback de la version 2 vers la version 1
+- Décision : retour arrière par `make rollback ROLLBACK_VERSION=1` (promotion staging, smoke test, promotion production, smoke test).
+- Mesure : 5 min 55 s sous WSL (disque /mnt/c), avec l'image pré-construite : le build n'est pas compris. Elle comprend deux recréations du conteneur et trois smoke tests. Avant : version 2 en production ; après : version 1. La version 2 reste enregistrée (alias candidate).
+- Limite : le rollback ne remonte que vers une version plus ancienne que la production (règle du registre).
+- Preuve : evidence/phase4/09-rollback.png, evidence/phase4/rollback-v1.log.
+
+## 2026-12-10 : cache de pip conservé d'un commit à l'autre dans le Dockerfile
+- Décision : déplacer `ARG GIT_COMMIT`, `ARG MODEL_VERSION` et les `LABEL` après le `pip install`.
+- Raison : un `ARG` déclaré avant un `RUN` en fait varier le cache ; chaque nouveau commit relançait l'installation complète de `pip` (environ 12 minutes sur le réseau disponible), y compris pendant la mesure du rollback et la validation de l'étudiante 1.
+- Alternative écartée : ne pas toucher au Dockerfile et pré-construire l'image avant chaque démonstration.
+- Preuve : commit b1a5454 (`Dockerfile`, 6 insertions et 6 suppressions).
+- Vérification : un build avec un autre hash de commit (test123) termine en 22 secondes, les 12 étapes, dont `pip install`, étant servies par le cache (evidence/phase4/build-cache.log).
