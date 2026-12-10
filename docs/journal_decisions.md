@@ -109,3 +109,10 @@
 - Décision : journaliser l'erreur (`logger.error`) en plus du compteur ; la prédiction continue de réussir.
 - Raison : un opérateur qui lit les logs du conteneur doit voir la cause (droits, disque plein) sans consulter les métriques.
 - Preuve : tests/test_prediction_log_errors.py.
+
+## 2026-12-08 : calcul de la performance réelle à partir des retours (C4)
+- Décision : jointure du journal des prédictions et du journal des retours sur prediction_id, MAE, RMSE, R² et biais par version du modèle ; alerte si MAE > 0,45 ou R² < 0,70 (seuils du cadrage), au moins 30 paires pour évaluer une version ; option --last pour ne mesurer que la fenêtre récente.
+- Raison : relier la décision opérationnelle « ré-entraîner ou revenir en arrière » à une mesure réelle ; la fenêtre récente évite que d'anciens retours masquent un décrochage.
+- Alternative écartée : calcul sur toutes les paires sans fenêtre (dilue un décrochage récent).
+- Limite : les retours sont simulés à partir du jeu de test (déjà utilisé par la quality gate, mais jamais pour l'entraînement) ; le mode market-shift multiplie les prix réels par 1,3.
+- Preuve : src/monitoring/performance.py, src/monitoring/simulate_feedback.py, tests/test_performance.py, reports/performance_reelle_stable.json et reports/performance_reelle_shift.json, captures 02 et 03.

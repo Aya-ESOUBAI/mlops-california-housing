@@ -35,3 +35,11 @@ Dans le scénario dégradé, 21 requêtes sur 500 (4,2 %) ont été rejetées en
 - Seuil de latence calibré sur le p95 observé en local (WSL), à recalibrer en production.
 - Grafana configuré (dashboard provisionné dans `monitoring/grafana/`) mais non démarré (conteneur resté à l'état Created) : Prometheus sert de tableau de bord.
 - Aucune alerte automatique : la détection de dérive est lancée à la demande.
+
+## Performance réelle (phase 4)
+
+```bash
+.venv/bin/python -m src.monitoring.performance --last 200
+```
+
+Codes de sortie : 0 conforme, 1 seuil franchi (MAE > 0,45 ou R² < 0,70), 2 pas assez de retours (moins de 30 paires). Si le code est 1 : ouvrir une tâche de ré-entraînement sur les données enrichies ; si la version promue est en cause, revenir à la version précédente (voir la procédure de retour arrière).
