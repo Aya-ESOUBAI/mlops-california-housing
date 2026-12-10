@@ -83,3 +83,5 @@ smoke:
 openapi:
 	$(venv-python) scripts/export_openapi.py
 rollback: rollback-production
+demo-reject:
+	bash scripts/demo_reject.sh
