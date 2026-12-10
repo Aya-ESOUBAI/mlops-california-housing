@@ -1,0 +1,14 @@
+{
+  "feedback_rows": 1500,
+  "used_rows": 1500,
+  "excluded_test_overlap": 0,
+  "excluded_train_overlap": 0,
+  "removed_from_validation": 1500,
+  "train_rows": 15948,
+  "validation_rows": 1596,
+  "test_rows_untouched": 3096,
+  "timestamp": "2026-12-10T07:20:44.918230+00:00",
+  "last": 1500,
+  "train_sha256": "e25faf92c1f85b3fa513f56e9a1548dc6342ece788ee071d118e4299468467c8",
+  "validation_sha256": "bcb9ece936e5cae8d2be4ef410080ef2678b45218bf345be3fb86471f4e112eb"
+}
