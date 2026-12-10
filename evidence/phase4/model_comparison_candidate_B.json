@@ -1,0 +1,149 @@
+{
+  "candidate": {
+    "model_name": "random_forest",
+    "repetition": 1,
+    "run_id": "37272b9ad13644d19d4ee4b753302e47",
+    "mae": 0.36640734393152025,
+    "rmse": 0.5536156882527677,
+    "r2": 0.7641475054989053,
+    "subgroups": {
+      "recent_mae": 0.37219809066659443,
+      "old_mae": 0.3596032165178081
+    },
+    "training_duration_seconds": 3.7449861569994027,
+    "git_commit": "c0421cad8ad2131929e2e57cdcd512117e9cfb9b",
+    "git_dirty": true
+  },
+  "test_metrics": {
+    "mae": 0.36914779170518136,
+    "rmse": 0.535239633160864,
+    "r2": 0.7813966005360993,
+    "subgroups": {
+      "recent_mae": 0.372931324331934,
+      "old_mae": 0.36494099894828713
+    },
+    "test_size": 3096
+  },
+  "comparisons": [
+    {
+      "model_name": "linear_regression",
+      "repetition": 1,
+      "run_id": "a76105e63e414680b2001dae02eb925e",
+      "mae": 0.5491770064703417,
+      "rmse": 0.7277579327004573,
+      "r2": 0.5924343324535581,
+      "subgroups": {
+        "recent_mae": 0.4913088939447758,
+        "old_mae": 0.6171720386878817
+      },
+      "training_duration_seconds": 0.028381663999425655,
+      "git_commit": "c0421cad8ad2131929e2e57cdcd512117e9cfb9b",
+      "git_dirty": true
+    },
+    {
+      "model_name": "linear_regression",
+      "repetition": 2,
+      "run_id": "684692d7377b4748b79a458c18be51a5",
+      "mae": 0.5491770064703417,
+      "rmse": 0.7277579327004573,
+      "r2": 0.5924343324535581,
+      "subgroups": {
+        "recent_mae": 0.4913088939447758,
+        "old_mae": 0.6171720386878817
+      },
+      "training_duration_seconds": 0.021195827999690664,
+      "git_commit": "c0421cad8ad2131929e2e57cdcd512117e9cfb9b",
+      "git_dirty": true
+    },
+    {
+      "model_name": "random_forest",
+      "repetition": 1,
+      "run_id": "37272b9ad13644d19d4ee4b753302e47",
+      "mae": 0.36640734393152025,
+      "rmse": 0.5536156882527677,
+      "r2": 0.7641475054989053,
+      "subgroups": {
+        "recent_mae": 0.37219809066659443,
+        "old_mae": 0.3596032165178081
+      },
+      "training_duration_seconds": 3.7449861569994027,
+      "git_commit": "c0421cad8ad2131929e2e57cdcd512117e9cfb9b",
+      "git_dirty": true
+    },
+    {
+      "model_name": "random_forest",
+      "repetition": 2,
+      "run_id": "2bb3ee36c69a4b059cb1973cf794e165",
+      "mae": 0.36640734393152025,
+      "rmse": 0.5536156882527677,
+      "r2": 0.7641475054989053,
+      "subgroups": {
+        "recent_mae": 0.37219809066659443,
+        "old_mae": 0.359603216517808
+      },
+      "training_duration_seconds": 9.108112116000484,
+      "git_commit": "c0421cad8ad2131929e2e57cdcd512117e9cfb9b",
+      "git_dirty": true
+    },
+    {
+      "model_name": "gradient_boosting",
+      "repetition": 1,
+      "run_id": "450d2c5d2df84e1680ee1d0b839c5848",
+      "mae": 0.3993470182713106,
+      "rmse": 0.5708411577950665,
+      "r2": 0.7492423140491324,
+      "subgroups": {
+        "recent_mae": 0.4059731820619878,
+        "old_mae": 0.39156127581726485
+      },
+      "training_duration_seconds": 7.33000961200014,
+      "git_commit": "c0421cad8ad2131929e2e57cdcd512117e9cfb9b",
+      "git_dirty": true
+    },
+    {
+      "model_name": "gradient_boosting",
+      "repetition": 2,
+      "run_id": "77a44dee5a304a97b90d400e58f47d03",
+      "mae": 0.3993470182713106,
+      "rmse": 0.5708411577950665,
+      "r2": 0.7492423140491324,
+      "subgroups": {
+        "recent_mae": 0.4059731820619878,
+        "old_mae": 0.39156127581726485
+      },
+      "training_duration_seconds": 6.574530290999974,
+      "git_commit": "c0421cad8ad2131929e2e57cdcd512117e9cfb9b",
+      "git_dirty": true
+    }
+  ],
+  "reproducibility": {
+    "linear_regression": {
+      "mae_difference": 0.0,
+      "r2_difference": 0.0,
+      "passed": true
+    },
+    "random_forest": {
+      "mae_difference": 0.0,
+      "r2_difference": 0.0,
+      "passed": true
+    },
+    "gradient_boosting": {
+      "mae_difference": 0.0,
+      "r2_difference": 0.0,
+      "passed": true
+    }
+  },
+  "data_sha256": "94ef369b909f5c725340b512b7c9a05c1550a554b6592d29303990e3ba521a1f",
+  "train_data": {
+    "path": "data/retrain_shift/train.csv",
+    "sha256": "216b510cd8c8f817ad5a7aa0cebe112d0877adcdae7f9acfa6ef939fc902885b",
+    "rows": 16848
+  },
+  "validation_rows": 696,
+  "git": {
+    "git_commit": "c0421cad8ad2131929e2e57cdcd512117e9cfb9b",
+    "git_dirty": true,
+    "git_status": "dirty"
+  },
+  "timestamp": "2026-12-10T08:28:50.349900+00:00"
+}

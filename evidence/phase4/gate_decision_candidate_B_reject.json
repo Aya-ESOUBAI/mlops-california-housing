@@ -1,0 +1,73 @@
+{
+  "decision": "REJECT",
+  "scenario": "nominal",
+  "run_id": "37272b9ad13644d19d4ee4b753302e47",
+  "model_name": "random_forest",
+  "model_fingerprint_sha256": "9fde1d7649020581c1a7972b50073a8bd5a67c468fccc2e9728cec727721978a",
+  "metrics": {
+    "mae": 0.36914779170518136,
+    "r2": 0.7813966005360993,
+    "test_size": 3096,
+    "recent_mae": 0.372931324331934,
+    "old_mae": 0.36494099894828713
+  },
+  "subgroup_mae_gap": 0.007990325383646857,
+  "thresholds": {
+    "max_mae": 0.45,
+    "min_r2": 0.7,
+    "max_mae_degradation": 0.02,
+    "max_subgroup_mae_gap": 0.15,
+    "min_test_size": 100,
+    "min_subgroup_size": 50,
+    "house_age_old_threshold": 30
+  },
+  "rules": [
+    {
+      "name": "mae_threshold",
+      "passed": true,
+      "observed": 0.36914779170518136,
+      "threshold": 0.45
+    },
+    {
+      "name": "r2_threshold",
+      "passed": true,
+      "observed": 0.7813966005360993,
+      "threshold": 0.7
+    },
+    {
+      "name": "subgroup_mae_gap",
+      "passed": true,
+      "observed": 0.007990325383646857,
+      "threshold": 0.15
+    },
+    {
+      "name": "minimum_test_size",
+      "passed": true,
+      "observed": 3096,
+      "threshold": 100
+    },
+    {
+      "name": "minimum_subgroup_size",
+      "passed": true,
+      "observed": {
+        "recent": 1548,
+        "old": 1548
+      },
+      "threshold": 50
+    },
+    {
+      "name": "production_non_regression",
+      "passed": false,
+      "observed": 0.020104233908359137,
+      "threshold": 0.02,
+      "reference_mae": 0.3490435577968222
+    }
+  ],
+  "reasons": [
+    "Rule failed: production_non_regression"
+  ],
+  "data_sha256": "94ef369b909f5c725340b512b7c9a05c1550a554b6592d29303990e3ba521a1f",
+  "git_commit": "c0421cad8ad2131929e2e57cdcd512117e9cfb9b",
+  "git_dirty": true,
+  "evaluation_date": "2026-12-10T08:29:10.623024+00:00"
+}
