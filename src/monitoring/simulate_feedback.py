@@ -62,6 +62,8 @@ def main() -> None:
         statuses[f"feedback_{status}"] += 1
 
     print(f"mode={args.mode} n={args.n} statuts={dict(statuses)}")
+    if statuses.get("feedback_201", 0) == 0:
+        raise SystemExit("Aucun retour enregistré : l'API est-elle démarrée ?")
 
 
 if __name__ == "__main__":
