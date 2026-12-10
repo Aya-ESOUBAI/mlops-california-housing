@@ -1,11 +1,5 @@
 FROM python:3.12-slim
 
-ARG GIT_COMMIT=unknown
-ARG MODEL_VERSION=unknown
-LABEL org.opencontainers.image.source="mlops-california-housing"
-LABEL org.opencontainers.image.revision="${GIT_COMMIT}"
-LABEL org.opencontainers.image.model.version="${MODEL_VERSION}"
-
 ENV PYTHONDONTWRITEBYTECODE=1 \
     PYTHONUNBUFFERED=1 \
     MLFLOW_TRACKING_URI=sqlite:////app/mlflow.db \
@@ -17,6 +11,12 @@ RUN addgroup --system appgroup && adduser --system --ingroup appgroup appuser
 
 COPY requirements.txt .
 RUN pip install --no-cache-dir --default-timeout=300 --retries 10 -r requirements.txt
+
+ARG GIT_COMMIT=unknown
+ARG MODEL_VERSION=unknown
+LABEL org.opencontainers.image.source="mlops-california-housing"
+LABEL org.opencontainers.image.revision="${GIT_COMMIT}"
+LABEL org.opencontainers.image.model.version="${MODEL_VERSION}"
 
 COPY --chown=appuser:appgroup src ./src
 COPY --chown=appuser:appgroup scripts ./scripts
