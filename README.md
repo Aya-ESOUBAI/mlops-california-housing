@@ -136,6 +136,55 @@ Résultats de référence (PSI de `MedInc`, seuil d'alerte 0,2) : 0,0182 en stab
 - La latence n'est pas simulée (dérive de données et erreurs 4xx seulement).
 - La détection de dérive est lancée à la demande, sans alerte automatique.
 
+## Phase 4 — Cycle de vie : feedback, promotion, non-promotion, rollback
+
+### Retour terrain et performance réelle
+
+`POST /feedback` enregistre la valeur réelle observée pour un `prediction_id` émis par `/predict` (contrat dans `docs/contrat_api.md`). Les retours sont conservés dans `logs/feedback.jsonl`.
+
+```bash
+# Marché stable : valeurs réelles issues du jeu de test (code de sortie 0 attendu)
+.venv/bin/python -m src.monitoring.simulate_feedback --mode stable --n 200
+.venv/bin/python -m src.monitoring.performance --last 200; echo $?
+
+# Marché +30 % : seuils franchis (code de sortie 1 attendu)
+.venv/bin/python -m src.monitoring.simulate_feedback --mode market-shift --n 200
+.venv/bin/python -m src.monitoring.performance --last 200; echo $?
+```
+
+### Ré-entraînement sur les retours et décision de la quality gate
+
+Les retours simulés pour le ré-entraînement viennent du jeu de validation, jamais du jeu de test, qui reste la référence de la gate. Ne rien commiter entre l'entraînement et la promotion : la promotion vérifie que le commit de la gate est le commit courant.
+
+```bash
+.venv/bin/python -m src.monitoring.simulate_feedback --mode stable --n 1500 --data data/processed/validation.csv
+.venv/bin/python -m src.monitoring.retrain_data --last 1500
+.venv/bin/python src/training/train.py --train-data data/retrain/train.csv --validation-data data/retrain/validation.csv
+make gate
+```
+
+La gate compare la MAE de test du candidat à celle de la version en production (dégradation maximale 0,02).
+
+- Promotion (gate ACCEPT) : `make register-model`, puis `MLFLOW_MODEL_ALIAS=staging make serve`, puis `make promote-production`.
+- Non-promotion (gate REJECT) : `make register-model` et `make promote-staging` sont refusés, les alias ne bougent pas.
+- Rollback : `make rollback ROLLBACK_VERSION=1` (staging, smoke test, production, smoke test).
+
+### Résultats de référence
+
+| Cas | MAE de test | Référence (production) | Décision |
+|---|---|---|---|
+| Candidat A (retours stables) | 0,3490 | 0,3521 | ACCEPT, promu en version 2 |
+| Candidat B (retours +30 %) | 0,3691 | 0,3490 | REJECT (+0,0201 pour une tolérance de 0,02) |
+
+Le rollback de la version 2 vers la version 1 a pris 5 min 55 s sous WSL (image déjà construite). Preuves dans `evidence/phase4/`.
+
+### Limites
+
+- Les retours sont simulés à partir des jeux de validation et de test, pas de ventes réelles.
+- Le rejet du candidat B tient à 0,0001 : il est réel et reproductible (graines fixes) mais marginal.
+- Le jeu de test est fixe : si le marché change vraiment, il devra être renouvelé.
+- `make register-model` affiche une trace Python quand la gate rejette (le refus est bien appliqué).
+
 ## CI GitHub Actions
 
 Le workflow `.github/workflows/ci.yml` crée un environnement propre et exécute lint, pipeline, quality gate, tests avec couverture, export OpenAPI et build Docker.
