@@ -205,3 +205,19 @@ def promote_registered_version(tracking_uri: str, registered_name: str,
         "smoke_passed": smoke_passed,
         "rollback": alias == "production",
     }
+
+
+def production_reference_mae(tracking_uri: str, registered_name: str, project_root: Path) -> float | None:
+    """MAE de test de la version en production (tag `mae`), ou None s'il n'y en a pas."""
+    tracking_uri = resolve_tracking_uri(tracking_uri, project_root)
+    client = MlflowClient(tracking_uri=tracking_uri)
+    try:
+        version = client.get_model_version_by_alias(registered_name, "production")
+    except MlflowException as exc:
+        if exc.error_code != "RESOURCE_DOES_NOT_EXIST":
+            raise
+        return None
+    value = version.tags.get("mae")
+    if value is None:
+        raise ValueError(f"Production version {version.version} has no mae tag")
+    return float(value)
