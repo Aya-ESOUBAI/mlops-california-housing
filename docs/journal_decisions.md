@@ -116,3 +116,11 @@
 - Alternative écartée : calcul sur toutes les paires sans fenêtre (dilue un décrochage récent).
 - Limite : les retours sont simulés à partir du jeu de test (déjà utilisé par la quality gate, mais jamais pour l'entraînement) ; le mode market-shift multiplie les prix réels par 1,3.
 - Preuve : src/monitoring/performance.py, src/monitoring/simulate_feedback.py, tests/test_performance.py, reports/performance_reelle_stable.json et reports/performance_reelle_shift.json, captures 02 et 03.
+
+## 2026-12-10 : règle de non-régression réelle dans la quality gate (C4, C5)
+- Constat : la règle production_non_regression était codée en dur à « passée » (aucune comparaison réelle), et le scénario REJECT de la phase 1 écrase les métriques observées par des valeurs fixes (cas simulé).
+- Décision : comparer la MAE de test du candidat à celle de la version en production (tag `mae` du registre) ; REJECT si la dégradation dépasse max_mae_degradation (0,02). Sans version en production, la règle reste « passée » avec la raison documentée.
+- Raison : le guide exige l'absence de régression face au modèle de référence ; sans elle, le cas de non-promotion de la phase 4 ne pourrait être que mis en scène.
+- Alternative écartée : lire la production depuis les rapports JSON (pas de lien garanti avec le registre).
+- Limite : le jeu de test est fixe ; si le marché change vraiment, il faudra le renouveler, sinon la gate protège l'ancien comportement.
+- Preuve : src/gate/quality_gate.py, tests/test_gate_non_regression.py.
