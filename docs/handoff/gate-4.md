@@ -94,6 +94,8 @@ Durée mesurée : 5 min 55 s sous WSL (image déjà construite).
 - Les rapports de comparaison portent `git_dirty: true` (arbre de travail non propre lors de l'entraînement)
 - `make register-model` affiche une trace Python quand la gate rejette (le refus est bien appliqué)
 - Le rollback prend près de 6 minutes sous WSL (dépôt sous `/mnt/c`)
+- Le résultat du candidat B dépend de la fenêtre de ré-entraînement (les 2400 derniers retours du journal) : pendant la validation indépendante, 41 retours supplémentaires ont donné une MAE de test de 0,3690 et une décision ACCEPT (observations 7 à 9). Le rejet n'est pas robuste à de petites variations de la fenêtre ; ne lancer aucune autre simulation entre les trois commandes.
+- `/model-info` retourne `registered_date` et `training_date` à null (déjà relevé à la Gate 2), limite non bloquante
 
 ## Critères de sortie
 - [x] `POST /feedback` et performance réelle (captures 01 à 03)
@@ -101,7 +103,7 @@ Durée mesurée : 5 min 55 s sous WSL (image déjà construite).
 - [x] Non-promotion du candidat B, gate REJECT (captures 07 et 08)
 - [x] Rollback vérifié (capture 09, `rollback-v1.log`)
 - [x] Journal de décisions et matrice de preuves à jour
-- [ ] Validation indépendante sur machine propre
+- [x] Validation indépendante sur machine propre (Aya ESOUBAI, 11/12/2026, commit 64d5386)
 - [ ] PR mergée, tags gate-4-ok et v1.0-soutenance
 
 ## Observations de la validation indépendante
@@ -122,5 +124,5 @@ Durée mesurée : 5 min 55 s sous WSL (image déjà construite).
 13. Conclusion : les résultats fonctionnels attendus sont reproduits. La validation du candidat B a nécessité une reprise contrôlée, documentée ci-dessus.
 
 ## Signatures
-- Étudiant 2 : Oumaima EL ANSARI, JJ/MM/2026, commit à compléter
+- Étudiant 2 : Oumaima EL ANSARI, 11/12/2026, commit 64d5386
 - Étudiant 1 : Aya ESOUBAI, 11/12/2026, commit 64d5386
