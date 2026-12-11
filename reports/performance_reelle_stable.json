@@ -1,0 +1,24 @@
+{
+  "timestamp": "2026-12-10T06:54:50.884526+00:00",
+  "status": "ok",
+  "alert": false,
+  "n_predictions": 1101,
+  "n_feedback": 200,
+  "n_matched": 200,
+  "thresholds": {
+    "max_mae": 0.45,
+    "min_r2": 0.7,
+    "min_pairs": 30
+  },
+  "reasons": [],
+  "by_model_version": {
+    "1": {
+      "n": 200,
+      "mae": 0.3077,
+      "rmse": 0.4841,
+      "r2": 0.8329,
+      "mean_error": -0.0466,
+      "sufficient_data": true
+    }
+  }
+}

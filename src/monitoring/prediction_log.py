@@ -6,6 +6,7 @@ Une erreur d'écriture ne doit jamais faire échouer une prédiction.
 from __future__ import annotations
 
 import json
+import logging
 import os
 import threading
 from datetime import datetime, timezone
@@ -13,6 +14,7 @@ from pathlib import Path
 
 DEFAULT_LOG_PATH = "logs/predictions.jsonl"
 _lock = threading.Lock()
+logger = logging.getLogger(__name__)
 
 
 def log_path() -> Path:
@@ -46,5 +48,6 @@ def write_prediction(
             with path.open("a", encoding="utf-8") as handle:
                 handle.write(line + "\n")
         return True
-    except OSError:
+    except OSError as exc:
+        logger.error("Cannot write prediction log: %s", exc)
         return False

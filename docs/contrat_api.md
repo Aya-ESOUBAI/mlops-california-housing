@@ -51,3 +51,24 @@ Retourne des compteurs au format texte compatible Prometheus:
 - `housing_prediction_errors_total`
 
 Le schéma OpenAPI réel est exporté dans `docs/openapi.json`.
+
+## POST /feedback
+
+Enregistre la valeur réelle observée (par exemple le prix de vente) pour une prédiction déjà émise.
+
+Corps JSON, tous les champs obligatoires, aucun champ supplémentaire:
+
+| Champ | Type | Règle |
+|---|---|---|
+| prediction_id | UUID (texte) | Doit correspondre à un `prediction_id` du journal des prédictions |
+| actual_value | nombre fini | Supérieur à 0 et au plus 50, même unité que la prédiction (centaines de milliers de dollars) |
+
+Réponses:
+
+- `201`: `{"status": "recorded", "prediction_id": "uuid"}`
+- `404`: `prediction_id` inconnu
+- `409`: un retour existe déjà pour ce `prediction_id`
+- `422`: corps invalide (UUID mal formé, valeur hors règle, champ manquant ou supplémentaire)
+- `503`: le retour n'a pas pu être écrit
+
+Le retour est conservé dans `logs/feedback.jsonl` (chemin configurable avec `FEEDBACK_LOG_PATH`). Le compteur `housing_feedback_recorded_total` est exposé sur `/metrics`.

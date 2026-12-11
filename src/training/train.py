@@ -77,12 +77,20 @@ def build_models(config: dict) -> dict[str, object]:
     }
 
 
-def train(config_path: Path, project_root: Path, repeat: int = 1) -> dict:
+def train(
+    config_path: Path,
+    project_root: Path,
+    repeat: int = 1,
+    train_path: Path | None = None,
+    validation_path: Path | None = None,
+) -> dict:
     config = yaml.safe_load(config_path.read_text(encoding="utf-8"))
     random_state = int(config["data"]["random_state"])
     threshold = int(config["quality_gate"]["house_age_old_threshold"])
-    train_frame = pd.read_csv(project_root / "data" / "processed" / "train.csv")
-    validation_frame = pd.read_csv(project_root / "data" / "processed" / "validation.csv")
+    train_path = train_path or project_root / "data" / "processed" / "train.csv"
+    validation_path = validation_path or project_root / "data" / "processed" / "validation.csv"
+    train_frame = pd.read_csv(train_path)
+    validation_frame = pd.read_csv(validation_path)
     test_frame = pd.read_csv(project_root / "data" / "processed" / "test.csv")
     raw_path = project_root / "data" / "raw" / "california_housing.csv"
 
@@ -116,6 +124,12 @@ def train(config_path: Path, project_root: Path, repeat: int = 1) -> dict:
     mlflow.set_experiment(experiment_id=experiment_id)
     git_info = git_identity(project_root)
     data_sha = sha256_file(raw_path)
+    train_data_sha = sha256_file(train_path)
+    train_label = (
+        train_path.relative_to(project_root).as_posix()
+        if train_path.is_relative_to(project_root)
+        else train_path.name
+    )
     comparison = []
 
     for model_name, model in build_models(config).items():
@@ -143,6 +157,8 @@ def train(config_path: Path, project_root: Path, repeat: int = 1) -> dict:
                 mlflow.log_metric("old_houseage_mae", subgroups["old_mae"])
                 mlflow.log_metric("training_duration_seconds", duration)
                 mlflow.log_param("data_sha256", data_sha)
+                mlflow.log_param("train_data_sha256", train_data_sha)
+                mlflow.log_param("train_data_rows", len(train_frame))
                 mlflow.log_param("git_commit", str(git_info["git_commit"]))
                 mlflow.log_param("git_status", str(git_info["git_status"]))
                 mlflow.log_param("git_dirty", str(git_info["git_dirty"]))
@@ -192,23 +208,42 @@ def train(config_path: Path, project_root: Path, repeat: int = 1) -> dict:
         "comparisons": comparison,
         "reproducibility": reproducibility,
         "data_sha256": data_sha,
+        "train_data": {"path": train_label, "sha256": train_data_sha, "rows": len(train_frame)},
+        "validation_rows": len(validation_frame),
         "git": git_info,
         "timestamp": datetime.now(timezone.utc).isoformat(),
     }
+
+
+def _resolve(path: Path | None, project_root: Path) -> Path | None:
+    if path is None:
+        return None
+    return path if path.is_absolute() else project_root / path
 
 
 def main() -> int:
     parser = argparse.ArgumentParser()
     parser.add_argument("--config", type=Path, default=Path("configs/params.yaml"))
     parser.add_argument("--repeat", type=int, default=2)
+    parser.add_argument("--train-data", type=Path, default=None,
+                        help="CSV d'entraînement (défaut data/processed/train.csv)")
+    parser.add_argument("--validation-data", type=Path, default=None,
+                        help="CSV de validation (défaut data/processed/validation.csv)")
+    parser.add_argument("--output", type=Path, default=Path("reports/model_comparison.json"))
     args = parser.parse_args()
     project_root = PROJECT_ROOT
     logging.basicConfig(level=logging.INFO, format="%(levelname)s %(name)s: %(message)s")
     config_path = args.config if args.config.is_absolute() else project_root / args.config
-    result = train(config_path, project_root, args.repeat)
-    reports_dir = project_root / "reports"
-    reports_dir.mkdir(parents=True, exist_ok=True)
-    (reports_dir / "model_comparison.json").write_text(json.dumps(result, indent=2, ensure_ascii=False), encoding="utf-8")
+    result = train(
+        config_path,
+        project_root,
+        args.repeat,
+        _resolve(args.train_data, project_root),
+        _resolve(args.validation_data, project_root),
+    )
+    output = _resolve(args.output, project_root)
+    output.parent.mkdir(parents=True, exist_ok=True)
+    output.write_text(json.dumps(result, indent=2, ensure_ascii=False), encoding="utf-8")
     LOGGER.info("Candidate: %s - validation MAE=%s", result["candidate"]["model_name"], result["candidate"]["mae"])
     LOGGER.info("Test MAE=%s R2=%s", result["test_metrics"]["mae"], result["test_metrics"]["r2"])
     return 0

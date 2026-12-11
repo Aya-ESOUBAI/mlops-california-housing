@@ -90,3 +90,70 @@
 - Alternative écartée : volume nommé Docker, car `drift` lit le journal sur l'hôte.
 - Limite : droits 777, acceptables en démo locale mais pas en production.
 - Preuve : docs/handoff/gate-3.md, commit 6817f45.
+
+## 2026-12-08 : tag gate-3-ok reposé après le merge
+- Constat : un premier tag gate-3-ok avait été posé sur 69ff60d (merge de la PR #3, antérieur à la phase 3), avant le merge de la PR #5.
+- Décision : supprimer ce tag (local et distant), puis le reposer sur ac82040 (merge de la PR #5) après vérification.
+- Raison : un tag de passage de relais doit pointer sur un commit qui contient le travail validé.
+- Preuve : `git show gate-3-ok`, `git ls-remote --tags origin`.
+
+## 2026-12-08 : contrat de l'endpoint POST /feedback (C4)
+- Décision : prediction_id obligatoire et connu du journal (404 sinon), un seul retour par prediction_id (409 sinon), valeur réelle entre 0 (exclu) et 50 dans la même unité que la prédiction, erreur d'écriture renvoyée en 503.
+- Raison : éviter les retours orphelins et le double comptage dans le calcul de la performance réelle ; une prédiction perdue dans le journal ne casse pas le service, mais un retour perdu fausserait la mesure, donc l'échec doit être visible.
+- Alternative écartée : accepter tout prediction_id et laisser le script de performance trier (le client ne saurait pas que son retour est inutilisable).
+- Limite : la vérification relit le journal à chaque retour, acceptable à cette échelle, à remplacer par une base de données au-delà.
+- Preuve : src/monitoring/feedback_log.py, tests/test_feedback.py, evidence/phase4/.
+
+## 2026-12-08 : erreurs d'écriture du journal des prédictions journalisées (retour de validation)
+- Constat : lors de la validation de la Gate 3, l'étudiante 1 a signalé que l'échec d'écriture de `logs/predictions.jsonl` n'était visible que dans le compteur `housing_prediction_log_errors_total`.
+- Décision : journaliser l'erreur (`logger.error`) en plus du compteur ; la prédiction continue de réussir.
+- Raison : un opérateur qui lit les logs du conteneur doit voir la cause (droits, disque plein) sans consulter les métriques.
+- Preuve : tests/test_prediction_log_errors.py.
+
+## 2026-12-10 : calcul de la performance réelle à partir des retours (C4)
+- Décision : jointure du journal des prédictions et du journal des retours sur prediction_id, MAE, RMSE, R² et biais par version du modèle ; alerte si MAE > 0,45 ou R² < 0,70 (seuils du cadrage), au moins 30 paires pour évaluer une version ; option --last pour ne mesurer que la fenêtre récente.
+- Raison : relier la décision opérationnelle « ré-entraîner ou revenir en arrière » à une mesure réelle ; la fenêtre récente évite que d'anciens retours masquent un décrochage.
+- Alternative écartée : calcul sur toutes les paires sans fenêtre (dilue un décrochage récent).
+- Limite : les retours sont simulés à partir du jeu de test (déjà utilisé par la quality gate, mais jamais pour l'entraînement) ; le mode market-shift multiplie les prix réels par 1,3.
+- Preuve : src/monitoring/performance.py, src/monitoring/simulate_feedback.py, tests/test_performance.py, reports/performance_reelle_stable.json et reports/performance_reelle_shift.json, captures 02 et 03.
+
+## 2026-12-10 : règle de non-régression réelle dans la quality gate (C4, C5)
+- Constat : la règle production_non_regression était codée en dur à « passée » (aucune comparaison réelle), et le scénario REJECT de la phase 1 écrase les métriques observées par des valeurs fixes (cas simulé).
+- Décision : comparer la MAE de test du candidat à celle de la version en production (tag `mae` du registre) ; REJECT si la dégradation dépasse max_mae_degradation (0,02). Sans version en production, la règle reste « passée » avec la raison documentée.
+- Raison : le guide exige l'absence de régression face au modèle de référence ; sans elle, le cas de non-promotion de la phase 4 ne pourrait être que mis en scène.
+- Alternative écartée : lire la production depuis les rapports JSON (pas de lien garanti avec le registre).
+- Limite : le jeu de test est fixe ; si le marché change vraiment, il faudra le renouveler, sinon la gate protège l'ancien comportement.
+- Preuve : src/gate/quality_gate.py, tests/test_gate_non_regression.py.
+
+## 2026-12-10 : promotion du candidat A, réentraîné sur le feedback (C4, C5)
+- Décision : candidat A promu en production (version 2).
+- Constat : MAE de test 0,3490 contre 0,3521 pour la production (version 1), soit une variation de −0,0031 pour une tolérance de 0,02 ; R² de 0,789 ; gate ACCEPT.
+- Raison : la règle de non-régression compare au modèle en production, pas seulement à des seuils fixes.
+- Preuve : evidence/phase4/gate_decision_candidate_A_accept.json, captures 04 à 06.
+
+## 2026-12-10 : non-promotion du candidat B (rejet de justesse)
+- Décision : candidat B refusé ; il n'est pas enregistré et les alias n'ont pas bougé.
+- Constat : MAE de test 0,3691 contre 0,3490 en production, soit +0,0201 pour une tolérance de 0,02 ; R² de 0,7814. Les seuils absolus sont respectés ; seule la règle `production_non_regression` échoue.
+- Limite : le rejet tient à 0,0001. Il est réel et reproductible (graines fixes), mais marginal : un autre jeu de données ou une autre tolérance pourrait l'inverser.
+- Preuve : evidence/phase4/gate_decision_candidate_B_reject.json, model_comparison_candidate_B.json, retrain_dataset_shift.json, captures 07 et 08. `make promote-staging` refuse (code 2) ; `make register-model` refuse aussi, avec une trace Python.
+
+## 2026-12-10 : rollback de la version 2 vers la version 1
+- Décision : retour arrière par `make rollback ROLLBACK_VERSION=1` (promotion staging, smoke test, promotion production, smoke test).
+- Mesure : 5 min 55 s sous WSL (disque /mnt/c), avec l'image pré-construite : le build n'est pas compris. Elle comprend deux recréations du conteneur et trois smoke tests. Avant : version 2 en production ; après : version 1. La version 2 reste enregistrée (alias candidate).
+- Limite : le rollback ne remonte que vers une version plus ancienne que la production (règle du registre).
+- Preuve : evidence/phase4/09-rollback.png, evidence/phase4/rollback-v1.log.
+
+## 2026-12-10 : cache de pip conservé d'un commit à l'autre dans le Dockerfile
+- Décision : déplacer `ARG GIT_COMMIT`, `ARG MODEL_VERSION` et les `LABEL` après le `pip install`.
+- Raison : un `ARG` déclaré avant un `RUN` en fait varier le cache ; chaque nouveau commit relançait l'installation complète de `pip` (environ 12 minutes sur le réseau disponible), y compris pendant la mesure du rollback et la validation de l'étudiante 1.
+- Alternative écartée : ne pas toucher au Dockerfile et pré-construire l'image avant chaque démonstration.
+- Preuve : commit b1a5454 (`Dockerfile`, 6 insertions et 6 suppressions).
+- Vérification : un build avec un autre hash de commit (test123) termine en 22 secondes, les 12 étapes, dont `pip install`, étant servies par le cache (evidence/phase4/build-cache.log).
+
+## 2026-12-11 : premier déploiement sur environnement vierge (défaut trouvé par la validation indépendante)
+- Constat : sur un clone vierge au commit 2d562b5, `make gate` échoue avec « Registered model alias production not found », ce qui bloque la gate, l'enregistrement et les promotions.
+- Cause : quand le modèle ou l'alias `production` n'existe pas, MLflow renvoie `INVALID_PARAMETER_VALUE` (et non `RESOURCE_DOES_NOT_EXIST`). `production_reference_mae` ne tolérait que le second code, donc la valeur `None` prévue pour le premier déploiement n'atteignait jamais la gate.
+- Décision : `production_reference_mae` retourne `None` uniquement pour un alias ou un modèle absent. Toute autre erreur MLflow (service injoignable, tag `mae` manquant) continue de lever une exception. La gate trace la règle `production_non_regression` avec `passed: true`, `observed: null` et la raison « premier déploiement ».
+- Alternative écartée : attraper toute `MlflowException`, ce qui désactiverait la règle en silence si MLflow est injoignable. Écartée aussi : contourner la règle par `--no-reference` dans le pipeline.
+- Limite : les tests existants passaient `None` directement à la gate et ne couvraient pas l'appel à MLflow ; seule une machine sans alias `production` pouvait révéler le défaut.
+- Preuve : commit 43c5235, `tests/test_production_reference.py` (3 tests, dont deux échouaient avant le correctif), suite complète : 62 tests passés.

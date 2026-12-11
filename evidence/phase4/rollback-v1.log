@@ -1,0 +1,158 @@
+.venv/bin/python scripts/promote_model.py --alias staging --version "1"
+{
+  "name": "california-housing",
+  "version": "1",
+  "alias": "staging",
+  "run_id": "dffa616c55824035b2c3a53822f9a2c4",
+  "decision": "ACCEPT",
+  "smoke_passed": false,
+  "rollback": false
+}
+GIT_COMMIT=19039aff09e4 MODEL_VERSION=1 MLFLOW_MODEL_ALIAS=staging docker compose up -d --wait --force-recreate api
+ Container mlops-california-housing-mlflow-1 Running 
+ Container mlops-california-housing-api-1 Recreate 
+ Container mlops-california-housing-api-1 Recreated 
+ Container mlops-california-housing-mlflow-1 Waiting 
+ Container mlops-california-housing-mlflow-1 Healthy 
+ Container mlops-california-housing-api-1 Starting 
+ Container mlops-california-housing-api-1 Started 
+ Container mlops-california-housing-api-1 Waiting 
+ Container mlops-california-housing-mlflow-1 Waiting 
+ Container mlops-california-housing-mlflow-1 Healthy 
+ Container mlops-california-housing-api-1 Healthy 
+.venv/bin/python scripts/smoke_api.py --expected-alias staging
+{
+  "health": {
+    "status": 200,
+    "body": {
+      "status": "ready",
+      "model_loaded": true,
+      "model_name": "california-housing",
+      "model_version": "1",
+      "alias": "staging",
+      "timestamp": "2026-12-10T09:18:51.469344+00:00"
+    }
+  },
+  "predict": {
+    "status": 200,
+    "body": {
+      "prediction": 4.492242228863933,
+      "unit": "hundreds_of_thousands_of_USD",
+      "model_version": "1",
+      "prediction_id": "b5d76ab1-71eb-4450-870c-967157004f3c",
+      "disclaimer": "This is an estimated median value for a California housing block group, not an individual property price."
+    }
+  },
+  "model_info": {
+    "status": 200,
+    "body": {
+      "name": "california-housing",
+      "active_version": "1",
+      "active_alias": "staging",
+      "run_id": "dffa616c55824035b2c3a53822f9a2c4",
+      "registered_date": null,
+      "training_date": null,
+      "metrics": {
+        "mae": 0.3502645472716642,
+        "rmse": 0.5316028103556768,
+        "r2": 0.7888225766067569,
+        "recent_houseage_mae": 0.3551146434713959,
+        "old_houseage_mae": 0.344358269664541,
+        "training_duration_seconds": 3.150881224999921
+      },
+      "quality_gate_decision": "ACCEPT",
+      "traceability": {
+        "source": "runs:/dffa616c55824035b2c3a53822f9a2c4/model",
+        "data_sha256": "94ef369b909f5c725340b512b7c9a05c1550a554b6592d29303990e3ba521a1f",
+        "git_commit": "07757e2862d831f209079369890b8783dac966ee",
+        "model_name": "random_forest",
+        "gate_scenario": "nominal"
+      }
+    }
+  },
+  "metrics": {
+    "status": 200,
+    "body": "# HELP housing_model_loaded Whether the registered model is loaded.\n# TYPE housing_model_loaded gauge\nhousing_model_loaded 1\n# HELP housing_prediction_requests_total Number of prediction requests received.\n# TYPE housing_prediction_requests_total counter\nhousing_prediction_requests_total 1\n# HELP housing_prediction_errors_total Number of prediction errors.\n# TYPE housing_prediction_errors_total counter\nhousing_prediction_errors_total 0\n# HELP housing_feedback_recorded_total Feedback records stored since startup.\n# TYPE housing_feedback_recorded_total counter\nhousing_feedback_recorded_total 0\n# HELP housing_http_requests_total HTTP requests by method, route and status code.\n# TYPE housing_http_requests_total counter\nhousing_http_requests_total{method=\"GET\",path=\"/health\",status=\"200\"} 2\nhousing_http_requests_total{method=\"GET\",path=\"/model-info\",status=\"200\"} 1\nhousing_http_requests_total{method=\"POST\",path=\"/predict\",status=\"200\"} 1\n# HELP housing_http_request_duration_seconds HTTP request latency in seconds.\n# TYPE housing_http_request_duration_seconds histogram\nhousing_http_request_duration_seconds_bucket{path=\"/health\",le=\"0.005\"} 1\nhousing_http_request_duration_seconds_bucket{path=\"/health\",le=\"0.01\"} 1\nhousing_http_request_duration_seconds_bucket{path=\"/health\",le=\"0.025\"} 2\nhousing_http_request_duration_seconds_bucket{path=\"/health\",le=\"0.05\"} 2\nhousing_http_request_duration_seconds_bucket{path=\"/health\",le=\"0.1\"} 2\nhousing_http_request_duration_seconds_bucket{path=\"/health\",le=\"0.25\"} 2\nhousing_http_request_duration_seconds_bucket{path=\"/health\",le=\"0.5\"} 2\nhousing_http_request_duration_seconds_bucket{path=\"/health\",le=\"1.0\"} 2\nhousing_http_request_duration_seconds_bucket{path=\"/health\",le=\"2.5\"} 2\nhousing_http_request_duration_seconds_bucket{path=\"/health\",le=\"+Inf\"} 2\nhousing_http_request_duration_seconds_sum{path=\"/health\"} 0.016972005001662183\nhousing_http_request_duration_seconds_count{path=\"/health\"} 2\nhousing_http_request_duration_seconds_bucket{path=\"/model-info\",le=\"0.005\"} 1\nhousing_http_request_duration_seconds_bucket{path=\"/model-info\",le=\"0.01\"} 1\nhousing_http_request_duration_seconds_bucket{path=\"/model-info\",le=\"0.025\"} 1\nhousing_http_request_duration_seconds_bucket{path=\"/model-info\",le=\"0.05\"} 1\nhousing_http_request_duration_seconds_bucket{path=\"/model-info\",le=\"0.1\"} 1\nhousing_http_request_duration_seconds_bucket{path=\"/model-info\",le=\"0.25\"} 1\nhousing_http_request_duration_seconds_bucket{path=\"/model-info\",le=\"0.5\"} 1\nhousing_http_request_duration_seconds_bucket{path=\"/model-info\",le=\"1.0\"} 1\nhousing_http_request_duration_seconds_bucket{path=\"/model-info\",le=\"2.5\"} 1\nhousing_http_request_duration_seconds_bucket{path=\"/model-info\",le=\"+Inf\"} 1\nhousing_http_request_duration_seconds_sum{path=\"/model-info\"} 0.0015102790002856636\nhousing_http_request_duration_seconds_count{path=\"/model-info\"} 1\nhousing_http_request_duration_seconds_bucket{path=\"/predict\",le=\"0.005\"} 0\nhousing_http_request_duration_seconds_bucket{path=\"/predict\",le=\"0.01\"} 0\nhousing_http_request_duration_seconds_bucket{path=\"/predict\",le=\"0.025\"} 0\nhousing_http_request_duration_seconds_bucket{path=\"/predict\",le=\"0.05\"} 0\nhousing_http_request_duration_seconds_bucket{path=\"/predict\",le=\"0.1\"} 0\nhousing_http_request_duration_seconds_bucket{path=\"/predict\",le=\"0.25\"} 1\nhousing_http_request_duration_seconds_bucket{path=\"/predict\",le=\"0.5\"} 1\nhousing_http_request_duration_seconds_bucket{path=\"/predict\",le=\"1.0\"} 1\nhousing_http_request_duration_seconds_bucket{path=\"/predict\",le=\"2.5\"} 1\nhousing_http_request_duration_seconds_bucket{path=\"/predict\",le=\"+Inf\"} 1\nhousing_http_request_duration_seconds_sum{path=\"/predict\"} 0.1910032100004173\nhousing_http_request_duration_seconds_count{path=\"/predict\"} 1\n# HELP housing_prediction_value Distribution of predicted values (hundreds of thousands of USD).\n# TYPE housing_prediction_value histogram\nhousing_prediction_value_bucket{le=\"0.5\"} 0\nhousing_prediction_value_bucket{le=\"1.0\"} 0\nhousing_prediction_value_bucket{le=\"1.5\"} 0\nhousing_prediction_value_bucket{le=\"2.0\"} 0\nhousing_prediction_value_bucket{le=\"2.5\"} 0\nhousing_prediction_value_bucket{le=\"3.0\"} 0\nhousing_prediction_value_bucket{le=\"3.5\"} 0\nhousing_prediction_value_bucket{le=\"4.0\"} 0\nhousing_prediction_value_bucket{le=\"4.5\"} 1\nhousing_prediction_value_bucket{le=\"5.0\"} 1\nhousing_prediction_value_bucket{le=\"+Inf\"} 1\nhousing_prediction_value_sum 4.492242228863933\nhousing_prediction_value_count 1\n# HELP housing_input_missing_values_total Missing input fields seen in rejected requests.\n# TYPE housing_input_missing_values_total counter\n# HELP housing_input_feature_sum Sum of accepted input values per feature.\n# TYPE housing_input_feature_sum counter\nhousing_input_feature_sum{feature=\"AveBedrms\"} 1.023809\nhousing_input_feature_sum{feature=\"AveOccup\"} 2.555556\nhousing_input_feature_sum{feature=\"AveRooms\"} 6.984127\nhousing_input_feature_sum{feature=\"HouseAge\"} 41.0\nhousing_input_feature_sum{feature=\"Latitude\"} 37.88\nhousing_input_feature_sum{feature=\"Longitude\"} -122.23\nhousing_input_feature_sum{feature=\"MedInc\"} 8.3252\nhousing_input_feature_sum{feature=\"Population\"} 322.0\n# HELP housing_input_feature_count Number of accepted input values per feature.\n# TYPE housing_input_feature_count counter\nhousing_input_feature_count{feature=\"AveBedrms\"} 1\nhousing_input_feature_count{feature=\"AveOccup\"} 1\nhousing_input_feature_count{feature=\"AveRooms\"} 1\nhousing_input_feature_count{feature=\"HouseAge\"} 1\nhousing_input_feature_count{feature=\"Latitude\"} 1\nhousing_input_feature_count{feature=\"Longitude\"} 1\nhousing_input_feature_count{feature=\"MedInc\"} 1\nhousing_input_feature_count{feature=\"Population\"} 1\n# HELP housing_prediction_log_errors_total Failed writes to the prediction log.\n# TYPE housing_prediction_log_errors_total counter\nhousing_prediction_log_errors_total 0\n# HELP housing_model_info Active model version and alias (value is always 1).\n# TYPE housing_model_info gauge\nhousing_model_info{model_version=\"1\",alias=\"staging\"} 1\n"
+  }
+}
+.venv/bin/python scripts/promote_model.py --alias production --version "1" --smoke-passed
+{
+  "name": "california-housing",
+  "version": "1",
+  "alias": "production",
+  "run_id": "dffa616c55824035b2c3a53822f9a2c4",
+  "decision": "ACCEPT",
+  "smoke_passed": true,
+  "rollback": true
+}
+GIT_COMMIT=19039aff09e4 MODEL_VERSION=1 MLFLOW_MODEL_ALIAS=production docker compose up -d --wait --force-recreate api
+ Container mlops-california-housing-mlflow-1 Running 
+ Container mlops-california-housing-api-1 Recreate 
+ Container mlops-california-housing-api-1 Recreated 
+ Container mlops-california-housing-mlflow-1 Waiting 
+ Container mlops-california-housing-mlflow-1 Healthy 
+ Container mlops-california-housing-api-1 Starting 
+ Container mlops-california-housing-api-1 Started 
+ Container mlops-california-housing-api-1 Waiting 
+ Container mlops-california-housing-mlflow-1 Waiting 
+ Container mlops-california-housing-mlflow-1 Healthy 
+ Container mlops-california-housing-api-1 Healthy 
+.venv/bin/python scripts/smoke_api.py --expected-alias production
+{
+  "health": {
+    "status": 200,
+    "body": {
+      "status": "ready",
+      "model_loaded": true,
+      "model_name": "california-housing",
+      "model_version": "1",
+      "alias": "production",
+      "timestamp": "2026-12-10T09:22:02.763423+00:00"
+    }
+  },
+  "predict": {
+    "status": 200,
+    "body": {
+      "prediction": 4.492242228863933,
+      "unit": "hundreds_of_thousands_of_USD",
+      "model_version": "1",
+      "prediction_id": "86351f07-a140-4231-9795-952af38470f3",
+      "disclaimer": "This is an estimated median value for a California housing block group, not an individual property price."
+    }
+  },
+  "model_info": {
+    "status": 200,
+    "body": {
+      "name": "california-housing",
+      "active_version": "1",
+      "active_alias": "production",
+      "run_id": "dffa616c55824035b2c3a53822f9a2c4",
+      "registered_date": null,
+      "training_date": null,
+      "metrics": {
+        "mae": 0.3502645472716642,
+        "rmse": 0.5316028103556768,
+        "r2": 0.7888225766067569,
+        "recent_houseage_mae": 0.3551146434713959,
+        "old_houseage_mae": 0.344358269664541,
+        "training_duration_seconds": 3.150881224999921
+      },
+      "quality_gate_decision": "ACCEPT",
+      "traceability": {
+        "source": "runs:/dffa616c55824035b2c3a53822f9a2c4/model",
+        "data_sha256": "94ef369b909f5c725340b512b7c9a05c1550a554b6592d29303990e3ba521a1f",
+        "git_commit": "07757e2862d831f209079369890b8783dac966ee",
+        "model_name": "random_forest",
+        "gate_scenario": "nominal"
+      }
+    }
+  },
+  "metrics": {
+    "status": 200,
+    "body": "# HELP housing_model_loaded Whether the registered model is loaded.\n# TYPE housing_model_loaded gauge\nhousing_model_loaded 1\n# HELP housing_prediction_requests_total Number of prediction requests received.\n# TYPE housing_prediction_requests_total counter\nhousing_prediction_requests_total 1\n# HELP housing_prediction_errors_total Number of prediction errors.\n# TYPE housing_prediction_errors_total counter\nhousing_prediction_errors_total 0\n# HELP housing_feedback_recorded_total Feedback records stored since startup.\n# TYPE housing_feedback_recorded_total counter\nhousing_feedback_recorded_total 0\n# HELP housing_http_requests_total HTTP requests by method, route and status code.\n# TYPE housing_http_requests_total counter\nhousing_http_requests_total{method=\"GET\",path=\"/health\",status=\"200\"} 2\nhousing_http_requests_total{method=\"GET\",path=\"/model-info\",status=\"200\"} 1\nhousing_http_requests_total{method=\"POST\",path=\"/predict\",status=\"200\"} 1\n# HELP housing_http_request_duration_seconds HTTP request latency in seconds.\n# TYPE housing_http_request_duration_seconds histogram\nhousing_http_request_duration_seconds_bucket{path=\"/health\",le=\"0.005\"} 1\nhousing_http_request_duration_seconds_bucket{path=\"/health\",le=\"0.01\"} 1\nhousing_http_request_duration_seconds_bucket{path=\"/health\",le=\"0.025\"} 2\nhousing_http_request_duration_seconds_bucket{path=\"/health\",le=\"0.05\"} 2\nhousing_http_request_duration_seconds_bucket{path=\"/health\",le=\"0.1\"} 2\nhousing_http_request_duration_seconds_bucket{path=\"/health\",le=\"0.25\"} 2\nhousing_http_request_duration_seconds_bucket{path=\"/health\",le=\"0.5\"} 2\nhousing_http_request_duration_seconds_bucket{path=\"/health\",le=\"1.0\"} 2\nhousing_http_request_duration_seconds_bucket{path=\"/health\",le=\"2.5\"} 2\nhousing_http_request_duration_seconds_bucket{path=\"/health\",le=\"+Inf\"} 2\nhousing_http_request_duration_seconds_sum{path=\"/health\"} 0.02338851800050179\nhousing_http_request_duration_seconds_count{path=\"/health\"} 2\nhousing_http_request_duration_seconds_bucket{path=\"/model-info\",le=\"0.005\"} 1\nhousing_http_request_duration_seconds_bucket{path=\"/model-info\",le=\"0.01\"} 1\nhousing_http_request_duration_seconds_bucket{path=\"/model-info\",le=\"0.025\"} 1\nhousing_http_request_duration_seconds_bucket{path=\"/model-info\",le=\"0.05\"} 1\nhousing_http_request_duration_seconds_bucket{path=\"/model-info\",le=\"0.1\"} 1\nhousing_http_request_duration_seconds_bucket{path=\"/model-info\",le=\"0.25\"} 1\nhousing_http_request_duration_seconds_bucket{path=\"/model-info\",le=\"0.5\"} 1\nhousing_http_request_duration_seconds_bucket{path=\"/model-info\",le=\"1.0\"} 1\nhousing_http_request_duration_seconds_bucket{path=\"/model-info\",le=\"2.5\"} 1\nhousing_http_request_duration_seconds_bucket{path=\"/model-info\",le=\"+Inf\"} 1\nhousing_http_request_duration_seconds_sum{path=\"/model-info\"} 0.001770445000147447\nhousing_http_request_duration_seconds_count{path=\"/model-info\"} 1\nhousing_http_request_duration_seconds_bucket{path=\"/predict\",le=\"0.005\"} 0\nhousing_http_request_duration_seconds_bucket{path=\"/predict\",le=\"0.01\"} 0\nhousing_http_request_duration_seconds_bucket{path=\"/predict\",le=\"0.025\"} 0\nhousing_http_request_duration_seconds_bucket{path=\"/predict\",le=\"0.05\"} 0\nhousing_http_request_duration_seconds_bucket{path=\"/predict\",le=\"0.1\"} 0\nhousing_http_request_duration_seconds_bucket{path=\"/predict\",le=\"0.25\"} 0\nhousing_http_request_duration_seconds_bucket{path=\"/predict\",le=\"0.5\"} 1\nhousing_http_request_duration_seconds_bucket{path=\"/predict\",le=\"1.0\"} 1\nhousing_http_request_duration_seconds_bucket{path=\"/predict\",le=\"2.5\"} 1\nhousing_http_request_duration_seconds_bucket{path=\"/predict\",le=\"+Inf\"} 1\nhousing_http_request_duration_seconds_sum{path=\"/predict\"} 0.31756316400060314\nhousing_http_request_duration_seconds_count{path=\"/predict\"} 1\n# HELP housing_prediction_value Distribution of predicted values (hundreds of thousands of USD).\n# TYPE housing_prediction_value histogram\nhousing_prediction_value_bucket{le=\"0.5\"} 0\nhousing_prediction_value_bucket{le=\"1.0\"} 0\nhousing_prediction_value_bucket{le=\"1.5\"} 0\nhousing_prediction_value_bucket{le=\"2.0\"} 0\nhousing_prediction_value_bucket{le=\"2.5\"} 0\nhousing_prediction_value_bucket{le=\"3.0\"} 0\nhousing_prediction_value_bucket{le=\"3.5\"} 0\nhousing_prediction_value_bucket{le=\"4.0\"} 0\nhousing_prediction_value_bucket{le=\"4.5\"} 1\nhousing_prediction_value_bucket{le=\"5.0\"} 1\nhousing_prediction_value_bucket{le=\"+Inf\"} 1\nhousing_prediction_value_sum 4.492242228863933\nhousing_prediction_value_count 1\n# HELP housing_input_missing_values_total Missing input fields seen in rejected requests.\n# TYPE housing_input_missing_values_total counter\n# HELP housing_input_feature_sum Sum of accepted input values per feature.\n# TYPE housing_input_feature_sum counter\nhousing_input_feature_sum{feature=\"AveBedrms\"} 1.023809\nhousing_input_feature_sum{feature=\"AveOccup\"} 2.555556\nhousing_input_feature_sum{feature=\"AveRooms\"} 6.984127\nhousing_input_feature_sum{feature=\"HouseAge\"} 41.0\nhousing_input_feature_sum{feature=\"Latitude\"} 37.88\nhousing_input_feature_sum{feature=\"Longitude\"} -122.23\nhousing_input_feature_sum{feature=\"MedInc\"} 8.3252\nhousing_input_feature_sum{feature=\"Population\"} 322.0\n# HELP housing_input_feature_count Number of accepted input values per feature.\n# TYPE housing_input_feature_count counter\nhousing_input_feature_count{feature=\"AveBedrms\"} 1\nhousing_input_feature_count{feature=\"AveOccup\"} 1\nhousing_input_feature_count{feature=\"AveRooms\"} 1\nhousing_input_feature_count{feature=\"HouseAge\"} 1\nhousing_input_feature_count{feature=\"Latitude\"} 1\nhousing_input_feature_count{feature=\"Longitude\"} 1\nhousing_input_feature_count{feature=\"MedInc\"} 1\nhousing_input_feature_count{feature=\"Population\"} 1\n# HELP housing_prediction_log_errors_total Failed writes to the prediction log.\n# TYPE housing_prediction_log_errors_total counter\nhousing_prediction_log_errors_total 0\n# HELP housing_model_info Active model version and alias (value is always 1).\n# TYPE housing_model_info gauge\nhousing_model_info{model_version=\"1\",alias=\"production\"} 1\n"
+  }
+}
+
+real	5m55.018s
+user	0m26.357s
+sys	0m36.222s

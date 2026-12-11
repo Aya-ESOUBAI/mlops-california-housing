@@ -12,6 +12,7 @@ from fastapi.exceptions import RequestValidationError
 from fastapi.responses import PlainTextResponse
 from pydantic import BaseModel, ConfigDict, StrictFloat, StrictInt, field_validator
 
+from src.monitoring.feedback_log import record_feedback
 from src.monitoring.metrics import MetricsRegistry
 from src.monitoring.prediction_log import write_prediction
 from src.serving.model_loader import load_registered_model
@@ -64,6 +65,32 @@ class HousingFeatures(BaseModel):
         )
 
 
+FEEDBACK_MAX_VALUE = 50.0  # 5 M$, en centaines de milliers de dollars
+
+
+class FeedbackRequest(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    prediction_id: str
+    actual_value: Numeric
+
+    @field_validator("prediction_id")
+    @classmethod
+    def validate_prediction_id(cls, value: str) -> str:
+        try:
+            return str(uuid.UUID(value))
+        except ValueError as exc:
+            raise ValueError("prediction_id must be a valid UUID") from exc
+
+    @field_validator("actual_value")
+    @classmethod
+    def validate_actual_value(cls, value: Numeric) -> Numeric:
+        number = float(value)
+        if not math.isfinite(number) or number <= 0 or number > FEEDBACK_MAX_VALUE:
+            raise ValueError(f"actual_value must be greater than 0 and at most {FEEDBACK_MAX_VALUE}")
+        return value
+
+
 app = FastAPI(
     title="California Housing Prediction API",
     version="2.0.0",
@@ -74,6 +101,7 @@ _loaded_model = None
 _load_error: str | None = None
 _prediction_requests = 0
 _prediction_errors = 0
+_feedback_recorded = 0
 _lock = threading.Lock()
 METRICS = MetricsRegistry()
 
@@ -97,7 +125,7 @@ async def metrics_middleware(request: Request, call_next):
 @app.exception_handler(RequestValidationError)
 async def validation_error_handler(request: Request, exc: RequestValidationError):
     """Compte les champs manquants puis renvoie la réponse 422 standard."""
-    for error in exc.errors():
+    for error in exc.errors() if request.url.path == "/predict" else []:
         if error.get("type") == "missing":
             location = error.get("loc") or ()
             feature = str(location[-1]) if location else "body"
@@ -170,6 +198,22 @@ def predict(features: HousingFeatures) -> dict:
     }
 
 
+@app.post("/feedback", status_code=201)
+def feedback(payload: FeedbackRequest) -> dict:
+    """Enregistre la valeur réelle observée pour un prediction_id déjà émis."""
+    global _feedback_recorded
+    outcome = record_feedback(payload.prediction_id, float(payload.actual_value))
+    if outcome == "unknown_prediction":
+        raise HTTPException(status_code=404, detail="Unknown prediction_id")
+    if outcome == "duplicate":
+        raise HTTPException(status_code=409, detail="Feedback already recorded for this prediction_id")
+    if outcome == "storage_error":
+        raise HTTPException(status_code=503, detail="Feedback storage unavailable")
+    with _lock:
+        _feedback_recorded += 1
+    return {"status": "recorded", "prediction_id": payload.prediction_id}
+
+
 @app.get("/model-info")
 def model_info() -> dict:
     if _loaded_model is None:
@@ -212,5 +256,8 @@ def metrics(request: Request) -> str:
         "# HELP housing_prediction_errors_total Number of prediction errors.\n"
         "# TYPE housing_prediction_errors_total counter\n"
         f"housing_prediction_errors_total {_prediction_errors}\n"
+        "# HELP housing_feedback_recorded_total Feedback records stored since startup.\n"
+        "# TYPE housing_feedback_recorded_total counter\n"
+        f"housing_feedback_recorded_total {_feedback_recorded}\n"
         + METRICS.render(model_info)
     )

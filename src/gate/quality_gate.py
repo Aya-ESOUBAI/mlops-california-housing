@@ -12,7 +12,13 @@ def sha256_file(path: Path) -> str:
     return hashlib.sha256(path.read_bytes()).hexdigest()
 
 
-def evaluate_gate(comparison_path: Path, config_path: Path, report_path: Path, scenario: str = "nominal") -> dict:
+def evaluate_gate(
+    comparison_path: Path,
+    config_path: Path,
+    report_path: Path,
+    scenario: str = "nominal",
+    reference_mae: float | None = None,
+) -> dict:
     comparison = json.loads(comparison_path.read_text(encoding="utf-8"))
     config = yaml.safe_load(config_path.read_text(encoding="utf-8"))
     thresholds = config["quality_gate"]
@@ -42,7 +48,12 @@ def evaluate_gate(comparison_path: Path, config_path: Path, report_path: Path, s
     recent_count = int(observed["test_size"] / 2)
     old_count = observed["test_size"] - recent_count
     rules.append({"name": "minimum_subgroup_size", "passed": recent_count >= int(thresholds["min_subgroup_size"]) and old_count >= int(thresholds["min_subgroup_size"]), "observed": {"recent": recent_count, "old": old_count}, "threshold": int(thresholds["min_subgroup_size"])})
-    rules.append({"name": "production_non_regression", "passed": True, "observed": None, "threshold": float(thresholds["max_mae_degradation"]), "reason": "No production model exists at first deployment"})
+    max_degradation = float(thresholds["max_mae_degradation"])
+    if reference_mae is None:
+        rules.append({"name": "production_non_regression", "passed": True, "observed": None, "threshold": max_degradation, "reason": "No production model exists at first deployment"})
+    else:
+        degradation = observed["mae"] - reference_mae
+        rules.append({"name": "production_non_regression", "passed": degradation <= max_degradation, "observed": degradation, "threshold": max_degradation, "reference_mae": reference_mae})
 
     rejected = [rule["name"] for rule in rules if not rule["passed"]]
     decision = "REJECT" if rejected else "ACCEPT"
@@ -67,14 +78,30 @@ def evaluate_gate(comparison_path: Path, config_path: Path, report_path: Path, s
     return report
 
 
+def load_reference_mae(config_path: Path) -> float | None:
+    """MAE de test de la version en production, ou None s'il n'y en a pas."""
+    project_root = Path(__file__).resolve().parents[2]
+    if str(project_root) not in sys.path:
+        sys.path.insert(0, str(project_root))
+    from src.registry.model_registry import production_reference_mae
+
+    config = yaml.safe_load(config_path.read_text(encoding="utf-8"))
+    return production_reference_mae(
+        config["mlflow"]["tracking_uri"], config["mlflow"]["registered_model_name"], project_root
+    )
+
+
 def main() -> int:
     parser = argparse.ArgumentParser()
     parser.add_argument("--comparison", type=Path, default=Path("reports/model_comparison.json"))
     parser.add_argument("--config", type=Path, default=Path("configs/params.yaml"))
     parser.add_argument("--report", type=Path, default=Path("reports/gate_decision.json"))
     parser.add_argument("--scenario", choices=["nominal", "degraded"], default="nominal")
+    parser.add_argument("--no-reference", action="store_true",
+                        help="ne pas comparer au modèle en production")
     args = parser.parse_args()
-    report = evaluate_gate(args.comparison, args.config, args.report, args.scenario)
+    reference_mae = None if args.no_reference else load_reference_mae(args.config)
+    report = evaluate_gate(args.comparison, args.config, args.report, args.scenario, reference_mae)
     print(report["decision"])
     return 0 if report["decision"] == "ACCEPT" else 1
 
