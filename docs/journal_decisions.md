@@ -149,3 +149,11 @@
 - Alternative écartée : ne pas toucher au Dockerfile et pré-construire l'image avant chaque démonstration.
 - Preuve : commit b1a5454 (`Dockerfile`, 6 insertions et 6 suppressions).
 - Vérification : un build avec un autre hash de commit (test123) termine en 22 secondes, les 12 étapes, dont `pip install`, étant servies par le cache (evidence/phase4/build-cache.log).
+
+## 2026-12-11 : premier déploiement sur environnement vierge (défaut trouvé par la validation indépendante)
+- Constat : sur un clone vierge au commit 2d562b5, `make gate` échoue avec « Registered model alias production not found », ce qui bloque la gate, l'enregistrement et les promotions.
+- Cause : quand le modèle ou l'alias `production` n'existe pas, MLflow renvoie `INVALID_PARAMETER_VALUE` (et non `RESOURCE_DOES_NOT_EXIST`). `production_reference_mae` ne tolérait que le second code, donc la valeur `None` prévue pour le premier déploiement n'atteignait jamais la gate.
+- Décision : `production_reference_mae` retourne `None` uniquement pour un alias ou un modèle absent. Toute autre erreur MLflow (service injoignable, tag `mae` manquant) continue de lever une exception. La gate trace la règle `production_non_regression` avec `passed: true`, `observed: null` et la raison « premier déploiement ».
+- Alternative écartée : attraper toute `MlflowException`, ce qui désactiverait la règle en silence si MLflow est injoignable. Écartée aussi : contourner la règle par `--no-reference` dans le pipeline.
+- Limite : les tests existants passaient `None` directement à la gate et ne couvraient pas l'appel à MLflow ; seule une machine sans alias `production` pouvait révéler le défaut.
+- Preuve : commit 43c5235, `tests/test_production_reference.py` (3 tests, dont deux échouaient avant le correctif), suite complète : 62 tests passés.

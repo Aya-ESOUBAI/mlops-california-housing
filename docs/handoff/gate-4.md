@@ -104,6 +104,12 @@ Durée mesurée : 5 min 55 s sous WSL (image déjà construite).
 - [ ] Validation indépendante sur machine propre
 - [ ] PR mergée, tags gate-4-ok et v1.0-soutenance
 
+## Observations de la validation indépendante
+
+1. Sur un clone vierge au commit 2d562b5, `make gate` échouait avec « Registered model alias production not found » (`production_reference_mae`, `src/registry/model_registry.py`). Défaut trouvé par Aya ESOUBAI : mes validations précédentes se faisaient sur une machine où l'alias `production` existait déjà.
+2. Corrigé au commit 43c5235 : la fonction retourne `None` uniquement quand l'alias ou le modèle est absent, les autres erreurs MLflow restent levées, et la gate trace la règle « premier déploiement » dans son rapport. Trois tests (`tests/test_production_reference.py`) et suite complète : 62 tests passés.
+3. La validation reprend au commit corrigé ; les signatures ci-dessous portent le commit validé.
+
 ## Signatures
 - Étudiant 2 : Oumaima EL ANSARI, JJ/MM/2026, commit à compléter
 - Étudiant 1 : Aya ESOUBAI, JJ/MM/2026, commit à compléter
