@@ -110,6 +110,17 @@ Durée mesurée : 5 min 55 s sous WSL (image déjà construite).
 2. Corrigé au commit 43c5235 : la fonction retourne `None` uniquement quand l'alias ou le modèle est absent, les autres erreurs MLflow restent levées, et la gate trace la règle « premier déploiement » dans son rapport. Trois tests (`tests/test_production_reference.py`) et suite complète : 62 tests passés.
 3. La validation reprend au commit corrigé ; les signatures ci-dessous portent le commit validé.
 
+4. Validation indépendante réalisée par Aya ESOUBAI le 11/12/2026 sur un nouveau clone au commit `64d5386`. La pipeline initiale fonctionne correctement en l'absence de l'alias production.
+5. Performance réelle reproduite : marché stable (MAE = 0,3077, R² = 0,8329, code 0) et market-shift (MAE = 0,7119, R² = 0,5795, code 1).
+6. Candidat A : MAE de test = 0,3490435578, R² = 0,7890229684. Gate ACCEPT, enregistrement et promotion en version 2 confirmés.
+7. Incident de validation : une deuxième simulation du candidat B, interrompue manuellement, a ajouté 41 feedbacks supplémentaires. Cette modification de la fenêtre de ré-entraînement a produit une MAE de 0,3689758376, une décision ACCEPT et un enregistrement en version 3.
+8. Reprise contrôlée : reconstruction de la fenêtre initiale à partir des 4300 premières lignes du journal, puis sélection des 2400 derniers feedbacks de cette copie via le paramètre `--feedback`. Le journal original, le code source et les seuils sont restés inchangés.
+9. Candidat B corrigé : train = 16848, validation = 696, MAE de test = 0,3691477917, R² = 0,7813966005. Dégradation de 0,0201042339 par rapport à la production, supérieure au seuil de 0,02. Gate REJECT et refus d'enregistrement confirmés. Le refus de promotion staging a également été confirmé après le rollback (code 2).
+10. Rollback de la version 2 vers la version 1 confirmé. Les quatre endpoints retournent HTTP 200 après restauration. Les conteneurs API et MLflow sont Healthy. La durée exacte du rollback indépendant n'a pas été relevée dans les preuves communiquées.
+11. État final du registre : candidate = 3, staging = 1, production = 1. La version 3 résiduelle a été conservée pour assurer la traçabilité de l'incident et n'a jamais été déployée en production. Aucune version 4 n'a été créée.
+12. Limite non bloquante : les champs `registered_date` et `training_date` retournés par `/model-info` sont à null.
+13. Conclusion : les résultats fonctionnels attendus sont reproduits. La validation du candidat B a nécessité une reprise contrôlée, documentée ci-dessus.
+
 ## Signatures
 - Étudiant 2 : Oumaima EL ANSARI, JJ/MM/2026, commit à compléter
-- Étudiant 1 : Aya ESOUBAI, JJ/MM/2026, commit à compléter
+- Étudiant 1 : Aya ESOUBAI, 11/12/2026, commit 64d5386
