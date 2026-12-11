@@ -207,6 +207,13 @@ def promote_registered_version(tracking_uri: str, registered_name: str,
     }
 
 
+def _is_missing_alias(exc: MlflowException, alias: str) -> bool:
+    """Alias absent : MLflow renvoie INVALID_PARAMETER_VALUE, pas RESOURCE_DOES_NOT_EXIST."""
+    if exc.error_code == "RESOURCE_DOES_NOT_EXIST":
+        return True
+    return exc.error_code == "INVALID_PARAMETER_VALUE" and f"alias {alias} not found" in str(exc)
+
+
 def production_reference_mae(tracking_uri: str, registered_name: str, project_root: Path) -> float | None:
     """MAE de test de la version en production (tag `mae`), ou None s'il n'y en a pas."""
     tracking_uri = resolve_tracking_uri(tracking_uri, project_root)
@@ -214,7 +221,7 @@ def production_reference_mae(tracking_uri: str, registered_name: str, project_ro
     try:
         version = client.get_model_version_by_alias(registered_name, "production")
     except MlflowException as exc:
-        if exc.error_code != "RESOURCE_DOES_NOT_EXIST":
+        if not _is_missing_alias(exc, "production"):
             raise
         return None
     value = version.tags.get("mae")
